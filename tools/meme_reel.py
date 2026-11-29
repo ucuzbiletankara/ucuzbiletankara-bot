@@ -29,6 +29,8 @@ QUERIES = {
     "A": ["yawning tired", "bored waiting", "sleeping chair", "tired man", "waiting clock", "airport waiting"],
     "B": ["happy dance celebration", "woman celebrating", "happy travel woman", "airplane window view", "airplane sunset sky"],
 }
+if os.environ.get("MEME_QUERIES"):  # ör. {"A": ["angry cat"], "B": ["happy cat"]}
+    QUERIES = json.loads(os.environ["MEME_QUERIES"])
 BLOCK_TAGS = {"cartoon", "animation", "3d", "render", "military", "fighter", "jet fighter", "crash", "fire", "war"}
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">'

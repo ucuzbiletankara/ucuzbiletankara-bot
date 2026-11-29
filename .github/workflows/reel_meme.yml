@@ -11,6 +11,9 @@ on:
       ids:
         description: "Sabit videolar, ör. A:123,B:456 (boşsa otomatik seçer)"
         default: ""
+      sorgular:
+        description: 'Arama sorguları JSON, ör. {"A":["angry cat"],"B":["happy cat"]}'
+        default: ""
   push:
     branches: [main]
     paths:
@@ -43,6 +46,7 @@ jobs:
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           MEME_IDS: ${{ inputs.ids }}
+          MEME_QUERIES: ${{ inputs.sorgular }}
         run: |
           if [ "${{ inputs.mod }}" = "aday" ]; then python tools/meme_reel.py aday /tmp/reel
           else python tools/meme_reel.py /tmp/post/post.json /tmp/reel; fi
