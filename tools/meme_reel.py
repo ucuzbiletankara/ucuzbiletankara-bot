@@ -198,7 +198,9 @@ def run(post_json: Path, out: Path):
         b.close()
     total = sum(SEG.values())
     music(out / "music.wav", total, bpm=112)
-    vf = f"scale={W}:{VID_H}:force_original_aspect_ratio=increase,crop={W}:{VID_H},fps={FPS},setsar=1,eq=saturation=1.08"
+    # dikey videolarda yüz genelde üstte: kırpma penceresi üstten %15'te (yatay videolarda dikey kırpma yok)
+    vf = (f"scale={W}:{VID_H}:force_original_aspect_ratio=increase,crop={W}:{VID_H}:(iw-{W})/2:(ih-{VID_H})*0.15,"
+          f"fps={FPS},setsar=1,eq=saturation=1.08")
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-ss", "0.5", "-t", str(SEG["A"]), "-i", str(out / "clip_A.mp4"),
            "-ss", "0.5", "-t", str(SEG["B"]), "-i", str(out / "clip_B.mp4"),
