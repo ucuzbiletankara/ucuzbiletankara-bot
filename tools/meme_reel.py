@@ -51,7 +51,7 @@ def hm(minutes: int) -> str:
 def texts(p: dict) -> dict:
     city = p["city_name"]
     return {
-        "A": [f"İstanbul aktarmalı {city}:", "Gece kalk, İstanbul'a uç,", "kapıda bekle, bekle, bekle… 😩"],
+        "A": [f"İstanbul aktarmalı {city}:", "Gece kalk, İstanbul'a uç,", "kapıda bekle, bekle, bekle… 😾"],
         "B": ["Esenboğa'dan direkt:", f"{hm(p['duration_min'])},", f"iner inmez {city} 😎"] if p.get("duration_min")
              else ["Esenboğa'dan direkt:", f"iner inmez {city} 😎"],
     }
