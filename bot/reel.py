@@ -1,21 +1,22 @@
-"""Günlük postun eğlenceli Reels versiyonu (kullanıcı kararı, 30 Kasım: yarı otomatik — sistem üretir,
-kullanıcı trend sesi ekleyip paylaşır).
+"""Günlük postun Reels versiyonu — kullanıcının örnek gösterdiği "gezi bütçesi" formatında (30 Kasım).
 
-Akış (~13 sn, 1080×1920, 30 fps):
-  1. Kanca (1,6 sn)    – "Ankara'dan Londra'ya kaç TL'ye gidilir? 🤔" + en canlı fotoğraf, hızlı zoom
-  2. Fiyat (2,2 sn)    – sayaç 0 → fiyat, "DİREKT ✈" damgası; tek yön fırsatta veriye dayalı "normalinden ~%X ucuz"
-  3. Montaj (5×1,0 sn) – neden şimdi + 3 yer + yemek; emoji ve kısa yazı, sert kesmeler
-  4. Bilet (2,2 sn)    – tarih, kalkış-varış saatleri, havayolu
-  5. Çağrı (1,8 sn)    – "Kiminle gidersin? Ona gönder ✈️" + "Bilet linki profilde"
-Müzik: kendi ürettiğimiz telifsiz döngü (kullanıcı paylaşırken trend sesle değiştirir).
+Yapı (~14 sn, 1080×1920, sert kesmeler, döngü):
+  0,0–3,0  Kanca: 3 şehir klibi + "5 GÜN LONDRA / 7.531TL 🇬🇧✈️ / Ankara'dan direkt, gidiş-dönüş" (kırmızı)
+  3,0–5,2  Kanıt: "AJet ile direkt uçuş 7.531TL" + uçuş kartı (NEREDEN ESB / NEREYE STN, tarih, saat)
+  5,2–9,2  Akış: 0,8 sn'lik şehir klipleri + üstte küçük "📍Londra, İngiltere 🇬🇧"
+  9,2–11,0 "📩 Gideceğin kişiye gönder"
+ 11,0–13,0 "Ankara'dan ucuza gezmek için takipte kal"
+ 13,0–14,0 Kancanın ilk karesine dönüş (döngü)
+Görüntüler: Pixabay videoları (ücretsiz, ticari kullanım serbest); yetmezse posttaki fotoğraflar hareketli.
+Müzik: kendi telifsiz döngümüz — kullanıcı paylaşırken trend sesle değiştirir (yarı otomatik).
 
-Kullanım: python -m bot.reel <post_klasörü> <çıktı_klasörü>
+Kullanım: PIXABAY_API_KEY=... python -m bot.reel <post_klasörü> <çıktı_klasörü>
 """
 from __future__ import annotations
 
 import json
-import math
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -24,26 +25,31 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
+import requests
 
 W, H, FPS = 1080, 1920, 30
-AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 AY3 = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
-FONTS_LINK = ('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900'
-              '&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">')
+COUNTRY_TR = {
+    "GB": "İngiltere", "DE": "Almanya", "AT": "Avusturya", "NL": "Hollanda", "FR": "Fransa", "ES": "İspanya", "PT": "Portekiz",
+    "IT": "İtalya", "BE": "Belçika", "CH": "İsviçre", "DK": "Danimarka", "SE": "İsveç", "PL": "Polonya", "HU": "Macaristan",
+    "RO": "Romanya", "RS": "Sırbistan", "ME": "Karadağ", "MK": "Kuzey Makedonya", "AL": "Arnavutluk", "BA": "Bosna-Hersek",
+    "RU": "Rusya", "AZ": "Azerbaycan", "GE": "Gürcistan", "EG": "Mısır", "AE": "BAE", "CY": "KKTC", "CZ": "Çekya",
+    "GR": "Yunanistan", "BG": "Bulgaristan", "HR": "Hırvatistan", "IE": "İrlanda", "NO": "Norveç", "FI": "Finlandiya",
+    "TH": "Tayland", "JP": "Japonya", "KR": "Kore",
+}
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800;1,900&family=Inter:wght@500;600;700;800'
+         '&display=swap" rel="stylesheet">')
+BLOCK_TAGS = {"cartoon", "animation", "3d", "render", "military", "war", "fire", "protest", "police", "crash", "ai generated"}
 
 
 # ---------------------------------------------------------------- yardımcılar
 def tl(x) -> str:
-    return f"{int(round(x)):,}".replace(",", ".") + " TL"
+    return f"{int(round(x)):,}".replace(",", ".") + "TL"
 
 
-def dative(name: str) -> str:
-    """Türkçe yönelme eki: Londra'ya, Kahire'ye, Viyana'ya, Berlin'e, Bakü'ye."""
-    vowels = "aeıioöuüAEIİOÖUÜ"
-    last = next((ch for ch in reversed(name) if ch in vowels), "a").lower()
-    back = last in "aıou"
-    suf = "a" if back else "e"
-    return f"{name}'{'y' if name[-1] in vowels else ''}{suf}"
+def flag(cc: str) -> str:
+    cc = "CY" if cc == "CY" else cc
+    return "".join(chr(0x1F1E6 + ord(c) - 65) for c in cc.upper()) if len(cc) == 2 else ""
 
 
 def short(d: str) -> str:
@@ -51,157 +57,155 @@ def short(d: str) -> str:
     return f"{x.day} {AY3[x.month - 1]}"
 
 
-def photo_score(path: Path) -> float:
-    from PIL import Image
-    im = np.asarray(Image.open(path).convert("RGB").resize((160, 100)), dtype=float)
-    r, g, b = im[..., 0], im[..., 1], im[..., 2]
-    rg, yb = r - g, 0.5 * (r + g) - b
-    colorful = np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2)
-    return colorful * min(1.0, im.mean() / 255 / 0.45)
+def upper_tr(s: str) -> str:
+    return s.replace("i", "İ").replace("ı", "I").upper()
 
 
-# ---------------------------------------------------------------- sahneler
-def build(post_dir: Path, exclude=()) -> tuple[list[dict], dict]:
-    d = json.loads((post_dir / "post.json").read_text(encoding="utf-8"))
-    c, p = d["content"], d["pick"]
-    city = p["city_name"]
+# ---------------------------------------------------------------- videolar
+def pixabay_clips(city_en: str, key: str, need: int) -> list[dict]:
+    names = {city_en.lower()}
+    try:
+        from .photos import city_names
+        names |= {n.lower() for n in city_names(city_en)}
+    except Exception:
+        pass
+    out, seen = [], set()
+    for q in (city_en, f"{city_en} city", f"{city_en} street", f"{city_en} travel", f"{city_en} landmark"):
+        try:
+            r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 30,
+                             "safesearch": "true", "order": "popular"}, timeout=30)
+            r.raise_for_status()
+        except requests.RequestException:
+            continue
+        for h in r.json().get("hits", []):
+            tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
+            text = " ".join(tags)
+            if h["id"] in seen or tags & BLOCK_TAGS or not any(n in text for n in names) or h.get("duration", 0) < 4:
+                continue
+            v = h["videos"]
+            best = next((v[s] for s in ("large", "medium") if v.get(s, {}).get("url") and v[s].get("height", 0) >= 1080), None)
+            if not best:
+                continue
+            seen.add(h["id"])
+            out.append({"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"],
+                        "duration": h["duration"], "tags": h.get("tags", ""), "page": h.get("pageURL")})
+        if len(out) >= need:
+            break
+    return out
+
+
+def cut(src: str, start: float, dur: float, dst: Path, still: bool = False):
+    """Kaynaktan dur sn'lik 1080×1920 parça (yatay videoda ortadan kırpma; fotoğrafta hafif zoom)."""
+    if still:
+        n = int(dur * FPS)
+        vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+              f"zoompan=z='1+0.0015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}")
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", src, "-t", f"{dur:.3f}", "-vf", vf]
+    else:
+        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,eq=saturation=1.12:contrast=1.04"
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", src, "-t", f"{dur:.3f}", "-vf", vf]
+    subprocess.run(cmd + ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(dst)], check=True)
+
+
+# ---------------------------------------------------------------- yazı katmanları (Playwright)
+CSS = """*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:transparent;font-family:Inter,sans-serif}
+.cap{font-family:Poppins,sans-serif;font-style:italic;font-weight:900;color:#fff;text-align:center;
+  -webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.45);letter-spacing:-1px;line-height:1.08}
+.red{color:#FF2D2D}
+.wrap{position:absolute;left:40px;right:40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.small{font-size:50px;font-weight:800}
+.card{width:880px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Inter;color:#0F1E33}
+.card .hd{background:#0F1E33;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:26px 34px}
+.card .code{font-size:64px;font-weight:800;color:#FFC533;line-height:1}
+.card .lbl{font-size:20px;font-weight:700;letter-spacing:1.5px;color:#9FB0C8}
+.card .sub{font-size:20px;color:#C9D3E1;margin-top:4px}
+.leg{display:flex;align-items:center;gap:22px;padding:20px 34px;border-top:2px solid #E6EAF0}
+.leg .t{font-size:44px;font-weight:800}
+.leg .mid{flex:1;text-align:center;font-size:20px;color:#4A5A72;font-weight:600}
+.leg .bar{height:3px;background:#0F1E33;margin:8px 0;position:relative}
+.leg .d{font-size:22px;font-weight:700;color:#4A5A72;width:120px}
+.price{background:#FFC533;padding:16px 34px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:30px}"""
+
+
+def page(body: str) -> str:
+    return f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{body}</body></html>'
+
+
+def overlays(p: dict, c: dict) -> dict[str, str]:
     rt = p["format"] == "rt"
-    items = c["sights_1"]["items"] + c["sights_2"]["items"]
-    sights = [(f"sights_{1 + i // 4}_{i % 4}", it["name"]) for i, it in enumerate(items)]
-    sights = [(k, n) for k, n in sights if (post_dir / f"{k}.jpg").exists() and k not in exclude]
-    sights.sort(key=lambda x: -photo_score(post_dir / f"{x[0]}.jpg"))
-    hero = sights[0][0] + ".jpg" if sights else "cover.jpg"
-    S = []
-    S.append(dict(kind="hook", dur=1.6, img=hero, l1=f"Ankara'dan {dative(city)}", l2="kaç TL'ye gidilir? 🤔"))
-    note = ""
-    if not rt and p.get("mode") == "firsat" and (p.get("discount") or 0) >= 0.15 and (p.get("samples") or 0) >= 10:
-        note = f"Bu rotanın normal fiyatından ~%{round(p['discount'] * 100)} ucuz"
-    S.append(dict(kind="price", dur=2.2, img=hero, price=p["price"], fmt="gidiş-dönüş" if rt else "tek yön", note=note))
-    wn = c.get("why_now") or {}
-    if (post_dir / "why_now.jpg").exists() and wn.get("subtitle"):
-        S.append(dict(kind="snap", dur=1.0, img="why_now.jpg", tag="NEDEN ŞİMDİ?", text=f"📅 {wn['subtitle']}"))
-    for k, n in sights[1:4]:
-        S.append(dict(kind="snap", dur=1.0, img=f"{k}.jpg", tag="GEZ", text=f"📍 {n}"))
-    if (post_dir / "food_0.jpg").exists():
-        S.append(dict(kind="snap", dur=1.0, img="food_0.jpg", tag="YE", text=f"😋 {c['food']['items'][0]['name']}"))
-    legs = [("GİDİŞ", short(p["out_date"]), p.get("out_dep_time"), p.get("out_arr_time"))]
+    city = p["city_name"]
+    fl = flag(p.get("country", ""))
+    days = (date.fromisoformat(p["ret_date"]) - date.fromisoformat(p["out_date"])).days + 1 if rt else None
+    head = f"{days} GÜN {upper_tr(city)}" if rt and days and days <= 10 else upper_tr(city)
+    red = "Ankara'dan direkt · gidiş-dönüş" if rt else "Ankara'dan direkt · tek yön"
+    hook = page(f"""<div class="wrap" style="top:560px">
+<div class="cap" style="font-size:112px">{head}</div>
+<div class="cap" style="font-size:150px">{tl(p['price'])} <span style="-webkit-text-stroke:0">{fl}✈️</span></div>
+<div class="cap red small" style="font-size:56px">{red}</div></div>""")
+    legs = [("GİDİŞ", short(p["out_date"]), p.get("out_dep_time", ""), p.get("out_arr_time", ""), "ESB", p.get("destination_airport", ""))]
     if rt:
-        legs.append(("DÖNÜŞ", short(p["ret_date"]), p.get("ret_dep_time"), p.get("ret_arr_time")))
-    S.append(dict(kind="ticket", dur=2.2, code=p.get("destination_airport", ""), city=city, price=tl(p["price"]),
-                  fmt="gidiş-dönüş" if rt else "tek yön", legs=legs,
-                  airline=f"{p.get('airline_name', '')} {p.get('flight_number', '')}".strip()))
-    S.append(dict(kind="cta", dur=1.8))
-    return S, d
+        legs.append(("DÖNÜŞ", short(p["ret_date"]), p.get("ret_dep_time", ""), p.get("ret_arr_time", ""), p.get("destination_airport", ""), "ESB"))
+    rows = "".join(f"""<div class="leg"><div class="d">{a}<br><span style="font-size:26px;color:#0F1E33">{b}</span></div>
+<div class="t">{c_}</div><div class="mid">Direkt<div class="bar"></div>{o} → {_}</div><div class="t">{d_}</div></div>"""
+                   for a, b, c_, d_, o, _ in legs)
+    airline = p.get("airline_name", "")
+    proof = page(f"""<div class="wrap" style="top:330px">
+<div class="cap" style="font-size:78px">{airline} ile direkt uçuş<br>{tl(p['price'])}</div>
+<div class="card" style="margin-top:26px">
+ <div class="hd"><div><div class="lbl">NEREDEN</div><div class="code">ESB</div><div class="sub">Ankara Esenboğa</div></div>
+  <div style="font-size:54px">✈️</div>
+  <div style="text-align:right"><div class="lbl">NEREYE</div><div class="code">{p.get('destination_airport', '')}</div><div class="sub">{city}</div></div></div>
+ {rows}
+ <div class="price"><span>{airline} {p.get('flight_number', '')} · yerel saat</span><span>{tl(p['price'])}</span></div>
+</div></div>""")
+    loc = page(f"""<div class="wrap" style="top:250px"><div class="cap" style="font-size:54px;font-weight:800">📍{city}, {COUNTRY_TR.get(p.get('country', ''), '')} {fl}</div></div>""")
+    send = page("""<div class="wrap" style="top:250px"><div class="cap" style="font-size:58px;font-weight:800">📩 Gideceğin kişiye gönder</div></div>""")
+    follow = page("""<div class="wrap" style="top:250px"><div class="cap" style="font-size:58px;font-weight:800">Ankara'dan ucuza gezmek<br>için takipte kal ✈️</div></div>""")
+    return {"hook": hook, "proof": proof, "loc": loc, "send": send, "follow": follow}
 
 
-CSS = """*{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;overflow:hidden;background:#0F1E33;font-family:Inter,sans-serif;color:#F5F3EE}
-.sc{position:absolute;inset:0;display:none;overflow:hidden}
-.ph{position:absolute;inset:-4%;background-size:cover;background-position:center}
-.blur{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(40px) brightness(.5)}
-.dark{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,51,.6),rgba(15,30,51,.15) 35%,rgba(15,30,51,.2) 60%,rgba(15,30,51,.9))}
-.brand{position:absolute;top:150px;left:70px;font-family:'Space Grotesk',Inter;font-weight:700;font-size:36px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-.brand span{color:#FFC533}
-.pill{display:inline-block;background:#FFC533;color:#0F1E33;font-weight:900;font-size:34px;letter-spacing:2px;padding:10px 20px;border-radius:12px}
-.white{display:inline-block;background:#fff;color:#0F1E33;font-weight:900;border-radius:20px;padding:16px 26px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-.card{position:absolute;left:60px;right:60px;top:420px;height:760px;border-radius:40px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-"""
+def render_overlays(html: dict[str, str], out: Path, chrome=None):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(**({"executable_path": chrome} if chrome else {}))
+        pg = b.new_page(viewport={"width": W, "height": H})
+        for k, h in html.items():
+            f = out / f"_{k}.html"
+            f.write_text(h, encoding="utf-8")
+            pg.goto(f.as_uri(), wait_until="networkidle")
+            pg.evaluate("document.fonts.ready")
+            pg.screenshot(path=str(out / f"ov_{k}.png"), omit_background=True)
+            f.unlink()
+        b.close()
 
 
-def html_for(S: list[dict], base: Path, fonts: str) -> str:
-    u = lambda f: (base / f).resolve().as_uri()
-    parts = []
-    for i, s in enumerate(S):
-        k = s["kind"]
-        if k == "hook":
-            body = f"""<div class="ph" data-zoom="0.18" style="background-image:url('{u(s['img'])}')"></div><div class="dark"></div>
-<div class="brand">ucuzbilet<span>ankara</span></div>
-<div style="position:absolute;left:60px;right:140px;top:600px;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
- <div class="white" data-pop="0" style="font-size:70px;line-height:1.05">{s['l1']}</div>
- <div class="white" data-pop="0.25" style="font-size:70px;line-height:1.05;background:#FFC533">{s['l2']}</div></div>"""
-        elif k == "price":
-            note = f'<div class="white" data-pop="1.4" style="font-size:40px;background:#fff">📉 {s["note"]}</div>' if s["note"] else ""
-            body = f"""<div class="blur" style="background-image:url('{u(s['img'])}')"></div>
-<div class="brand">ucuzbilet<span>ankara</span></div>
-<div style="position:absolute;left:60px;right:140px;top:560px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
- <div class="pill" data-pop="0">ANKARA'DAN DİREKT ✈</div>
- <div data-count="{s['price']}" style="font-family:'Space Grotesk',Inter;font-weight:700;font-size:190px;line-height:1;color:#FFC533;letter-spacing:-6px;text-shadow:0 8px 40px rgba(0,0,0,.4)">0 TL</div>
- <div data-pop="1.1" style="font-size:52px;font-weight:800">{s['fmt']} · aktarmasız 😎</div>{note}</div>"""
-        elif k == "snap":
-            body = f"""<div class="blur" style="background-image:url('{u(s['img'])}')"></div>
-<div class="brand">ucuzbilet<span>ankara</span></div>
-<div class="card" data-whip="1"><div class="ph" data-zoom="0.12" style="background-image:url('{u(s['img'])}')"></div></div>
-<div style="position:absolute;left:60px;right:140px;top:1230px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
- <div class="pill" data-pop="0.05">{s['tag']}</div>
- <div class="white" data-pop="0.12" style="font-size:62px;line-height:1.1">{s['text']}</div></div>"""
-        elif k == "ticket":
-            legs = "".join(f"""<div style="padding:24px 0;{'border-top:4px dashed #C9D3E1' if j else ''}">
-<div style="font-size:28px;font-weight:800;letter-spacing:2px;color:#4A5A72">{a} · {b}</div>
-<div style="font-family:'Space Grotesk',Inter;font-weight:700;font-size:78px;letter-spacing:-2px">{c_ or ''} → {d_ or ''}</div></div>"""
-                           for j, (a, b, c_, d_) in enumerate(s["legs"]))
-            body = f"""<div class="brand">ucuzbilet<span>ankara</span></div>
-<div style="position:absolute;left:60px;right:140px;top:330px;display:flex;flex-direction:column;gap:28px">
- <div data-pop="0" style="font-family:'Space Grotesk',Inter;font-weight:700;font-size:96px;line-height:1;letter-spacing:-3px">ESB ✈ {s['code']}</div>
- <div data-pop="0.1" style="font-size:44px;font-weight:700;color:#FFC533">{s['city']} · {s['price']} · {s['fmt']}</div>
- <div data-slide="0.2" style="background:#F5F3EE;color:#0F1E33;border-radius:36px;padding:30px 46px">{legs}
-  <div style="font-size:30px;font-weight:700;color:#4A5A72;padding-top:8px">{s['airline']} · yerel saat</div></div></div>"""
-        else:  # cta
-            body = """<div class="brand">ucuzbilet<span>ankara</span></div>
-<div style="position:absolute;left:60px;right:140px;top:560px;display:flex;flex-direction:column;gap:36px;align-items:flex-start">
- <div data-pop="0" style="font-family:'Space Grotesk',Inter;font-weight:700;font-size:118px;line-height:.98;letter-spacing:-4px">Kiminle<br>gidersin? 👀</div>
- <div class="white" data-pop="0.3" style="font-size:66px;background:#FFC533">Ona gönder ✈️</div>
- <div data-pop="0.6" style="font-size:46px;font-weight:800">Bilet linki profilde 🔗</div></div>"""
-        parts.append(f'<div class="sc" id="s{i}">{body}</div>')
-    js = """<script>
-const D=%s;
-const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
-const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-function fmt(n){return Math.round(n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')+' TL'}
-window.renderAt=function(t){let st=0;D.forEach((dur,i)=>{const el=document.getElementById('s'+i),lt=t-st;
- const on=lt>=0&&lt<dur;el.style.display=on?'block':'none';
- if(on){const k=lt/dur;
-  el.querySelectorAll('[data-zoom]').forEach(z=>{z.style.transform='scale('+(1+parseFloat(z.dataset.zoom)*ease(k))+')'});
-  el.querySelectorAll('[data-pop]').forEach(z=>{const x=(lt-parseFloat(z.dataset.pop))/.28;z.style.opacity=x>0?1:0;z.style.transform='scale('+(x>0?back(x):.5)+')';z.style.transformOrigin='left center'});
-  el.querySelectorAll('[data-slide]').forEach(z=>{const x=ease((lt-parseFloat(z.dataset.slide))/.35);z.style.opacity=x;z.style.transform='translateY('+((1-x)*160)+'px)'});
-  el.querySelectorAll('[data-whip]').forEach(z=>{const x=ease(lt/.22);z.style.transform='translateX('+((1-x)*900)+'px) rotate('+((1-x)*6)+'deg)'});
-  el.querySelectorAll('[data-count]').forEach(z=>{const v=parseFloat(z.dataset.count),x=ease((lt-.15)/1.0);z.textContent=fmt(v*x);
-     z.style.transform='scale('+(x>=1?1+0.06*Math.max(0,1-(lt-1.15)/.25):1)+')';z.style.transformOrigin='left center'});
- }st+=dur;});};
-</script>""" % json.dumps([s["dur"] for s in S])
-    return f'<!doctype html><html><head><meta charset="utf-8">{fonts}<style>{CSS}</style></head><body>{"".join(parts)}{js}</body></html>'
-
-
-# ---------------------------------------------------------------- müzik (telifsiz, kendi üretimimiz)
-def music(path: Path, dur: float, bpm=118, sr=44100):
-    n = int(dur * sr); out = np.zeros(n); beat = 60 / bpm; bar = beat * 4
-    N = {"C": 261.63, "D": 293.66, "E": 329.63, "F": 349.23, "G": 392.0, "A": 440.0, "B": 493.88}
-    prog = [("C", ["C", "E", "G", "B"]), ("A", ["A", "C5", "E5", "G5"]), ("F", ["F", "A", "C5", "E5"]), ("G", ["G", "B", "D5", "F5"])]
-    f = lambda nm: N[nm[0]] * (2 if nm.endswith("5") else 1)
-    for b in range(int(dur / bar) + 1):
-        root, chord = prog[b % 4]
-        for hit in (0, 1.5, 2.5, 3.5):
-            i0 = int((b * bar + hit * beat) * sr)
-            if i0 >= n: continue
-            L = min(n - i0, int(beat * 1.2 * sr)); tt = np.arange(L) / sr
-            env = np.exp(-tt * 5) * (1 - np.exp(-tt * 200))
-            for nm in chord:
-                fr = f(nm); out[i0:i0 + L] += 0.05 * env * (np.sin(2 * np.pi * fr * tt) + 0.4 * np.sin(4 * np.pi * fr * tt))
-            out[i0:i0 + L] += 0.14 * env * np.sin(2 * np.pi * N[root] / 2 * tt)
+# ---------------------------------------------------------------- müzik
+def music(path: Path, dur: float, bpm=104, sr=44100):
+    """Latin/reggae esintili basit, telifsiz döngü (kendi üretimimiz; kullanıcı trend sesle değiştirir)."""
+    n = int(dur * sr); out = np.zeros(n); beat = 60 / bpm
+    N = {"A": 220.0, "B": 246.94, "C": 261.63, "D": 293.66, "E": 329.63, "F": 349.23, "G": 196.0}
+    prog = [("A", [220.0, 261.63, 329.63]), ("D", [293.66, 349.23, 440.0]), ("A", [220.0, 261.63, 329.63]), ("E", [246.94, 329.63, 415.3])]
     for k in range(int(dur / beat) + 1):
-        i0 = int(k * beat * sr)
-        if i0 >= n: continue
-        L = min(n - i0, int(0.3 * sr)); tt = np.arange(L) / sr
-        fr = 48 + 80 * np.exp(-tt * 30)
-        out[i0:i0 + L] += 0.55 * np.exp(-tt * 10) * np.sin(2 * np.pi * np.cumsum(fr) / sr)
-        if k % 2:
-            L2 = min(n - i0, int(0.18 * sr)); t2 = np.arange(L2) / sr
-            out[i0:i0 + L2] += 0.18 * np.exp(-t2 * 20) * np.random.default_rng(k).standard_normal(L2)
-        for h in (0.5,):
-            j0 = int((k + h) * beat * sr)
-            if j0 >= n: continue
-            L3 = min(n - j0, int(0.04 * sr)); t3 = np.arange(L3) / sr
-            out[j0:j0 + L3] += 0.06 * np.exp(-t3 * 90) * np.random.default_rng(999 + k).standard_normal(L3)
-    fade = int(0.6 * sr); out[-fade:] *= np.linspace(1, 0, fade)
+        root, chord = prog[(k // 4) % 4]
+        t0 = k * beat
+        for off in (0.5,):  # off-beat gitar "skank"
+            i0 = int((t0 + off * beat) * sr)
+            if i0 >= n: continue
+            L = min(n - i0, int(0.16 * sr)); tt = np.arange(L) / sr
+            env = np.exp(-tt * 22)
+            for fr in chord:
+                out[i0:i0 + L] += 0.06 * env * (np.sign(np.sin(2 * np.pi * fr * tt)) * 0.3 + np.sin(2 * np.pi * fr * 2 * tt))
+        i0 = int(t0 * sr)
+        if i0 < n:
+            L = min(n - i0, int(beat * 0.9 * sr)); tt = np.arange(L) / sr
+            out[i0:i0 + L] += 0.16 * np.exp(-tt * 4) * np.sin(2 * np.pi * N[root] / 2 * tt)  # bas
+            if k % 2 == 0:
+                L2 = min(n - i0, int(0.25 * sr)); t2 = np.arange(L2) / sr
+                out[i0:i0 + L2] += 0.5 * np.exp(-t2 * 12) * np.sin(2 * np.pi * np.cumsum(50 + 60 * np.exp(-t2 * 30)) / sr)
+            else:
+                L2 = min(n - i0, int(0.12 * sr)); t2 = np.arange(L2) / sr
+                out[i0:i0 + L2] += 0.15 * np.exp(-t2 * 25) * np.random.default_rng(k).standard_normal(L2)
+    fade = int(0.4 * sr); out[-fade:] *= np.linspace(1, 0, fade)
     out = out / max(1e-9, np.abs(out).max()) * 0.8
     pcm = (np.stack([out, out], 1) * 32767).astype(np.int16)
     with wave.open(str(path), "wb") as w:
@@ -209,59 +213,89 @@ def music(path: Path, dur: float, bpm=118, sr=44100):
 
 
 # ---------------------------------------------------------------- açıklama
-def caption(d: dict) -> str:
-    p, c = d["pick"], d["content"]
+def caption(p: dict) -> str:
     rt = p["format"] == "rt"
     city = p["city_name"]
-    lines = [f"Ankara'dan {dative(city)} direkt, {'gidiş-dönüş' if rt else 'tek yön'} {tl(p['price'])} ✈️", ""]
+    lines = [f"{city} {flag(p.get('country', ''))} Ankara'dan direkt, {'gidiş-dönüş' if rt else 'tek yön'} {tl(p['price'])} ✈️", ""]
+    lines.append(f"🛫 Gidiş {short(p['out_date'])} · {p.get('out_dep_time', '')} → {p.get('out_arr_time', '')}")
     if rt:
-        lines += [f"Gidiş {short(p['out_date'])} {p.get('out_dep_time', '')} → {p.get('out_arr_time', '')}",
-                  f"Dönüş {short(p['ret_date'])} {p.get('ret_dep_time', '')} → {p.get('ret_arr_time', '')} (yerel saat)"]
-    else:
-        lines += [f"{short(p['out_date'])} · kalkış {p.get('out_dep_time', '')} → varış {p.get('out_arr_time', '')} (yerel saat)"]
-    lines += [f"{p.get('airline_name', '')} {p.get('flight_number', '')}".strip(), "",
-              "✈️ Bu rotaya kiminle gidersin? Ona gönder.", "",
-              f"Bilet linki profilde. {city} rehberinin tamamı (gezilecek yerler, yemek, konaklama) profildeki postta.", "",
-              "Fiyatlar paylaşım anında bulunan en düşük fiyattır, değişebilir.", "",
-              "Fotoğraflar: Pixabay, Wikimedia Commons", "",
+        lines.append(f"🛬 Dönüş {short(p['ret_date'])} · {p.get('ret_dep_time', '')} → {p.get('ret_arr_time', '')}")
+    lines += [f"{p.get('airline_name', '')} {p.get('flight_number', '')} · yerel saat".strip(), "",
+              "📩 Bu rotaya kiminle gidersin? Ona gönder.",
+              f"📌 Gezilecek yerler, yemek ve konaklama rehberi profildeki {city} postunda.",
+              "🔗 Bilet linki profilde.", "",
+              "Fiyatlar paylaşım anında bulunan en düşük fiyattır, değişebilir.", "Videolar: Pixabay", "",
               "Tanıtım · Aviasales: profildeki bilet linki satış ortaklığı (komisyon) linkidir.", ""]
-    tags = ["reklam", city.lower().replace(" ", ""), "ankara", "esenboğa", "ucuzbilet", "direktuçuş", "seyahat", "travel", "reels"]
-    lines.append(" ".join("#" + t for t in tags))
-    return "\n".join(lines)
+    tags = ["reklam", city.lower().replace(" ", ""), "ankara", "esenboğa", "ucuzbilet", "direktuçuş", "gezi", "seyahat", "travel", "reels"]
+    return "\n".join(lines + [" ".join("#" + t for t in tags)])
 
 
 # ---------------------------------------------------------------- ana akış
-def make(post_dir: Path, out: Path, exclude=(), chrome=None, fonts=FONTS_LINK) -> Path:
-    from playwright.sync_api import sync_playwright
+SEGMENTS = [  # (overlay, süre)
+    ("hook", 1.0), ("hook", 1.0), ("hook", 1.0),
+    ("proof", 1.1), ("proof", 1.1),
+    ("loc", 0.8), ("loc", 0.8), ("loc", 0.8), ("loc", 0.8), ("loc", 0.8),
+    ("send", 0.9), ("send", 0.9),
+    ("follow", 1.0), ("follow", 1.0),
+    ("hook", 1.0),
+]
+
+
+def make(post_dir: Path, out: Path, chrome=None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
-    frames = out / "_frames"
-    shutil.rmtree(frames, ignore_errors=True); frames.mkdir()
-    S, d = build(post_dir, exclude)
-    total = sum(s["dur"] for s in S)
-    page = out / "_reel.html"
-    page.write_text(html_for(S, post_dir, fonts), encoding="utf-8")
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(**({"executable_path": chrome} if chrome else {}))
-        pg = b.new_page(viewport={"width": W, "height": H})
-        pg.goto(page.as_uri(), wait_until="networkidle")
-        pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
-        for k in range(int(math.ceil(total * FPS))):
-            pg.evaluate(f"renderAt({k / FPS + 1e-4})")
-            pg.screenshot(path=str(frames / f"{k:05d}.jpg"), type="jpeg", quality=90)
-        b.close()
-    wav = out / "_music.wav"
-    music(wav, total)
+    work = out / "_work"
+    shutil.rmtree(work, ignore_errors=True); work.mkdir()
+    d = json.loads((post_dir / "post.json").read_text(encoding="utf-8"))
+    p, c = d["pick"], d["content"]
+    city_en = c.get("city_en") or p["city_name"]
+    key = os.environ.get("PIXABAY_API_KEY", "")
+    need = len(SEGMENTS) - 1
+    clips = pixabay_clips(city_en, key, need) if key else []
+    rnd = random.Random(p.get("out_date", "") + p["city"])
+    rnd.shuffle(clips)
+    photos = sorted(post_dir.glob("sights_*.jpg")) + [post_dir / "cover.jpg"]
+    sources = [("v", cl) for cl in clips] + [("p", ph) for ph in photos if ph.exists()]
+    if not sources:
+        raise SystemExit("Reels için görüntü yok")
+    render_overlays(overlays(p, c), work, chrome)
+    parts = []
+    for i, (ov, dur) in enumerate(SEGMENTS):
+        if i == len(SEGMENTS) - 1:  # döngü: ilk parçayı tekrar kullan
+            parts.append((parts[0][0], ov)); continue
+        kind, src = sources[i % len(sources)]
+        seg = work / f"seg_{i:02d}.mp4"
+        if kind == "v":
+            start = min(max(1.0, src["duration"] * 0.3), src["duration"] - dur - 0.5) if src["duration"] > dur + 1.5 else 0
+            if i >= len(sources):  # aynı klip ikinci kez: başka bölümünden al
+                start = max(0, src["duration"] - dur - 1)
+            cut(src["url"], start, dur, seg)
+        else:
+            cut(str(src), 0, dur, seg, still=True)
+        parts.append((seg, ov))
+    # her parçaya yazı katmanı ve birleştirme
+    finals = []
+    for i, (seg, ov) in enumerate(parts):
+        f = work / f"fin_{i:02d}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(seg), "-i", str(work / f"ov_{ov}.png"),
+                        "-filter_complex", "[0:v][1:v]overlay=0:0,format=yuv420p", "-t", f"{SEGMENTS[i][1]:.3f}",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(f)], check=True)
+        finals.append(f)
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{f}'\n" for f in finals))
+    total = sum(s[1] for s in SEGMENTS)
+    music(work / "m.wav", total)
     mp4 = out / "reel.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"), "-i", str(wav),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(work / "m.wav"),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
-    shutil.copy(frames / f"{int(2.0 * FPS):05d}.jpg", out / "kapak.jpg")  # fiyat sahnesi kapak
-    (out / "aciklama.txt").write_text(caption(d), encoding="utf-8")
-    shutil.rmtree(frames); page.unlink(); wav.unlink()
-    print(f"Reels hazır: {mp4} ({total:.1f} sn, {len(S)} sahne)")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(mp4), "-frames:v", "1", "-q:v", "2", str(out / "kapak.jpg")], check=True)
+    (out / "aciklama.txt").write_text(caption(p), encoding="utf-8")
+    (out / "kaynaklar.json").write_text(json.dumps([{"id": cl["id"], "page": cl["page"], "tags": cl["tags"]} for cl in clips],
+                                                   ensure_ascii=False, indent=1), encoding="utf-8")
+    shutil.rmtree(work)
+    print(f"Reels hazır: {mp4} ({total:.1f} sn, {len(clips)} Pixabay klibi)")
     return mp4
 
 
 if __name__ == "__main__":
-    make(Path(sys.argv[1]), Path(sys.argv[2]), tuple(os.environ.get("REEL_EXCLUDE", "").split(",")) if os.environ.get("REEL_EXCLUDE") else (),
-         chrome=os.environ.get("CHROME_PATH"))
+    make(Path(sys.argv[1]), Path(sys.argv[2]), chrome=os.environ.get("CHROME_PATH"))

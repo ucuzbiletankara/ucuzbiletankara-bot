@@ -26,6 +26,7 @@ jobs:
           mkdir -p output/post && git archive origin/onizleme | tar -x -C output/post
       - name: Reels üret ve yaz
         env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python -m bot.reel output/post /tmp/reel
@@ -36,7 +37,7 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
           git pull -q origin reels 2>/dev/null || true
-          mkdir -p "$D" && cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt "$D/"
+          mkdir -p "$D" && cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt /tmp/reel/kaynaklar.json "$D/"
           cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt .
           printf "# Bugünün Reels'i (%s)\n\n- Video: [reel.mp4](reel.mp4)\n- Kapak: [kapak.jpg](kapak.jpg)\n- Açıklama: [aciklama.txt](aciklama.txt)\n" "$D" > README.md
           git add -A && git commit -q -m "Reels $D (test)" && git push -q origin reels
