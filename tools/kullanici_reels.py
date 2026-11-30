@@ -1,0 +1,89 @@
+"""Kullanıcının çektiği/kurguladığı videoya yazı + logo ekler (30 Kasım). Videonun çözünürlüğü ve kare hızı korunur.
+
+Kullanım: python3 tools/kullanici_reels.py <video> <post.json> <zaman_cizelgesi.json> <çıktı.mp4>
+Zaman çizelgesi: [{"t0": 0, "t1": 2.5, "kind": "bait|hook|proof|label|center", "text": "..."}]
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from bot.reel import CSS, FONTS, overlays  # noqa: E402
+
+
+def probe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=width,height,r_frame_rate,bit_rate", "-of", "json", path], capture_output=True, text=True, check=True).stdout
+    s = json.loads(out)["streams"][0]
+    return s["width"], s["height"], s["r_frame_rate"], int(s.get("bit_rate", 0))
+
+
+def page(body, fonts=FONTS):
+    return f'<!doctype html><html><head><meta charset="utf-8">{fonts}<style>{CSS}</style></head><body>{body}</body></html>'
+
+
+def main(video, post_json, plan_json, out, chrome=None, fonts=FONTS):
+    from playwright.sync_api import sync_playwright
+    w, h, fps, br = probe(video)
+    scale = w / 1080
+    p = json.loads(Path(post_json).read_text(encoding="utf-8"))["pick"]
+    plan = json.loads(Path(plan_json).read_text(encoding="utf-8"))
+    base = overlays(p, {})
+    work = Path(out).parent / "_ov"
+    work.mkdir(parents=True, exist_ok=True)
+    logo = page('<div class="brand">ucuzbilet<span>ankara</span></div>', fonts)
+    pngs = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(**({"executable_path": chrome} if chrome else {}))
+        pg = b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=scale)
+
+        def shot(html, name):
+            f = work / f"{name}.html"
+            f.write_text(html.replace(FONTS, fonts), encoding="utf-8")
+            pg.goto(f.as_uri(), wait_until="networkidle")
+            pg.evaluate("document.fonts.ready")
+            png = work / f"{name}.png"
+            pg.screenshot(path=str(png), omit_background=True)
+            return png
+
+        logo_png = shot(logo, "logo")
+        for i, it in enumerate(plan):
+            k, t = it["kind"], it.get("text", "")
+            if k in ("bait", "hook", "proof"):
+                html = base[k].replace('<div class="brand">ucuzbilet<span>ankara</span></div>', "")
+                if k == "bait" and t:
+                    html = page(f'<div class="wrap" style="top:640px"><div class="cap" style="font-size:96px">{t}</div></div>', fonts)
+            elif k == "label":
+                sub = it.get("sub", "")
+                html = page(f'<div class="wrap" style="top:300px"><div class="cap" style="font-size:66px">{t}</div>'
+                            + (f'<div class="cap" style="font-size:40px;font-weight:800">{sub}</div>' if sub else "") + "</div>", fonts)
+            else:  # center
+                html = page(f'<div class="wrap" style="top:760px"><div class="cap" style="font-size:76px">{t}</div></div>', fonts)
+            pngs.append((shot(html, f"ov{i:02d}"), it["t0"], it["t1"]))
+        b.close()
+    # ffmpeg: logo sürekli + zamanlı katmanlar; yüksek kaliteli yeniden kodlama (aynı çözünürlük/kare hızı)
+    inputs = ["-i", video, "-loop", "1", "-i", str(logo_png)]
+    for png, _, _ in pngs:
+        inputs += ["-loop", "1", "-i", str(png)]
+    chain, last = [], "[0:v]"
+    chain.append(f"{last}[1:v]overlay=0:0:shortest=1[v1]")
+    last = "[v1]"
+    for j, (_, t0, t1) in enumerate(pngs):
+        nxt = f"[v{j + 2}]"
+        chain.append(f"{last}[{j + 2}:v]overlay=0:0:shortest=1:enable='between(t,{t0},{t1 - 0.001})'{nxt}")
+        last = nxt
+    chain.append(f"{last}format=yuv420p[vout]")
+    target = max(br, 40_000_000)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain),
+           "-map", "[vout]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "14",
+           "-maxrate", str(int(target * 1.3)), "-bufsize", str(int(target * 2)), "-profile:v", "high", "-level", "5.2",
+           "-r", fps, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+           "-c:a", "copy", "-movflags", "+faststart", out]
+    subprocess.run(cmd, check=True)
+    print("tamam:", out, probe(out))
+
+
+if __name__ == "__main__":
+    import os
+    main(*sys.argv[1:5], chrome=os.environ.get("CHROME_PATH"))
