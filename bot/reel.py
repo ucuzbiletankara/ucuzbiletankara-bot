@@ -74,6 +74,17 @@ def photo_score(path: Path) -> float:
     return colorful * min(1.0, im.mean() / 255 / 0.45)
 
 
+def sharp_pick(v: dict) -> tuple[dict | None, bool]:
+    """Pixabay boyutlarından 1080×1920'ye büyütmeden yetecek en küçüğü (4K yatay ya da ≥1080 genişlikte dikey).
+    Yoksa en büyüğü (keskin değil). Dönüş: (seçim, keskin_mi)."""
+    sizes = [v[k] for k in ("large", "medium", "small") if v.get(k, {}).get("url") and v[k].get("size", 0) < 260_000_000]
+    ok = [x for x in sizes if (x["height"] >= x["width"] and x["width"] >= 1080) or (x["width"] > x["height"] and x["height"] >= 1900)]
+    if ok:
+        return min(ok, key=lambda x: x["width"] * x["height"]), True
+    big = max(sizes, key=lambda x: x["width"] * x["height"], default=None)
+    return (big if big and min(big["width"], big["height"]) >= 1080 else None), False
+
+
 # ---------------------------------------------------------------- videolar
 def pixabay_clips(city_en: str, key: str, need: int, extra: list[str] = ()) -> list[dict]:
     names = {city_en.lower()}
@@ -102,51 +113,49 @@ def pixabay_clips(city_en: str, key: str, need: int, extra: list[str] = ()) -> l
             hit = any(n in tags or n in text.split(", ") or f" {n}" in f" {text}" for n in names)
             if h["id"] in seen or tags & BLOCK_TAGS or not hit or h.get("duration", 0) < 4:
                 continue
-            v = h["videos"]
-            best = next((v[s] for s in ("large", "medium") if v.get(s, {}).get("url") and v[s].get("height", 0) >= 1080
-                         and v[s].get("size", 0) < 90_000_000), None)
+            best, sharp = sharp_pick(h["videos"])
             if not best:
                 continue
             seen.add(h["id"])
-            out.append({"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"],
+            out.append({"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"], "sharp": sharp,
                         "duration": h["duration"], "tags": h.get("tags", ""), "page": h.get("pageURL")})
-        if len(out) >= need:
+        if sum(1 for o in out if o["sharp"]) >= need:
             break
+    out.sort(key=lambda o: not o["sharp"])  # keskinler önce
     return out[:need]
 
 
 def landmark_clips(code: str, key: str) -> list[dict]:
-    """config/reel_landmarks.yaml'daki ünlü yerler: her yer için etiketinde yerin adı geçen en popüler klip."""
+    """config/reel_landmarks.yaml'daki ünlü yerler: etiketinde yerin adı geçen klipler, 4K/dikey olanlar önde."""
     import yaml
     f = Path(__file__).resolve().parent.parent / "config" / "reel_landmarks.yaml"
     marks = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get(code, []) if f.exists() else []
     out, seen = [], set()
     for q, label, must in marks:
         try:
-            r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 20,
+            r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 30,
                              "safesearch": "true", "order": "popular"}, timeout=30)
             r.raise_for_status()
         except requests.RequestException:
             continue
-        for h in r.json().get("hits", []):
+        cands = []
+        for rank, h in enumerate(r.json().get("hits", [])):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
             text = ", ".join(tags)
             if h["id"] in seen or tags & BLOCK_TAGS or must.lower() not in text or h.get("duration", 0) < 4:
                 continue
-            v = h["videos"]
-            best = next((v[s_] for s_ in ("large", "medium") if v.get(s_, {}).get("url") and v[s_].get("height", 0) >= 1080
-                         and v[s_].get("size", 0) < 90_000_000), None)
+            best, sharp = sharp_pick(h["videos"])
             if not best:
                 continue
-            seen.add(h["id"])
-            cand = {"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"], "duration": h["duration"],
-                    "tags": h.get("tags", ""), "page": h.get("pageURL"), "label": label}
-            if out and out[-1]["label"] == label:
-                out[-1].setdefault("alts", []).append(cand)
-                if len(out[-1]["alts"]) >= 2:
-                    break
-            else:
-                out.append(cand)
+            cands.append((0 if sharp else 1, rank, {"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"],
+                          "duration": h["duration"], "tags": h.get("tags", ""), "page": h.get("pageURL"), "label": label,
+                          "sharp": sharp}))
+        cands.sort(key=lambda x: (x[0], x[1]))
+        if cands:
+            main = cands[0][2]
+            main["alts"] = [c[2] for c in cands[1:3]]
+            seen.update(c[2]["id"] for c in cands[:3])
+            out.append(main)
     return out
 
 
@@ -187,14 +196,14 @@ def prepare(src: dict, work: Path, strict: bool) -> bool:
         scored = [x for x in scored if x[0] is not None]
         if not scored or (strict and scored[0][0] < 0.45):
             continue
-        src.update({k: cand[k] for k in ("id", "url", "duration", "tags", "page")})
+        src.update({k: cand[k] for k in ("id", "url", "duration", "tags", "page", "w", "h", "sharp") if k in cand})
         src["file"] = f
         src["starts"] = [t for _, t in scored[:2]] or [0.5]
         return True
     return False
 
 
-def cut(src: str, start: float, dur: float, dst: Path, still: bool = False):
+def cut(src: str, start: float, dur: float, dst: Path, still: bool = False, sharp: bool = True):
     """Kaynaktan dur sn'lik 1080×1920 parça (yatay videoda ortadan kırpma; fotoğrafta hafif zoom)."""
     if still:
         n = int(dur * FPS)
@@ -202,9 +211,10 @@ def cut(src: str, start: float, dur: float, dst: Path, still: bool = False):
               f"zoompan=z='1+0.0015*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", src, "-t", f"{dur:.3f}", "-vf", vf]
     else:
-        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,eq=saturation=1.12:contrast=1.04"
+        vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},setsar=1,"
+              "eq=saturation=1.1:contrast=1.03" + ("" if sharp else ",unsharp=5:5:0.6:5:5:0.0"))
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", src, "-t", f"{dur:.3f}", "-vf", vf]
-    subprocess.run(cmd + ["-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(dst)], check=True)
+    subprocess.run(cmd + ["-an", "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-pix_fmt", "yuv420p", str(dst)], check=True)
 
 
 # ---------------------------------------------------------------- yazı katmanları (Playwright)
@@ -448,7 +458,7 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
                     used[src["id"]] = n_used + 1
                     st = src["starts"][min(n_used, len(src["starts"]) - 1)] + (0.8 if n_used >= len(src["starts"]) else 0)
                     st = min(st, max(0, src["duration"] - dur - 0.3))
-                    cut(str(src["file"]), st, dur, seg)
+                    cut(str(src["file"]), st, dur, seg, sharp=src.get("sharp", True))
                 else:
                     cut(str(src), 0, dur, seg, still=True)
             except subprocess.CalledProcessError:
@@ -464,7 +474,7 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
         f = work / f"fin_{i:02d}.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(seg), "-i", str(work / f"ov_{ov}.png"),
                         "-filter_complex", "[0:v][1:v]overlay=0:0,format=yuv420p", "-t", f"{SEGMENTS[i][1]:.3f}",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(f)], check=True)
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "12", str(f)], check=True)
         finals.append(f)
     lst = work / "list.txt"
     lst.write_text("".join(f"file '{f}'\n" for f in finals))
@@ -472,11 +482,12 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     music(work / "m.wav", total)
     mp4 = out / "reel.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(work / "m.wav"),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "16M", "-bufsize", "32M",
+                    "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(mp4), "-frames:v", "1", "-q:v", "2", str(out / "kapak.jpg")], check=True)
     (out / "aciklama.txt").write_text(caption(p), encoding="utf-8")
-    (out / "kaynaklar.json").write_text(json.dumps([{"id": cl["id"], "label": cl.get("label"), "page": cl["page"], "tags": cl["tags"]} for cl in clips],
+    (out / "kaynaklar.json").write_text(json.dumps([{"id": cl["id"], "label": cl.get("label"), "res": f"{cl.get('w')}x{cl.get('h')}", "sharp": cl.get("sharp"), "page": cl["page"], "tags": cl["tags"]} for cl in clips],
                                                    ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.rmtree(work)
     print(f"Reels hazır: {mp4} ({total:.1f} sn, {len(clips)} Pixabay klibi)")
