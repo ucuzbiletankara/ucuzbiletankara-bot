@@ -37,7 +37,7 @@ COUNTRY_TR = {
     "GR": "Yunanistan", "BG": "Bulgaristan", "HR": "Hırvatistan", "IE": "İrlanda", "NO": "Norveç", "FI": "Finlandiya",
     "TH": "Tayland", "JP": "Japonya", "KR": "Kore",
 }
-FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800;1,900&family=Inter:wght@500;600;700;800'
+FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800;1,900&family=Inter:wght@500;600;700;800&family=Space+Grotesk:wght@700'
          '&display=swap" rel="stylesheet">')
 BLOCK_TAGS = {"cartoon", "animation", "3d", "render", "military", "war", "fire", "protest", "police", "crash", "ai generated",
               "flag", "map", "globe", "illustration", "drawing", "painting", "engraving", "text", "logo",
@@ -145,11 +145,38 @@ CSS = """*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;backgr
 .leg .mid{flex:1;text-align:center;font-size:20px;color:#4A5A72;font-weight:600}
 .leg .bar{height:3px;background:#0F1E33;margin:8px 0;position:relative}
 .leg .d{font-size:22px;font-weight:700;color:#4A5A72;width:120px}
+.brand{position:absolute;top:190px;left:56px;font-family:'Space Grotesk',Inter;font-weight:700;font-size:38px;color:#fff;
+  letter-spacing:-.5px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.brand span{color:#FFC533}
 .price{background:#FFC533;padding:16px 34px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:30px}"""
 
 
 def page(body: str) -> str:
-    return f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{body}</body></html>'
+    brand = '<div class="brand">ucuzbilet<span>ankara</span></div>'
+    return f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body>{brand}{body}</body></html>'
+
+
+def dative(name: str) -> str:
+    vowels = "aeıioöuüAEIİOÖUÜ"
+    last = next((ch for ch in reversed(name) if ch in vowels), "a").lower()
+    return f"{name}'{'y' if name[-1] in vowels else ''}{'a' if last in 'aıou' else 'e'}"
+
+
+def olta(p: dict) -> str:
+    """Açılış oltası (kullanıcı kararı, 30 Kasım): her gün kalıplar arasında döner. Yanlış iddia yok."""
+    city = p["city_name"]
+    k = [
+        "🚨 Ankaralılar, bu fiyatı kaçırmayın!",
+        f"Ankara'dan {dative(city)} bu fiyata uçulur mu? 👀",
+        f"Esenboğa'dan direkt {city}, fiyatı gör 👀",
+        "Aktarma yok, bekleme yok, Esenboğa'dan direkt ✈️",
+        f"{city} tatili bu kadar ucuz olur mu? 🤔",
+    ]
+    if p.get("mode") == "firsat":
+        k.append(f"🚨 Ankaralılar, {city} bileti düştü!")
+    # Ana kalıp "Ankaralılar, bu fiyatı kaçırmayın!" (kullanıcının tercihi): günlerin yarısında o, kalanında diğerleri dönüşümlü
+    n = date.today().toordinal()
+    return k[0] if n % 2 == 0 else k[1 + (n // 2) % (len(k) - 1)]
 
 
 def overlays(p: dict, c: dict) -> dict[str, str]:
@@ -180,9 +207,12 @@ def overlays(p: dict, c: dict) -> dict[str, str]:
  <div class="price"><span>{airline} {p.get('flight_number', '')} · yerel saat</span><span>{tl(p['price'])}</span></div>
 </div></div>""")
     loc = page(f"""<div class="wrap" style="top:250px"><div class="cap" style="font-size:54px;font-weight:800">📍{city}, {COUNTRY_TR.get(p.get('country', ''), '')} {fl}</div></div>""")
-    send = page("""<div class="wrap" style="top:250px"><div class="cap" style="font-size:58px;font-weight:800">📩 Gideceğin kişiye gönder</div></div>""")
-    follow = page("""<div class="wrap" style="top:250px"><div class="cap" style="font-size:58px;font-weight:800">Ankara'dan ucuza gezmek<br>için takipte kal ✈️</div></div>""")
-    return {"hook": hook, "proof": proof, "loc": loc, "send": send, "follow": follow}
+    bait = page(f"""<div class="wrap" style="top:640px"><div class="cap" style="font-size:96px">{olta(p)}</div></div>""")
+    mid = lambda t: page(f"""<div class="wrap" style="top:700px"><div class="cap" style="font-size:76px">{t}</div></div>""")
+    send = mid("💌 Birlikte gitmek istediğin<br>kişiye gönder")
+    guide = mid(f"📌 {city} rehberi<br>profildeki {city} paylaşımında")
+    follow = mid("✈️ Ankara'dan direkt uçuş<br>fırsatları için takip et")
+    return {"bait": bait, "hook": hook, "proof": proof, "loc": loc, "send": send, "guide": guide, "follow": follow}
 
 
 def render_overlays(html: dict[str, str], out: Path, chrome=None):
@@ -252,13 +282,13 @@ def caption(p: dict) -> str:
 
 
 # ---------------------------------------------------------------- ana akış
-SEGMENTS = [  # (overlay, süre)
-    ("hook", 1.0), ("hook", 1.0), ("hook", 1.0),
+SEGMENTS = [  # (yazı katmanı, süre) — kullanıcıyla kararlaştırılan akış (30 Kasım)
+    ("bait", 0.8), ("bait", 0.8),
+    ("hook", 1.0), ("hook", 1.0),
     ("proof", 1.1), ("proof", 1.1),
     ("loc", 0.8), ("loc", 0.8), ("loc", 0.8), ("loc", 0.8), ("loc", 0.8),
-    ("send", 0.9), ("send", 0.9),
-    ("follow", 1.0), ("follow", 1.0),
-    ("hook", 1.0),
+    ("send", 1.6), ("guide", 1.6), ("follow", 1.7),
+    ("bait", 0.8),
 ]
 
 
