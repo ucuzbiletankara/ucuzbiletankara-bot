@@ -40,7 +40,9 @@ COUNTRY_TR = {
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800;1,900&family=Inter:wght@500;600;700;800'
          '&display=swap" rel="stylesheet">')
 BLOCK_TAGS = {"cartoon", "animation", "3d", "render", "military", "war", "fire", "protest", "police", "crash", "ai generated",
-              "flag", "map", "globe", "illustration", "drawing", "painting", "engraving", "text", "logo"}
+              "flag", "map", "globe", "illustration", "drawing", "painting", "engraving", "text", "logo",
+              "fantasy", "mythology", "myth", "sci-fi", "futuristic", "origami", "paper", "craft", "hand", "hands",
+              "bird", "duck", "goose", "animal", "wildlife", "digital art", "generated", "ai"}
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -83,10 +85,10 @@ def pixabay_clips(city_en: str, key: str, need: int, extra: list[str] = ()) -> l
     out, seen = [], set()
     GENERIC = {"city", "street", "old", "town", "view", "night", "day", "the", "of", "and", "in", "historic", "center", "centre"}
     qs = [(q, None) for q in (city_en, f"{city_en} city", f"{city_en} street", f"{city_en} travel")]
-    for e in extra:  # postta geçen yerler (photo_query): etikette yerin ayırt edici kelimesi aranır
+    for e in extra:  # postta geçen yerler: "<şehir> <yer>" diye aranır, etikette şehir adı yine şart
         words = [w for w in e.lower().split() if w not in GENERIC and w not in names and len(w) > 2]
         if words:
-            qs.append((e, words[0]))
+            qs.append((f"{city_en} {words[0]}", None))
     for q, must in qs:
         try:
             r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 30,
@@ -97,7 +99,7 @@ def pixabay_clips(city_en: str, key: str, need: int, extra: list[str] = ()) -> l
         for h in r.json().get("hits", []):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
             text = " ".join(tags)
-            hit = (must in text) if must else any(n in text for n in names)
+            hit = any(n in tags or n in text.split(", ") or f" {n}" in f" {text}" for n in names)
             if h["id"] in seen or tags & BLOCK_TAGS or not hit or h.get("duration", 0) < 4:
                 continue
             v = h["videos"]
