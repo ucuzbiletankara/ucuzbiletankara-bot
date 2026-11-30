@@ -115,6 +115,36 @@ def pixabay_clips(city_en: str, key: str, need: int, extra: list[str] = ()) -> l
     return out[:need]
 
 
+def landmark_clips(code: str, key: str) -> list[dict]:
+    """config/reel_landmarks.yaml'daki ünlü yerler: her yer için etiketinde yerin adı geçen en popüler klip."""
+    import yaml
+    f = Path(__file__).resolve().parent.parent / "config" / "reel_landmarks.yaml"
+    marks = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get(code, []) if f.exists() else []
+    out, seen = [], set()
+    for q, label, must in marks:
+        try:
+            r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 20,
+                             "safesearch": "true", "order": "popular"}, timeout=30)
+            r.raise_for_status()
+        except requests.RequestException:
+            continue
+        for h in r.json().get("hits", []):
+            tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
+            text = ", ".join(tags)
+            if h["id"] in seen or tags & BLOCK_TAGS or must.lower() not in text or h.get("duration", 0) < 4:
+                continue
+            v = h["videos"]
+            best = next((v[s_] for s_ in ("large", "medium") if v.get(s_, {}).get("url") and v[s_].get("height", 0) >= 1080
+                         and v[s_].get("size", 0) < 90_000_000), None)
+            if not best:
+                continue
+            seen.add(h["id"])
+            out.append({"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"], "duration": h["duration"],
+                        "tags": h.get("tags", ""), "page": h.get("pageURL"), "label": label})
+            break
+    return out
+
+
 def cut(src: str, start: float, dur: float, dst: Path, still: bool = False):
     """Kaynaktan dur sn'lik 1080×1920 parça (yatay videoda ortadan kırpma; fotoğrafta hafif zoom)."""
     if still:
@@ -179,7 +209,7 @@ def olta(p: dict) -> str:
     return k[0] if n % 2 == 0 else k[1 + (n // 2) % (len(k) - 1)]
 
 
-def overlays(p: dict, c: dict) -> dict[str, str]:
+def overlays(p: dict, c: dict, labels: list[str] | None = None) -> dict[str, str]:
     rt = p["format"] == "rt"
     city = p["city_name"]
     fl = flag(p.get("country", ""))
@@ -207,12 +237,17 @@ def overlays(p: dict, c: dict) -> dict[str, str]:
  <div class="price"><span>{airline} {p.get('flight_number', '')} · yerel saat</span><span>{tl(p['price'])}</span></div>
 </div></div>""")
     loc = page(f"""<div class="wrap" style="top:250px"><div class="cap" style="font-size:54px;font-weight:800">📍{city}, {COUNTRY_TR.get(p.get('country', ''), '')} {fl}</div></div>""")
+    sub = f"{city}, {COUNTRY_TR.get(p.get('country', ''), '')} {fl}"
     bait = page(f"""<div class="wrap" style="top:640px"><div class="cap" style="font-size:96px">{olta(p)}</div></div>""")
     mid = lambda t: page(f"""<div class="wrap" style="top:700px"><div class="cap" style="font-size:76px">{t}</div></div>""")
     send = mid("💌 Birlikte gitmek istediğin<br>kişiye gönder")
     guide = mid(f"📌 {city} rehberi<br>profildeki {city} paylaşımında")
     follow = mid("✈️ Ankara'dan direkt uçuş<br>fırsatları için takip et")
-    return {"bait": bait, "hook": hook, "proof": proof, "loc": loc, "send": send, "guide": guide, "follow": follow}
+    res = {"bait": bait, "hook": hook, "proof": proof, "loc": loc, "send": send, "guide": guide, "follow": follow}
+    for i, lb in enumerate(labels or []):
+        res[f"loc_{i}"] = page(f"""<div class="wrap" style="top:250px"><div class="cap" style="font-size:66px">📍{lb}</div>
+<div class="cap" style="font-size:40px;font-weight:800">{sub}</div></div>""")
+    return res
 
 
 def render_overlays(html: dict[str, str], out: Path, chrome=None):
@@ -282,13 +317,11 @@ def caption(p: dict) -> str:
 
 
 # ---------------------------------------------------------------- ana akış
-SEGMENTS = [  # (yazı katmanı, süre) — kullanıcıyla kararlaştırılan akış (30 Kasım)
-    ("bait", 0.8), ("bait", 0.8),
-    ("hook", 1.0), ("hook", 1.0),
-    ("proof", 1.1), ("proof", 1.1),
-    ("loc", 0.8), ("loc", 0.8), ("loc", 0.8), ("loc", 0.8), ("loc", 0.8),
-    ("send", 1.6), ("guide", 1.6), ("follow", 1.7),
-    ("bait", 0.8),
+SEGMENTS = [  # (yazı katmanı, süre) — 30 Kasım: daha uzun/sakin, ünlü yerler adıyla
+    ("bait", 2.0), ("hook", 2.5), ("proof", 2.6),
+    ("loc_0", 1.9), ("loc_1", 1.9), ("loc_2", 1.9), ("loc_3", 1.9), ("loc_4", 1.9),
+    ("send", 2.0), ("guide", 2.0), ("follow", 2.2),
+    ("bait", 1.2),
 ]
 
 
@@ -301,20 +334,26 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     city_en = c.get("city_en") or p["city_name"]
     key = os.environ.get("PIXABAY_API_KEY", "")
     need = len(SEGMENTS) - 1
-    extra = [it.get("photo_query", "") for sec in ("sights_1", "sights_2") for it in c.get(sec, {}).get("items", [])]
-    clips = pixabay_clips(city_en, key, need, [e for e in extra if e]) if key else []
-    rnd = random.Random(p.get("out_date", "") + p["city"])
-    rnd.shuffle(clips)
+    marks = landmark_clips(p["city"], key) if key else []
+    extra = pixabay_clips(city_en, key, need) if key and len(marks) < need else []
+    have = {m["id"] for m in marks}
+    clips = marks + [dict(x, label=None) for x in extra if x["id"] not in have]
     photos = [ph for ph in [post_dir / "cover.jpg"] + sorted(post_dir.glob("sights_*.jpg")) if ph.exists()]
     photos.sort(key=lambda f: -photo_score(f))
     # Videolar önce; 10'dan az video varsa en canlı fotoğraflar (hareketli) aralara serpiştirilir.
     sources = [("v", cl) for cl in clips]
-    fill = [("p", ph) for ph in photos[: max(0, 10 - len(clips))]]
-    for j, ph in enumerate(fill):
-        sources.insert(min(len(sources), 2 + j * 2), ph)
+    fill = [("p", ph) for ph in photos[: max(0, 8 - len(clips))]]
+    if len(clips) >= 3:  # ünlü yer klipleri açılışta kalsın; fotoğraflar sona
+        sources += fill
+    else:
+        for j, ph in enumerate(fill):
+            sources.insert(min(len(sources), 1 + j * 2), ph)
     if not sources:
         raise SystemExit("Reels için görüntü yok")
-    render_overlays(overlays(p, c), work, chrome)
+    # loc_* sahneleri: bait/hook/proof'ta kullanılmayan ünlü yerler (adıyla); yetmezse kalan klipler (şehir adıyla)
+    loc_src = sources[3:] + sources[:3]
+    labels = [(src.get("label") if kind == "v" else None) or p["city_name"] for kind, src in loc_src[:5]]
+    render_overlays(overlays(p, c, labels), work, chrome)
     def local(cl: dict) -> Path | None:
         f = work / f"src_{cl['id']}.mp4"
         if not f.exists():
@@ -331,13 +370,15 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     def ok(f: Path) -> bool:
         return f.exists() and f.stat().st_size > 10_000
 
+    order = sources[:3] + loc_src[:5]
+    order += sources  # kapanış sahneleri için baştan tekrar (farklı bölümlerden)
     parts, k = [], 0
     for i, (ov, dur) in enumerate(SEGMENTS):
         if i == len(SEGMENTS) - 1:  # döngü: ilk parçayı tekrar kullan
             parts.append((parts[0][0], ov)); continue
         seg = work / f"seg_{i:02d}.mp4"
-        for _ in range(len(sources) * 2):
-            kind, src = sources[k % len(sources)]
+        for _ in range(len(order) * 2):
+            kind, src = order[k % len(order)]
             k += 1
             try:
                 if kind == "v":
@@ -345,7 +386,7 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
                     if not f:
                         continue
                     dd = src["duration"]
-                    rnd_pos = [0.3, 0.75, 0.1, 0.55][min(3, (k - 1) // max(1, len(sources)))]
+                    rnd_pos = [0.3, 0.3, 0.7, 0.1][min(3, (k - 1) // max(1, len(order) // 2))]
                     start = min(max(0.5, dd * rnd_pos), max(0, dd - dur - 0.5))
                     cut(str(f), start, dur, seg)
                 else:
@@ -375,7 +416,7 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", str(mp4), "-frames:v", "1", "-q:v", "2", str(out / "kapak.jpg")], check=True)
     (out / "aciklama.txt").write_text(caption(p), encoding="utf-8")
-    (out / "kaynaklar.json").write_text(json.dumps([{"id": cl["id"], "page": cl["page"], "tags": cl["tags"]} for cl in clips],
+    (out / "kaynaklar.json").write_text(json.dumps([{"id": cl["id"], "label": cl.get("label"), "page": cl["page"], "tags": cl["tags"]} for cl in clips],
                                                    ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.rmtree(work)
     print(f"Reels hazır: {mp4} ({total:.1f} sn, {len(clips)} Pixabay klibi)")
