@@ -1,0 +1,42 @@
+name: Reels (test, son post)
+
+# onizleme dalındaki son posttan Reels üretip "reels" dalına yazar. Paylaşmaz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji >/dev/null
+      - name: Son post
+        run: |
+          git fetch -q origin onizleme
+          mkdir -p output/post && git archive origin/onizleme | tar -x -C output/post
+      - name: Reels üret ve yaz
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m bot.reel output/post /tmp/reel
+          D=$(TZ=Europe/Istanbul date +%F)
+          mkdir -p /tmp/reels && cd /tmp/reels
+          git init -q -b reels
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          git pull -q origin reels 2>/dev/null || true
+          mkdir -p "$D" && cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt "$D/"
+          cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt .
+          printf "# Bugünün Reels'i (%s)\n\n- Video: [reel.mp4](reel.mp4)\n- Kapak: [kapak.jpg](kapak.jpg)\n- Açıklama: [aciklama.txt](aciklama.txt)\n" "$D" > README.md
+          git add -A && git commit -q -m "Reels $D (test)" && git push -q origin reels

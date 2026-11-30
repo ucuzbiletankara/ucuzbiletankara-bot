@@ -103,6 +103,30 @@ jobs:
           git pull -q --rebase origin main
           git push -q origin HEAD:main
 
+      # Reels (yarı otomatik, 30 Kasım): sistem üretir, kullanıcı trend sesi ekleyip paylaşır.
+      # Sonuç "reels" dalında: reel.mp4, kapak.jpg, aciklama.txt (+ arşiv için tarihli klasör).
+      - name: 4) Reels üret
+        if: success() && steps.bugun.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji >/dev/null
+          python -m bot.reel output/post /tmp/reel
+          D=$(TZ=Europe/Istanbul date +%F)
+          git fetch -q origin reels || true
+          mkdir -p /tmp/reels && cd /tmp/reels
+          git init -q -b reels
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          git pull -q origin reels 2>/dev/null || true
+          ls -d 20* 2>/dev/null | sort | head -n -6 | xargs -r rm -rf   # son 7 günü tut
+          mkdir -p "$D" && cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt "$D/"
+          cp /tmp/reel/reel.mp4 /tmp/reel/kapak.jpg /tmp/reel/aciklama.txt .
+          printf "# Bugünün Reels'i (%s)\n\n- Video: [reel.mp4](reel.mp4)\n- Kapak: [kapak.jpg](kapak.jpg)\n- Açıklama: [aciklama.txt](aciklama.txt)\n" "$D" > README.md
+          git add -A && git commit -q -m "Reels $D" && git push -q origin reels
+
       - name: Önizlemeyi "onizleme" dalına yaz
         if: always() && steps.bugun.outputs.skip != 'true'
         env:
