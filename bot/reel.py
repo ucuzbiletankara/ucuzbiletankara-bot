@@ -83,7 +83,8 @@ def pixabay_clips(city_en: str, key: str, need: int) -> list[dict]:
             if h["id"] in seen or tags & BLOCK_TAGS or not any(n in text for n in names) or h.get("duration", 0) < 4:
                 continue
             v = h["videos"]
-            best = next((v[s] for s in ("large", "medium") if v.get(s, {}).get("url") and v[s].get("height", 0) >= 1080), None)
+            best = next((v[s] for s in ("large", "medium") if v.get(s, {}).get("url") and v[s].get("height", 0) >= 1080
+                         and v[s].get("size", 0) < 90_000_000), None)
             if not best:
                 continue
             seen.add(h["id"])
@@ -258,19 +259,47 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     if not sources:
         raise SystemExit("Reels için görüntü yok")
     render_overlays(overlays(p, c), work, chrome)
-    parts = []
+    def local(cl: dict) -> Path | None:
+        f = work / f"src_{cl['id']}.mp4"
+        if not f.exists():
+            try:
+                with requests.get(cl["url"], timeout=120, stream=True) as r:
+                    r.raise_for_status()
+                    with open(f, "wb") as fh:
+                        for ch in r.iter_content(1 << 20):
+                            fh.write(ch)
+            except requests.RequestException:
+                return None
+        return f
+
+    def ok(f: Path) -> bool:
+        return f.exists() and f.stat().st_size > 10_000
+
+    parts, k = [], 0
     for i, (ov, dur) in enumerate(SEGMENTS):
         if i == len(SEGMENTS) - 1:  # döngü: ilk parçayı tekrar kullan
             parts.append((parts[0][0], ov)); continue
-        kind, src = sources[i % len(sources)]
         seg = work / f"seg_{i:02d}.mp4"
-        if kind == "v":
-            start = min(max(1.0, src["duration"] * 0.3), src["duration"] - dur - 0.5) if src["duration"] > dur + 1.5 else 0
-            if i >= len(sources):  # aynı klip ikinci kez: başka bölümünden al
-                start = max(0, src["duration"] - dur - 1)
-            cut(src["url"], start, dur, seg)
+        for _ in range(len(sources)):
+            kind, src = sources[k % len(sources)]
+            reuse = k >= len(sources)
+            k += 1
+            try:
+                if kind == "v":
+                    f = local(src)
+                    if not f:
+                        continue
+                    dd = src["duration"]
+                    start = (max(0, dd - dur - 1) if reuse else min(max(1.0, dd * 0.3), max(0, dd - dur - 0.5)))
+                    cut(str(f), start, dur, seg)
+                else:
+                    cut(str(src), 0, dur, seg, still=True)
+            except subprocess.CalledProcessError:
+                continue
+            if ok(seg):
+                break
         else:
-            cut(str(src), 0, dur, seg, still=True)
+            raise SystemExit("Reels parçası üretilemedi")
         parts.append((seg, ov))
     # her parçaya yazı katmanı ve birleştirme
     finals = []
