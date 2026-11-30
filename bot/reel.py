@@ -139,10 +139,59 @@ def landmark_clips(code: str, key: str) -> list[dict]:
             if not best:
                 continue
             seen.add(h["id"])
-            out.append({"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"], "duration": h["duration"],
-                        "tags": h.get("tags", ""), "page": h.get("pageURL"), "label": label})
-            break
+            cand = {"id": h["id"], "url": best["url"], "w": best["width"], "h": best["height"], "duration": h["duration"],
+                    "tags": h.get("tags", ""), "page": h.get("pageURL"), "label": label}
+            if out and out[-1]["label"] == label:
+                out[-1].setdefault("alts", []).append(cand)
+                if len(out[-1]["alts"]) >= 2:
+                    break
+            else:
+                out.append(cand)
     return out
+
+
+def frame_quality(f: Path, t: float) -> float | None:
+    """Klibin t. saniyesindeki 9:16 orta kesit: yeşil bitki örtüsü ve karanlık cezalı. 0..1 (yüksek iyi)."""
+    from PIL import Image
+    import io
+    try:
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(f), "-frames:v", "1",
+                              "-vf", f"scale=-2:320,crop=180:320", "-f", "image2pipe", "-vcodec", "png", "-"],
+                             capture_output=True, check=True).stdout
+        im = Image.open(io.BytesIO(raw)).convert("HSV")
+    except Exception:
+        return None
+    a = np.asarray(im, dtype=float)
+    h, sat, val = a[..., 0], a[..., 1], a[..., 2]
+    green = ((h > 40) & (h < 120) & (sat > 70) & (val > 40)).mean()
+    dark = (val < 45).mean()
+    return 1 - 1.4 * green - 0.8 * dark
+
+
+def prepare(src: dict, work: Path, strict: bool) -> bool:
+    """İndir + en iyi başlangıç noktalarını seç. strict (ünlü yer): kötü karede alternatif klibe geç."""
+    for cand in [src] + src.get("alts", []):
+        f = work / f"src_{cand['id']}.mp4"
+        if not f.exists():
+            try:
+                with requests.get(cand["url"], timeout=120, stream=True) as r:
+                    r.raise_for_status()
+                    with open(f, "wb") as fh:
+                        for ch in r.iter_content(1 << 20):
+                            fh.write(ch)
+            except requests.RequestException:
+                continue
+        dd = cand["duration"]
+        pts = [x for x in (0.6, dd * 0.12, dd * 0.3, dd * 0.5, dd * 0.7) if x < dd - 2.2]
+        scored = sorted(((frame_quality(f, t), t) for t in pts), key=lambda x: -(x[0] if x[0] is not None else -9))
+        scored = [x for x in scored if x[0] is not None]
+        if not scored or (strict and scored[0][0] < 0.45):
+            continue
+        src.update({k: cand[k] for k in ("id", "url", "duration", "tags", "page")})
+        src["file"] = f
+        src["starts"] = [t for _, t in scored[:2]] or [0.5]
+        return True
+    return False
 
 
 def cut(src: str, start: float, dur: float, dst: Path, still: bool = False):
@@ -340,6 +389,7 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     extra = pixabay_clips(city_en, key, need) if key and len(marks) < need else []
     have = {m["id"] for m in marks}
     clips = marks + [dict(x, label=None) for x in extra if x["id"] not in have]
+    clips = [cl for cl in clips if prepare(cl, work, strict=bool(cl.get("label")))]
     photos = [ph for ph in [post_dir / "cover.jpg"] + sorted(post_dir.glob("sights_*.jpg")) if ph.exists()]
     photos.sort(key=lambda f: -photo_score(f))
     # Videolar önce; 10'dan az video varsa en canlı fotoğraflar (hareketli) aralara serpiştirilir.
@@ -384,7 +434,7 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
 
     order = [bait_src, hook_src, proof_src] + loc_src
     order += named[::-1] + plain  # kapanış sahneleri: farklı klipler/bölümler
-    parts, k = [], 0
+    parts, k, used = [], 0, {}
     for i, (ov, dur) in enumerate(SEGMENTS):
         if i == len(SEGMENTS) - 1:  # döngü: ilk parçayı tekrar kullan
             parts.append((parts[0][0], ov)); continue
@@ -394,14 +444,11 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
             k += 1
             try:
                 if kind == "v":
-                    f = local(src)
-                    if not f:
-                        continue
-                    dd = src["duration"]
-                    first_use = k <= 8
-                    pos = (0.08 if src.get("label") else 0.3) if first_use else 0.65  # ünlü yer: başa yakın (yapı genelde açılışta)
-                    start = min(max(0.3, dd * pos), max(0, dd - dur - 0.5))
-                    cut(str(f), start, dur, seg)
+                    n_used = used.get(src["id"], 0)
+                    used[src["id"]] = n_used + 1
+                    st = src["starts"][min(n_used, len(src["starts"]) - 1)] + (0.8 if n_used >= len(src["starts"]) else 0)
+                    st = min(st, max(0, src["duration"] - dur - 0.3))
+                    cut(str(src["file"]), st, dur, seg)
                 else:
                     cut(str(src), 0, dur, seg, still=True)
             except subprocess.CalledProcessError:
