@@ -62,24 +62,36 @@ def main(video, post_json, plan_json, out, chrome=None, fonts=FONTS):
                 html = page(f'<div class="wrap" style="top:760px"><div class="cap" style="font-size:76px">{t}</div></div>', fonts)
             pngs.append((shot(html, f"ov{i:02d}"), it["t0"], it["t1"]))
         b.close()
-    # ffmpeg: logo sürekli + zamanlı katmanlar; yüksek kaliteli yeniden kodlama (aynı çözünürlük/kare hızı)
-    inputs = ["-i", video, "-loop", "1", "-i", str(logo_png)]
-    for png, _, _ in pngs:
-        inputs += ["-loop", "1", "-i", str(png)]
-    chain, last = [], "[0:v]"
-    chain.append(f"{last}[1:v]overlay=0:0:shortest=1[v1]")
-    last = "[v1]"
-    for j, (_, t0, t1) in enumerate(pngs):
-        nxt = f"[v{j + 2}]"
-        chain.append(f"{last}[{j + 2}:v]overlay=0:0:shortest=1:enable='between(t,{t0},{t1 - 0.001})'{nxt}")
-        last = nxt
-    chain.append(f"{last}format=yuv420p[vout]")
+    # Bellek dostu: zaman aralıklarına göre katmanları önceden tek PNG'de birleştir, tek akış olarak bindir.
+    from PIL import Image
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                               capture_output=True, text=True, check=True).stdout.strip())
+    cuts = sorted({0.0, dur} | {min(dur, max(0.0, t)) for _, a, b in pngs for t in (a, b)})
+    logo_im = Image.open(logo_png).convert("RGBA")
+    cache, lines = {}, []
+    for a, b in zip(cuts, cuts[1:]):
+        if b - a < 1e-3:
+            continue
+        mid = (a + b) / 2
+        act = tuple(str(png) for png, t0, t1 in pngs if t0 <= mid < t1)
+        if act not in cache:
+            im = logo_im.copy()
+            for f in act:
+                im.alpha_composite(Image.open(f).convert("RGBA"))
+            path = work / f"comp_{len(cache):02d}.png"
+            im.save(path)
+            cache[act] = path
+        lines.append(f"file '{cache[act]}'\nduration {b - a:.4f}\n")
+    lines.append(f"file '{cache[act]}'\n")
+    lst = work / "ov_list.txt"
+    lst.write_text("".join(lines))
     target = max(br, 40_000_000)
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain),
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-f", "concat", "-safe", "0", "-i", str(lst),
+           "-filter_complex", f"[1:v]fps={fps},format=rgba[ov];[0:v][ov]overlay=0:0:eof_action=pass,format=yuv420p[vout]",
            "-map", "[vout]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "14",
            "-maxrate", str(int(target * 1.3)), "-bufsize", str(int(target * 2)), "-profile:v", "high", "-level", "5.2",
            "-r", fps, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-           "-c:a", "copy", "-movflags", "+faststart", out]
+           "-c:a", "copy", "-movflags", "+faststart", "-t", f"{dur:.3f}", out]
     subprocess.run(cmd, check=True)
     print("tamam:", out, probe(out))
 
