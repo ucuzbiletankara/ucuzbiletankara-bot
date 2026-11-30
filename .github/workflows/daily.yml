@@ -4,9 +4,11 @@ name: Günlük post
 # Paylaşım sadece config/settings.yaml → publish.enabled: true ise yapılır.
 # Elle çalıştırmada "yayinla" işaretlenirse ayar kapalı olsa da paylaşır.
 on:
+  # Ana tetikleyici: cron-job.org her gün 12:07 TR'de workflow_dispatch gönderir (GitHub zamanlayıcısı güvenilmez).
+  # Aşağıdakiler yedek: 12:37 ve 14:07 TR. Aynı gün paylaşım varsa atlanır (scripts/gunluk_kontrol.py).
   schedule:
-    - cron: "7 16 * * *"     # 19:07 TR
-    - cron: "37 17 * * *"    # 20:37 TR yedek: GitHub zamanlayıcısı ilkini geciktirir/atlarsa. Aynı gün paylaşım varsa atlanır.
+    - cron: "37 9 * * *"     # 12:37 TR
+    - cron: "7 11 * * *"     # 14:07 TR
   workflow_dispatch:
     inputs:
       yayinla:

@@ -1,9 +1,9 @@
 """Günlük post başlamadan önce: bu çalıştırma paylaşım yapmalı mı?
 
 Kurallar (28 Kasım'da, 7 saat gecikip 02:59'da çalışan zamanlanmış iş yüzünden eklendi):
-1. Zamanlanmış (schedule) çalıştırma sadece 18:00–23:00 (Türkiye) arasında paylaşır. GitHub işi geciktirip
+1. Zamanlanmış (schedule) çalıştırma sadece 11:00–17:00 (Türkiye) arasında paylaşır. GitHub işi geciktirip
    gece ya da ertesi gün başlatırsa atlanır. Elle başlatılan çalıştırmaya bu kural uygulanmaz.
-2. Aynı gün (Türkiye) paylaşım varsa ya da son paylaşımın üstünden 18 saat geçmediyse atlanır.
+2. Aynı gün (Türkiye) paylaşım varsa ya da son paylaşımın üstünden 10 saat geçmediyse atlanır.
 3. Elle başlatırken "kontrolu_atla" işaretlenirse bu kontrol yapılmaz.
 Kullanım: python3 scripts/gunluk_kontrol.py <history.json> <event_name>  → "skip" ya da "ok" yazar.
 """
@@ -13,8 +13,8 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 TR = ZoneInfo("Europe/Istanbul")
-WINDOW = (18, 23)
-MIN_GAP = timedelta(hours=18)
+WINDOW = (11, 17)  # zamanlanmış (yedek) iş sadece 11:00–17:00 TR arası paylaşır (30 Kasım: paylaşım saati 12:07)
+MIN_GAP = timedelta(hours=10)
 
 
 def decide(history: list, event: str, now: datetime) -> tuple[bool, str]:
@@ -30,7 +30,7 @@ def decide(history: list, event: str, now: datetime) -> tuple[bool, str]:
             if when.tzinfo is None:
                 when = when.replace(tzinfo=TR)
             if now - when < MIN_GAP:
-                return False, f"son paylaşım {when:%d.%m %H:%M}, 18 saat geçmedi; atlanıyor"
+                return False, f"son paylaşım {when:%d.%m %H:%M}, 10 saat geçmedi; atlanıyor"
     return True, "paylaşıma uygun"
 
 
