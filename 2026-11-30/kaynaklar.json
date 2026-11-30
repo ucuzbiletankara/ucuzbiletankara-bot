@@ -1,72 +1,92 @@
 [
  {
-  "id": 16995,
-  "page": "https://pixabay.com/videos/id-16995/",
-  "tags": "transport, public transport, city, transportation, urban, track, drive, europe, transit, road, barcelona, spain, car, bus, railroad"
- },
- {
-  "id": 159458,
-  "page": "https://pixabay.com/videos/id-159458/",
-  "tags": "people, street, society, to walk, influx, tourism, barcelona, urban"
- },
- {
-  "id": 48688,
-  "page": "https://pixabay.com/videos/id-48688/",
-  "tags": "barcelona, street, people, europe, city, spain, urban, architecture, building, travel, catalonia, tourism, spanish, walk"
- },
- {
-  "id": 33430,
-  "page": "https://pixabay.com/videos/id-33430/",
-  "tags": "barcelona, church, street, architecture, spain, cathedral, catalonia, religion, building, tourism, famous, gaudi, gaudí, europe, interior, construction, monument"
- },
- {
-  "id": 48683,
-  "page": "https://pixabay.com/videos/id-48683/",
-  "tags": "park, forest, statue, gold, lion, horse, chariot, monument, barcelona, spain"
- },
- {
-  "id": 29224,
-  "page": "https://pixabay.com/videos/id-29224/",
-  "tags": "castle, church, tower, city, architecture, building, religion, barcelona, monument, sky, gilded, faith, spain, travel, tourism, historic, medieval, knights, king, priest, pray, cathedral, great"
- },
- {
-  "id": 214571,
-  "page": "https://pixabay.com/videos/id-214571/",
-  "tags": "roads, roundabout, traffic, cars, barcelona, city, drone, urban"
- },
- {
-  "id": 7676,
-  "page": "https://pixabay.com/videos/id-7676/",
-  "tags": "market place, shopping mall, trade, barcelona, secondhand, spain, people, fashion, europe, tourism, spanish, european, town, tourists"
- },
- {
-  "id": 43898,
-  "page": "https://pixabay.com/videos/id-43898/",
-  "tags": "barcelona, spain, city, catalonia, camp"
- },
- {
-  "id": 49321,
-  "page": "https://pixabay.com/videos/id-49321/",
-  "tags": "street, building, path, europe, barcelona, city, architecture, narrow, travel, tourism, urban, cityscape"
- },
- {
   "id": 49322,
+  "label": "Sagrada Familia",
   "page": "https://pixabay.com/videos/id-49322/",
   "tags": "cathedral, church, building, barcelona, sagrada familia, gaudi, monument, architecture, religion, tourism, city, famous, landmark, history, culture"
  },
  {
-  "id": 48686,
-  "page": "https://pixabay.com/videos/id-48686/",
-  "tags": "barcelona, street, city, spain, facade, urban, architecture, building, travel, tourism, catalonia, europe, square, town, road, alley"
+  "id": 217179,
+  "label": "Park Güell",
+  "page": "https://pixabay.com/videos/id-217179/",
+  "tags": "barcelona, spain, park guell, gaudi, park"
+ },
+ {
+  "id": 382921,
+  "label": "Casa Batlló",
+  "page": "https://pixabay.com/videos/id-382921/",
+  "tags": "spain, catalonia, city, barcelona, sightseeing, building, architecture, art, gaudi, house, mosaic, casa batllo, facade"
+ },
+ {
+  "id": 381696,
+  "label": "La Rambla",
+  "page": "https://pixabay.com/videos/id-381696/",
+  "tags": "spain, catalonia, city, barcelona, sightseeing, building, architecture, la boqueria, la rambla, shopping"
+ },
+ {
+  "id": 107453,
+  "label": "Montjuïc",
+  "page": "https://pixabay.com/videos/id-107453/",
+  "tags": "barcelona, spain, city, urban, night, plaza españa, montjuic, architecture"
+ },
+ {
+  "id": 29224,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-29224/",
+  "tags": "castle, church, tower, city, architecture, building, religion, barcelona, monument, sky, gilded, faith, spain, travel, tourism, historic, medieval, knights, king, priest, pray, cathedral, great"
  },
  {
   "id": 58398,
+  "label": null,
   "page": "https://pixabay.com/videos/id-58398/",
   "tags": "boat, sea, beach, coast, summer, port, city, tourism, barcelona, spain, catalunya, travel"
  },
  {
+  "id": 48688,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-48688/",
+  "tags": "barcelona, street, people, europe, city, spain, urban, architecture, building, travel, catalonia, tourism, spanish, walk"
+ },
+ {
+  "id": 214571,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-214571/",
+  "tags": "roads, roundabout, traffic, cars, barcelona, city, drone, urban"
+ },
+ {
   "id": 214888,
+  "label": null,
   "page": "https://pixabay.com/videos/id-214888/",
   "tags": "buildings, sky, skyscraper, barcelona, business, office building, architecture, city, modern, spain"
+ },
+ {
+  "id": 48683,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-48683/",
+  "tags": "park, forest, statue, gold, lion, horse, chariot, monument, barcelona, spain"
+ },
+ {
+  "id": 48686,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-48686/",
+  "tags": "barcelona, street, city, spain, facade, urban, architecture, building, travel, tourism, catalonia, europe, square, town, road, alley"
+ },
+ {
+  "id": 16995,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-16995/",
+  "tags": "transport, public transport, city, transportation, urban, track, drive, europe, transit, road, barcelona, spain, car, bus, railroad"
+ },
+ {
+  "id": 49321,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-49321/",
+  "tags": "street, building, path, europe, barcelona, city, architecture, narrow, travel, tourism, urban, cityscape"
+ },
+ {
+  "id": 7676,
+  "label": null,
+  "page": "https://pixabay.com/videos/id-7676/",
+  "tags": "market place, shopping mall, trade, barcelona, secondhand, spain, people, fashion, europe, tourism, spanish, european, town, tourists"
  }
 ]
