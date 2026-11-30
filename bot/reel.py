@@ -62,8 +62,18 @@ def upper_tr(s: str) -> str:
     return s.replace("i", "İ").replace("ı", "I").upper()
 
 
+def photo_score(path: Path) -> float:
+    """Canlılık × parlaklık: soluk/siyah-beyaz fotoğraflar geride kalır."""
+    from PIL import Image
+    im = np.asarray(Image.open(path).convert("RGB").resize((160, 100)), dtype=float)
+    r, g, b = im[..., 0], im[..., 1], im[..., 2]
+    rg, yb = r - g, 0.5 * (r + g) - b
+    colorful = np.sqrt(rg.std() ** 2 + yb.std() ** 2) + 0.3 * np.sqrt(rg.mean() ** 2 + yb.mean() ** 2)
+    return colorful * min(1.0, im.mean() / 255 / 0.45)
+
+
 # ---------------------------------------------------------------- videolar
-def pixabay_clips(city_en: str, key: str, need: int) -> list[dict]:
+def pixabay_clips(city_en: str, key: str, need: int, extra: list[str] = ()) -> list[dict]:
     names = {city_en.lower()}
     try:
         from .photos import city_names
@@ -71,7 +81,13 @@ def pixabay_clips(city_en: str, key: str, need: int) -> list[dict]:
     except Exception:
         pass
     out, seen = [], set()
-    for q in (city_en, f"{city_en} city", f"{city_en} street", f"{city_en} travel", f"{city_en} landmark"):
+    GENERIC = {"city", "street", "old", "town", "view", "night", "day", "the", "of", "and", "in", "historic", "center", "centre"}
+    qs = [(q, None) for q in (city_en, f"{city_en} city", f"{city_en} street", f"{city_en} travel")]
+    for e in extra:  # postta geçen yerler (photo_query): etikette yerin ayırt edici kelimesi aranır
+        words = [w for w in e.lower().split() if w not in GENERIC and w not in names and len(w) > 2]
+        if words:
+            qs.append((e, words[0]))
+    for q, must in qs:
         try:
             r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": q, "per_page": 30,
                              "safesearch": "true", "order": "popular"}, timeout=30)
@@ -81,7 +97,8 @@ def pixabay_clips(city_en: str, key: str, need: int) -> list[dict]:
         for h in r.json().get("hits", []):
             tags = {t.strip().lower() for t in h.get("tags", "").split(",")}
             text = " ".join(tags)
-            if h["id"] in seen or tags & BLOCK_TAGS or not any(n in text for n in names) or h.get("duration", 0) < 4:
+            hit = (must in text) if must else any(n in text for n in names)
+            if h["id"] in seen or tags & BLOCK_TAGS or not hit or h.get("duration", 0) < 4:
                 continue
             v = h["videos"]
             best = next((v[s] for s in ("large", "medium") if v.get(s, {}).get("url") and v[s].get("height", 0) >= 1080
@@ -93,7 +110,7 @@ def pixabay_clips(city_en: str, key: str, need: int) -> list[dict]:
                         "duration": h["duration"], "tags": h.get("tags", ""), "page": h.get("pageURL")})
         if len(out) >= need:
             break
-    return out
+    return out[:need]
 
 
 def cut(src: str, start: float, dur: float, dst: Path, still: bool = False):
@@ -252,14 +269,17 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     city_en = c.get("city_en") or p["city_name"]
     key = os.environ.get("PIXABAY_API_KEY", "")
     need = len(SEGMENTS) - 1
-    clips = pixabay_clips(city_en, key, need) if key else []
+    extra = [it.get("photo_query", "") for sec in ("sights_1", "sights_2") for it in c.get(sec, {}).get("items", [])]
+    clips = pixabay_clips(city_en, key, need, [e for e in extra if e]) if key else []
     rnd = random.Random(p.get("out_date", "") + p["city"])
     rnd.shuffle(clips)
-    photos = [post_dir / "cover.jpg"] + sorted(post_dir.glob("sights_*.jpg"))
-    # En az 4 video varsa sadece videolar (gerekirse farklı bölümleri); azsa fotoğraflar araya girer.
+    photos = [ph for ph in [post_dir / "cover.jpg"] + sorted(post_dir.glob("sights_*.jpg")) if ph.exists()]
+    photos.sort(key=lambda f: -photo_score(f))
+    # Videolar önce; 10'dan az video varsa en canlı fotoğraflar (hareketli) aralara serpiştirilir.
     sources = [("v", cl) for cl in clips]
-    if len(clips) < 4:
-        sources += [("p", ph) for ph in photos if ph.exists()]
+    fill = [("p", ph) for ph in photos[: max(0, 10 - len(clips))]]
+    for j, ph in enumerate(fill):
+        sources.insert(min(len(sources), 2 + j * 2), ph)
     if not sources:
         raise SystemExit("Reels için görüntü yok")
     render_overlays(overlays(p, c), work, chrome)
