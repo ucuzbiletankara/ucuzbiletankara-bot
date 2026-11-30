@@ -39,7 +39,8 @@ COUNTRY_TR = {
 }
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800;1,900&family=Inter:wght@500;600;700;800'
          '&display=swap" rel="stylesheet">')
-BLOCK_TAGS = {"cartoon", "animation", "3d", "render", "military", "war", "fire", "protest", "police", "crash", "ai generated"}
+BLOCK_TAGS = {"cartoon", "animation", "3d", "render", "military", "war", "fire", "protest", "police", "crash", "ai generated",
+              "flag", "map", "globe", "illustration", "drawing", "painting", "engraving", "text", "logo"}
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -254,8 +255,11 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     clips = pixabay_clips(city_en, key, need) if key else []
     rnd = random.Random(p.get("out_date", "") + p["city"])
     rnd.shuffle(clips)
-    photos = sorted(post_dir.glob("sights_*.jpg")) + [post_dir / "cover.jpg"]
-    sources = [("v", cl) for cl in clips] + [("p", ph) for ph in photos if ph.exists()]
+    photos = [post_dir / "cover.jpg"] + sorted(post_dir.glob("sights_*.jpg"))
+    # En az 4 video varsa sadece videolar (gerekirse farklı bölümleri); azsa fotoğraflar araya girer.
+    sources = [("v", cl) for cl in clips]
+    if len(clips) < 4:
+        sources += [("p", ph) for ph in photos if ph.exists()]
     if not sources:
         raise SystemExit("Reels için görüntü yok")
     render_overlays(overlays(p, c), work, chrome)
@@ -280,9 +284,8 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
         if i == len(SEGMENTS) - 1:  # döngü: ilk parçayı tekrar kullan
             parts.append((parts[0][0], ov)); continue
         seg = work / f"seg_{i:02d}.mp4"
-        for _ in range(len(sources)):
+        for _ in range(len(sources) * 2):
             kind, src = sources[k % len(sources)]
-            reuse = k >= len(sources)
             k += 1
             try:
                 if kind == "v":
@@ -290,7 +293,8 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
                     if not f:
                         continue
                     dd = src["duration"]
-                    start = (max(0, dd - dur - 1) if reuse else min(max(1.0, dd * 0.3), max(0, dd - dur - 0.5)))
+                    rnd_pos = [0.3, 0.75, 0.1, 0.55][min(3, (k - 1) // max(1, len(sources)))]
+                    start = min(max(0.5, dd * rnd_pos), max(0, dd - dur - 0.5))
                     cut(str(f), start, dur, seg)
                 else:
                     cut(str(src), 0, dur, seg, still=True)
