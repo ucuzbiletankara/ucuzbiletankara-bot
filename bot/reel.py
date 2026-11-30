@@ -209,7 +209,7 @@ def olta(p: dict) -> str:
     return k[0] if n % 2 == 0 else k[1 + (n // 2) % (len(k) - 1)]
 
 
-def overlays(p: dict, c: dict, labels: list[str] | None = None) -> dict[str, str]:
+def overlays(p: dict, c: dict, labels: list[str] | None = None, hook_label: str | None = None) -> dict[str, str]:
     rt = p["format"] == "rt"
     city = p["city_name"]
     fl = flag(p.get("country", ""))
@@ -244,6 +244,8 @@ def overlays(p: dict, c: dict, labels: list[str] | None = None) -> dict[str, str
     guide = mid(f"📌 {city} rehberi<br>profildeki {city} paylaşımında")
     follow = mid("✈️ Ankara'dan direkt uçuş<br>fırsatları için takip et")
     res = {"bait": bait, "hook": hook, "proof": proof, "loc": loc, "send": send, "guide": guide, "follow": follow}
+    if hook_label:
+        res["hook"] = hook.replace("</body>", f"""<div class="wrap" style="top:250px"><div class="cap" style="font-size:54px;font-weight:800">📍{hook_label}</div></div></body>""")
     for i, lb in enumerate(labels or []):
         res[f"loc_{i}"] = page(f"""<div class="wrap" style="top:250px"><div class="cap" style="font-size:66px">📍{lb}</div>
 <div class="cap" style="font-size:40px;font-weight:800">{sub}</div></div>""")
@@ -350,10 +352,20 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
             sources.insert(min(len(sources), 1 + j * 2), ph)
     if not sources:
         raise SystemExit("Reels için görüntü yok")
-    # loc_* sahneleri: bait/hook/proof'ta kullanılmayan ünlü yerler (adıyla); yetmezse kalan klipler (şehir adıyla)
-    loc_src = sources[3:] + sources[:3]
-    labels = [(src.get("label") if kind == "v" else None) or p["city_name"] for kind, src in loc_src[:5]]
-    render_overlays(overlays(p, c, labels), work, chrome)
+    # Düzen (30 Kasım): ünlü yerler hep adıyla görünür. bait ve proof genel şehir klipleri (varsa), hook en ünlü yer
+    # (üstte adı), loc_* sıradaki ünlü yerler; yetmezse genel klipler "şehir adı" etiketiyle.
+    named = [x for x in sources if x[0] == "v" and x[1].get("label")]
+    plain = [x for x in sources if x not in named]
+    hook_src = named[0] if named else (plain[0] if plain else sources[0])
+    rest_named = named[1:]
+    gen = plain or named
+    bait_src, proof_src = gen[0], gen[1 % len(gen)]
+    loc_src = (rest_named + [x for x in plain if x not in (bait_src, proof_src)] + plain + named)[:5]
+    while len(loc_src) < 5:
+        loc_src.append(sources[len(loc_src) % len(sources)])
+    labels = [(src.get("label") if kind == "v" else None) or p["city_name"] for kind, src in loc_src]
+    hook_label = hook_src[1].get("label") if hook_src[0] == "v" else None
+    render_overlays(overlays(p, c, labels, hook_label), work, chrome)
     def local(cl: dict) -> Path | None:
         f = work / f"src_{cl['id']}.mp4"
         if not f.exists():
@@ -370,8 +382,8 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
     def ok(f: Path) -> bool:
         return f.exists() and f.stat().st_size > 10_000
 
-    order = sources[:3] + loc_src[:5]
-    order += sources  # kapanış sahneleri için baştan tekrar (farklı bölümlerden)
+    order = [bait_src, hook_src, proof_src] + loc_src
+    order += named[::-1] + plain  # kapanış sahneleri: farklı klipler/bölümler
     parts, k = [], 0
     for i, (ov, dur) in enumerate(SEGMENTS):
         if i == len(SEGMENTS) - 1:  # döngü: ilk parçayı tekrar kullan
@@ -386,8 +398,9 @@ def make(post_dir: Path, out: Path, chrome=None) -> Path:
                     if not f:
                         continue
                     dd = src["duration"]
-                    rnd_pos = [0.3, 0.3, 0.7, 0.1][min(3, (k - 1) // max(1, len(order) // 2))]
-                    start = min(max(0.5, dd * rnd_pos), max(0, dd - dur - 0.5))
+                    first_use = k <= 8
+                    pos = (0.08 if src.get("label") else 0.3) if first_use else 0.65  # ünlü yer: başa yakın (yapı genelde açılışta)
+                    start = min(max(0.3, dd * pos), max(0, dd - dur - 0.5))
                     cut(str(f), start, dur, seg)
                 else:
                     cut(str(src), 0, dur, seg, still=True)
