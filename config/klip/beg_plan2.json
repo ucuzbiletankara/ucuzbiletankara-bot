@@ -1,0 +1,7 @@
+[
+ {"key":"sava_i","qs":["temple of saint sava","saint sava belgrade","hram svetog save","st sava church"],"must":["sava"],"img":true,"n":8},
+ {"key":"knez_i","qs":["knez mihailova","belgrade pedestrian street","belgrade street"],"must":["knez","belgrade","beograd"],"img":true,"n":8},
+ {"key":"skadarlija_i","qs":["skadarlija","skadarska","belgrade bohemian"],"must":["skadar","belgrade","beograd"],"img":true,"n":6},
+ {"key":"pobednik_i","qs":["pobednik","belgrade victor","belgrade fortress statue","kalemegdan"],"must":["pobednik","victor","kalemegdan","belgrade"],"img":true,"n":8},
+ {"key":"gece_i","qs":["belgrade night","beograd night","belgrade lights"],"must":["belgrade","beograd"],"img":true,"n":6}
+]
