@@ -1,0 +1,62 @@
+{
+ "city": "BEG",
+ "month": "2027-02",
+ "day": "2027-02-28",
+ "ow": [
+  {
+   "price": 4592,
+   "out_date": "2027-02-28",
+   "ret_date": null,
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "BEG",
+   "flight_number": "VF 507",
+   "out_dep_time": "17:20",
+   "out_arr_time": "17:35",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  }
+ ],
+ "ow_same_day": {
+  "price": 4592,
+  "out_date": "2027-02-28",
+  "ret_date": null,
+  "airline": "VF",
+  "airline_name": "AJet",
+  "destination_airport": "BEG",
+  "flight_number": "VF 507",
+  "out_dep_time": "17:20",
+  "out_arr_time": "17:35",
+  "ret_dep_time": null,
+  "ret_arr_time": null
+ },
+ "rt": [
+  {
+   "price": 10968,
+   "out_date": "2027-02-25",
+   "ret_date": "2027-02-28",
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "BEG",
+   "flight_number": "VF 507",
+   "out_dep_time": "13:15",
+   "out_arr_time": "13:30",
+   "ret_dep_time": "18:25",
+   "ret_arr_time": "22:30"
+  },
+  {
+   "price": 12905,
+   "out_date": "2027-02-15",
+   "ret_date": "2027-02-21",
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "BEG",
+   "flight_number": "VF 507",
+   "out_dep_time": "13:15",
+   "out_arr_time": "13:30",
+   "ret_dep_time": "18:25",
+   "ret_arr_time": "22:30"
+  }
+ ],
+ "rt_same_day": null
+}
