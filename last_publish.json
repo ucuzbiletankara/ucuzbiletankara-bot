@@ -1,0 +1,38 @@
+{
+ "pick": {
+  "city": "SSH",
+  "city_name": "Şarm El-Şeyh",
+  "country": "EG",
+  "format": "ow",
+  "out_date": "2026-12-13",
+  "ret_date": null,
+  "nights": null,
+  "price": 3243,
+  "one_way_price": 3243,
+  "median_one_way": 6958,
+  "discount": 0.534,
+  "samples": 10,
+  "airline": "PC",
+  "airline_name": "Pegasus",
+  "origin_airport": "ESB",
+  "destination_airport": "SSH",
+  "duration_min": 145,
+  "season": "Kışın güneşe kaçış",
+  "holidays": [],
+  "score": 48.4,
+  "link": "https://www.aviasales.com/search/ESB1312SSH1?t=PC17971845001797189600000145ESBSSH_478bdce3a8c5809569c335a3e0b5d7bf_5298&search_date=02122026&expected_price_uuid=01a23684-5333-8030-6618-978fa491ad0a&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=C88RAGMjnxflpHzvrv5hrg&origin_airports=0&expected_price_source=share&expected_price_currency=try&expected_price=3243",
+  "notes": [
+   "İki yönü direkt uygun gidiş-dönüş bulunamadı → tek yön"
+  ],
+  "flight_number": "PC 1718",
+  "out_dep_time": "17:55",
+  "out_arr_time": "19:20",
+  "ret_dep_time": null,
+  "ret_arr_time": null,
+  "mode": "firsat"
+ },
+ "media_id": "18119948249110689",
+ "id": "18119948249110689",
+ "permalink": "https://www.instagram.com/p/DgexS-Kl5uY/",
+ "timestamp": "2026-12-03T09:07:40+0000"
+}

@@ -1,0 +1,386 @@
+{
+  "pick": {
+    "city": "SSH",
+    "city_name": "Şarm El-Şeyh",
+    "country": "EG",
+    "format": "ow",
+    "out_date": "2026-12-13",
+    "ret_date": null,
+    "nights": null,
+    "price": 3243,
+    "one_way_price": 3243,
+    "median_one_way": 6958,
+    "discount": 0.534,
+    "samples": 10,
+    "airline": "PC",
+    "airline_name": "Pegasus",
+    "origin_airport": "ESB",
+    "destination_airport": "SSH",
+    "duration_min": 145,
+    "season": "Kışın güneşe kaçış",
+    "holidays": [],
+    "score": 48.4,
+    "link": "https://www.aviasales.com/search/ESB1312SSH1?t=PC17971845001797189600000145ESBSSH_478bdce3a8c5809569c335a3e0b5d7bf_5298&search_date=02122026&expected_price_uuid=01a23684-5333-8030-6618-978fa491ad0a&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=C88RAGMjnxflpHzvrv5hrg&origin_airports=0&expected_price_source=share&expected_price_currency=try&expected_price=3243",
+    "notes": [
+      "İki yönü direkt uygun gidiş-dönüş bulunamadı → tek yön"
+    ],
+    "flight_number": "PC 1718",
+    "out_dep_time": "17:55",
+    "out_arr_time": "19:20",
+    "ret_dep_time": null,
+    "ret_arr_time": null,
+    "mode": "firsat"
+  },
+  "content": {
+    "airport_name": "Şarm El-Şeyh",
+    "city_en": "Sharm El Sheikh",
+    "cover": {
+      "subtitle": "Kışın güneşe kaçış, Kızıldeniz",
+      "photo_query": "sharm el sheikh beach"
+    },
+    "why_now": {
+      "title": "Kış güneşi Kızıldeniz'de",
+      "subtitle": "Aralık'ta sıcak deniz, sakin sahil ve uygun bir sezon",
+      "photo_query": "sharm el sheikh red sea",
+      "photo_label": "Kızıldeniz'de aralık ayı",
+      "rows": [
+        {
+          "name": "Sakin sezon",
+          "detail": "Yaz kalabalığı yok, plaj daha rahat"
+        },
+        {
+          "name": "Güneşli hava",
+          "detail": "Gündüz sıcak, gölgede serin olabilir"
+        },
+        {
+          "name": "Yılbaşı hazırlığı",
+          "detail": "31 Aralık'ta otel ve kulüp programları var"
+        },
+        {
+          "name": "Dalış sezonu",
+          "detail": "Deniz suyu açık, mercan görüşü iyi"
+        }
+      ],
+      "tip": "31 Aralık programları için rezervasyon yaptırmadan önce tarihleri kontrol et."
+    },
+    "sights_1": {
+      "title": "Dağ ve deniz arasında",
+      "items": [
+        {
+          "name": "Naama Bay",
+          "desc": "Şehrin en canlı bölgesi. Kafeler, restoranlar ve akşam yürüyüşü için ideal, sahil boyunca gezebilirsin.",
+          "photo_query": "naama bay sharm"
+        },
+        {
+          "name": "Ras Mohammed",
+          "desc": "Milli park olan bu bölgede snorkel ve dalış yapılır. Turlar genelde sabah erken başlar, yanında su al.",
+          "photo_query": "ras mohammed national park"
+        },
+        {
+          "name": "Tiran Adası",
+          "desc": "Tekne turlarıyla ulaşılan, sığ ve berrak sularıyla bilinen bir durak. Snorkel için sık tercih edilir.",
+          "photo_query": "tiran island snorkeling"
+        },
+        {
+          "name": "Sinai Dağları",
+          "desc": "Gece-gündoğumu yürüyüşü için sabah erken tur kalkar. Sıcak yerden önce yola çıkmak daha rahat olur.",
+          "photo_query": "mount sinai sunrise"
+        }
+      ]
+    },
+    "sights_2": {
+      "title": "Şehrin ritmi",
+      "items": [
+        {
+          "name": "Peace Road",
+          "desc": "Şehrin ana caddesi, mikrobüsler buradan geçer. Akşam alışveriş ve hediyelik eşya için uğrayabilirsin.",
+          "photo_query": "peace road sharm"
+        },
+        {
+          "name": "Old Market",
+          "desc": "Eski çarşı, pazarlık yapılan dar sokaklarda baharat ve hediyelik eşya bulunur. Fiyatları sormadan almadan önce karşılaştır.",
+          "photo_query": "old market sharm"
+        },
+        {
+          "name": "Marina Sahili",
+          "desc": "Limanın çevresinde yürüyüş yolu ve kafeler var. Gün batımında tekne seyri yapabilirsin.",
+          "photo_query": "sharm marina sunset"
+        },
+        {
+          "name": "Nabq Doğası",
+          "desc": "Mangrov ormanı ve çöl manzarası ile sakin bir doğa alanı. Yaya ya da araçla gidilebilir.",
+          "photo_query": "nabq protected area"
+        }
+      ]
+    },
+    "food": {
+      "title": "Kızıldeniz sofrası",
+      "items": [
+        {
+          "name": "Mezze",
+          "desc": "Humus, baba ganuş ve taze ekmekle başlayan paylaşımlı tabaklar. Akşam yemeğinin başlangıcı olarak iyi.",
+          "photo_query": "mezze platter"
+        },
+        {
+          "name": "Deniz ürünleri",
+          "desc": "Izgara balık ve karides, limana yakın restoranlarda taze olarak sunulur. Fiyatı önceden sor.",
+          "photo_query": "grilled fish egypt"
+        },
+        {
+          "name": "Ful medames",
+          "desc": "Fasulye ezmesi, zeytinyağı ve kimyonla servis edilen kahvaltılık. Sabah kafelerinde kolay bulunur.",
+          "photo_query": "ful medames"
+        },
+        {
+          "name": "Taameya",
+          "desc": "Baklagil köftesi, sabah kahvaltısında sıcak servis edilir. Yanında taze salata ve turşu ister.",
+          "photo_query": "taameya falafel"
+        }
+      ],
+      "note_title": "Dikkat",
+      "note": "Şarm'da çoğu restoran alkol servis eder. Domuz eti içeren ürünler menüde yer alabilir, sormadan sipariş verme."
+    },
+    "eat": {
+      "title": "Masaya otur",
+      "photo_query": "sharm el sheikh restaurant",
+      "items": [
+        {
+          "tag": "Sahil",
+          "name": "Naama Bay kafeleri",
+          "desc": "Deniz manzaralı, akşam için rahat ortam."
+        },
+        {
+          "tag": "Limanda",
+          "name": "Marina restoranları",
+          "desc": "Balık ve deniz ürünleri için pratik seçenek."
+        },
+        {
+          "tag": "Yerel",
+          "name": "Eski çarşı lokantaları",
+          "desc": "Uygun fiyatlı, yerel tatlar için iyi."
+        },
+        {
+          "tag": "Kahvaltı",
+          "name": "Şehir içi kafeler",
+          "desc": "Ful ve taameya için sabah erken saatlerde."
+        }
+      ],
+      "tip": "Fiyatı önce sor, hesap menüdeki servis ücretini kontrol et."
+    },
+    "stay": {
+      "title": "Hangi semtte kalmalı?",
+      "photo_query": "sharm el sheikh resort",
+      "items": [
+        {
+          "badge": "Naama",
+          "name": "Sahil otelleri",
+          "desc": "Plaja ve restoranlara yürüme mesafesi, gece hayatı yakın."
+        },
+        {
+          "badge": "Nabq",
+          "name": "Sakin bölge",
+          "desc": "Daha sessiz, doğaya yakın konaklama seçenekleri."
+        },
+        {
+          "badge": "Mari",
+          "name": "Liman çevresi",
+          "desc": "Yürüyüş yolu ve kafeler, tekne turlarına yakın."
+        },
+        {
+          "badge": "Merk",
+          "name": "Peace Road",
+          "desc": "Mikrobüsler buradan geçer, bütçe dostu seçenekler."
+        }
+      ],
+      "footnote": "Otel seçerken plaj erişimini kontrol et."
+    },
+    "transport": {
+      "title": "Havalimanından şehre",
+      "photo_query": "sharm airport taxi",
+      "cards": [
+        {
+          "label": "Taksi",
+          "name": "Taksi",
+          "desc": "En hızlı seçenek, yaklaşık 15-20 dakika sürer."
+        },
+        {
+          "label": "Mikrobüs",
+          "name": "Mikrobüs",
+          "desc": "Ucuz ama yolcu dolunca kalkar, bekleyebilirsin."
+        },
+        {
+          "label": "Transfer",
+          "name": "Transfer",
+          "desc": "Önceden ayarlanır, varış saatin ne olursa olsun garanti."
+        }
+      ],
+      "city_items": [
+        {
+          "bold": "Mikrobüs hattı",
+          "text": "Peace Road boyunca çalışır, gece saatlerinde sıklığı azalabilir."
+        },
+        {
+          "bold": "Taksi ücreti",
+          "text": "Pazarlık yap ya da önceden anlaş, yolculuk yaklaşık 20 km sürer."
+        }
+      ]
+    },
+    "tips": {
+      "title": "Gitmeden önce",
+      "items": [
+        {
+          "title": "Vize durumu",
+          "text": "Yaşa göre 15 gün damga ya da varışta vize olabiliyor, kontrol et."
+        },
+        {
+          "title": "Pasaport",
+          "text": "Pasaportun girişten en az altı ay geçerli olmalı."
+        },
+        {
+          "title": "Yerel saat",
+          "text": "Türkiye'ye göre farklı saat dilimi olabilir, uçuş saatini kontrol et."
+        },
+        {
+          "title": "Pazarlık",
+          "text": "Taksi ve hediyelik eşyada fiyatı baştan konuş."
+        },
+        {
+          "title": "Güneş koruması",
+          "text": "Kış güneşi de yakar, krem ve şapka al."
+        },
+        {
+          "title": "Dalış kuralı",
+          "text": "Dalış ve tekne turları için sağlık beyanı ve sigorta kontrol et."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Güneşe kaçmaya hazır mısın?",
+      "subtitle": "Bilet linki profilde, koltuklar hızla dolabilir"
+    },
+    "caption": "Ankara Esenboğa → Şarm El-Şeyh, aktarmasız, 3.243 TL'den başlayan fiyatla!\n\n13 Aralık 2026 Pegasus PC 1718 ile 17:55'te Esenboğa'dan kalkıp yerel saatle 19:20'de Şarm El-Şeyh'e iniyorsun. Fiyat kişi başı ve tek yön, dönüş ayrıca alınıyor.\n\nKış ayında Kızıldeniz'in güneşi ve sakin sahilleri, yaz kalabalığından uzak bir kaçış için ideal.\n\nKaçırma listesi:\n- Aralık'ta yaz kalabalığı olmadan sahilde rahat zaman\n- Ras Mohammed'de snorkel ve dalış için berrak su\n- Naama Bay'de akşam yemeği ve yürüyüş\n- Vize ve pasaport kontrolünü uçuştan önce yap\n\nKaydet, planlarken lazım olacak.\n\n✈️ Bu rotaya kiminle gidersin? Ona gönder.\n\nBilet linki profilde.\n\nFiyatlar paylaşım anında bulunan en düşük fiyattır, değişebilir.",
+    "hashtags": [
+      "SharmElSheikh",
+      "SarmElSeyh",
+      "Kizildeniz",
+      "AnkaraDanUcuzBilet",
+      "AnkaraGezi",
+      "UcuzUcak",
+      "KisinGunese",
+      "TatilFikirleri",
+      "EgyptTravel",
+      "RedSea",
+      "SharmTravel",
+      "AnkaraGezginleri",
+      "SeyahatRehberi",
+      "UcuzBilet"
+    ],
+    "sources": [
+      "https://sharm.platinumlist.net/festival",
+      "https://sharm.platinumlist.net/calendar/december/concert",
+      "https://festival.gaiaartssports.com/",
+      "https://turquoisedahabiya.com/sharm-el-sheikh-new-year-party/",
+      "https://www.kadmartravel.com/en/blog/why-sharm-el-sheikh-is-the-best-holiday-for-turkish-families-the-definitive-2026-guide",
+      "https://www.sharmsmile.com/topics.php?i=699350506&title=sharm-el-sheikh-entry-requirements",
+      "https://sharmelsheikh-airport.com/",
+      "https://sharm-el-sheikh.airport-authority.com/transportation",
+      "https://airporttaxis.com/airport/sharm-el-sheikh-international-airport/"
+    ],
+    "disclosure_badge": "Tanıtım · Aviasales"
+  },
+  "photos": {
+    "cover": {
+      "file": "cover.jpg",
+      "credit": "Marc Ryckaert / Wikimedia, CC BY 3.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Sharm_el_Sheikh_R01.jpg/1920px-Sharm_el_Sheikh_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "why_now": {
+      "file": "why_now.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/sea-yacht-reef-red-sea-coast-8344717/"
+    },
+    "sights_1_0": {
+      "file": "sights_1_0.jpg",
+      "credit": "Egypt Photography Vyacheslav / Wikimedia, CC BY 2.0",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/db/Sharm_el-Sheikh_-_Naama_bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    "sights_1_1": {
+      "file": "sights_1_1.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/sunset-evening-mountains-silhouette-8344537/"
+    },
+    "sights_1_2": {
+      "file": "sights_1_2.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/red-sea-sea-sharm-el-sheikh-lulia-1753268/"
+    },
+    "sights_1_3": {
+      "file": "sights_1_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/embankment-mosque-minarets-bay-8344462/"
+    },
+    "sights_2_0": {
+      "file": "sights_2_0.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/red-sea-pier-pontoon-sea-2645482/"
+    },
+    "sights_2_1": {
+      "file": "sights_2_1.jpg",
+      "credit": "Tanya Dedyukhina / Wikimedia, CC BY 3.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sharm_El_Sheikh_Old_Market_-_panoramio.jpg/1920px-Sharm_El_Sheikh_Old_Market_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "sights_2_2": null,
+    "sights_2_3": null,
+    "food_0": {
+      "file": "food_0.jpg",
+      "credit": "Shreya13jain / Wikimedia, CC BY-SA 4.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Mezze_platter.jpg/1920px-Mezze_platter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "food_1": {
+      "file": "food_1.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/pike-grilled-fish-grilled-with-salt-7476670/"
+    },
+    "food_2": {
+      "file": "food_2.jpg",
+      "credit": null,
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ful_Medames.JPG/1920px-Ful_Medames.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "food_3": {
+      "file": "food_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/authentic-greek-greek-food-hummus-1649223/"
+    },
+    "eat": {
+      "file": "eat.jpg",
+      "credit": "David Dennis from Scotts Val / Wikimedia, CC BY-SA 2.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Flickr_-_DavidDennisPhotos.com_-_Signs_at_a_Restaurant_in_Sharm_el_Sheikh.jpg/1920px-Flickr_-_DavidDennisPhotos.com_-_Signs_at_a_Restaurant_in_Sharm_el_Sheikh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "stay": {
+      "file": "stay.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/egypt-sharm-el-sheikh-sinai-palms-723916/"
+    },
+    "transport": {
+      "file": "transport.jpg",
+      "credit": null,
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Sixt_taxi_in_Sharm_el-Sheikh_airport.jpg/1920px-Sixt_taxi_in_Sharm_el-Sheikh_airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    }
+  },
+  "usage": {
+    "input_tokens": 35153,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4392,
+    "web_searches": 3,
+    "max_prompt_tokens": 35153,
+    "estimated_cost_usd": 0.0357
+  },
+  "disclosure": {
+    "word": "Tanıtım",
+    "brands": "Aviasales",
+    "line": "Tanıtım · Aviasales: profildeki bilet linki satış ortaklığı (komisyon) linkidir.",
+    "badge": "Tanıtım · Aviasales"
+  },
+  "generated_at": "2026-12-03T12:06+03:00"
+}
