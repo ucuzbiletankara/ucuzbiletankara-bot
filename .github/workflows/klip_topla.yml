@@ -6,6 +6,9 @@ on:
       mod: {description: "aday | indir", required: true, default: aday}
       girdi: {description: "Repo içindeki plan/ids json yolu", required: true}
 
+permissions:
+  contents: write
+
 jobs:
   topla:
     runs-on: ubuntu-latest
@@ -17,5 +20,10 @@ jobs:
       - run: pip install requests && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
       - env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: python tools/klip_topla.py "${{ inputs.mod }}" "${{ inputs.girdi }}" out
-      - uses: actions/upload-artifact@v4
-        with: {name: klipler, path: out, retention-days: 3}
+      - name: Sonucu "klipler" dalına yaz (100MB üstü dosyalar parçalanır)
+        env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          cd out && rm -f t.mp4 f*.jpg
+          find . -type f -size +90M | while read f; do split -b 90m -d "$f" "$f.part" && rm "$f"; done
+          git init -q -b klipler && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -q -m klipler && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" klipler
