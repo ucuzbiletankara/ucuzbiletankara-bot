@@ -1,0 +1,17 @@
+[
+ {"key":"kalemegdan","qs":["belgrade fortress","kalemegdan","belgrade confluence"],"must":["belgrade","kalemegdan"]},
+ {"key":"sava","qs":["saint sava belgrade","temple of saint sava","belgrade church","belgrade cathedral"],"must":["sava","belgrade"]},
+ {"key":"knez","qs":["knez mihailova","belgrade street","belgrade pedestrian"],"must":["belgrade","knez"]},
+ {"key":"skadarlija","qs":["skadarlija","belgrade bohemian","belgrade restaurant"],"must":["belgrade","skadarlija"]},
+ {"key":"pobednik","qs":["pobednik","belgrade monument","victor belgrade"],"must":["belgrade","pobednik","victor"]},
+ {"key":"zemun","qs":["zemun","gardos tower"],"must":["zemun","gardos","belgrade"]},
+ {"key":"gece","qs":["belgrade night","belgrade waterfront","belgrade bridge night"],"must":["belgrade"]},
+ {"key":"nehir","qs":["belgrade danube","belgrade sava river","belgrade river"],"must":["belgrade"]},
+ {"key":"havadan","qs":["belgrade aerial","belgrade drone","belgrade city"],"must":["belgrade"],"n":8},
+ {"key":"genel","qs":["belgrade","beograd","serbia belgrade"],"must":["belgrade","beograd"],"n":10},
+ {"key":"cevapi_v","qs":["cevapi","ćevapi","balkan grill","serbian food"],"must":["cevapi","ćevapi","serbian","balkan","grill"]},
+ {"key":"cevapi_i","qs":["cevapi","ćevapi","cevapcici"],"must":["cevapi","ćevapi","cevapcici","kebab"],"img":true},
+ {"key":"pljeskavica_i","qs":["pljeskavica","serbian burger","balkan burger"],"must":["pljeskavica","burger","serbian"],"img":true},
+ {"key":"burek","qs":["burek","borek pastry"],"must":["burek","borek","pastry"],"img":true},
+ {"key":"rakija","qs":["rakija","rakia"],"must":["rakija","rakia","brandy"],"img":true,"n":4}
+]

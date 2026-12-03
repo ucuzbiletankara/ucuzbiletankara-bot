@@ -1,0 +1,21 @@
+name: Klip topla (Pixabay)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mod: {description: "aday | indir", required: true, default: aday}
+      girdi: {description: "Repo içindeki plan/ids json yolu", required: true}
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests && sudo apt-get install -y -q ffmpeg >/dev/null
+      - env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python tools/klip_topla.py "${{ inputs.mod }}" "${{ inputs.girdi }}" out
+      - uses: actions/upload-artifact@v4
+        with: {name: klipler, path: out, retention-days: 3}

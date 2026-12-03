@@ -1,0 +1,98 @@
+"""Pixabay'den şehir klip/görsel adayları toplar (aday modu) ya da seçilenleri indirir (indir modu).
+
+aday:  python tools/klip_topla.py aday plan.json out/   -> out/adaylar.json + out/sheets/<id>.jpg
+indir: python tools/klip_topla.py indir ids.json out/   -> out/clips/<id>.mp4 / .jpg
+plan.json: [{"key":"kalemegdan","qs":["belgrade fortress","kalemegdan"],"must":["belgrade","kalemegdan"],"img":false}, ...]
+"""
+import json, os, subprocess, sys
+from pathlib import Path
+import requests
+
+KEY = os.environ["PIXABAY_API_KEY"]
+BLOCK = {"cartoon", "animation", "3d", "render", "ai generated", "illustration", "drawing", "painting", "generated",
+         "ai", "digital art", "fantasy", "map", "flag", "logo", "text"}
+
+
+def best(v):
+    s = [v[k] for k in ("large", "medium", "small") if v.get(k, {}).get("url") and v[k].get("size", 0) < 300_000_000]
+    ok = [x for x in s if (x["height"] >= x["width"] and x["width"] >= 1080) or (x["width"] > x["height"] and x["height"] >= 1900)]
+    if ok:
+        return min(ok, key=lambda x: x["width"] * x["height"]), True
+    return max(s, key=lambda x: x["width"] * x["height"], default=None), False
+
+
+def tagsof(h):
+    return ", ".join(t.strip().lower() for t in h.get("tags", "").split(","))
+
+
+def aday(plan, out):
+    (out / "sheets").mkdir(parents=True, exist_ok=True)
+    res = {}
+    for it in plan:
+        seen, c = set(), []
+        for q in it["qs"]:
+            ep = "https://pixabay.com/api/" if it.get("img") else "https://pixabay.com/api/videos/"
+            p = {"key": KEY, "q": q, "per_page": 40, "safesearch": "true", "order": "popular"}
+            if it.get("img"):
+                p["image_type"] = "photo"
+            try:
+                hits = requests.get(ep, params=p, timeout=30).json().get("hits", [])
+            except Exception:
+                continue
+            for h in hits:
+                t = tagsof(h)
+                if h["id"] in seen or set(t.split(", ")) & BLOCK or not any(m in t for m in it["must"]):
+                    continue
+                seen.add(h["id"])
+                if it.get("img"):
+                    if h.get("imageWidth", 0) < 1500:
+                        continue
+                    c.append({"id": h["id"], "type": "img", "url": h["largeImageURL"], "w": h["imageWidth"],
+                              "h": h["imageHeight"], "tags": h["tags"], "page": h["pageURL"], "prev": h["webformatURL"]})
+                else:
+                    b, sharp = best(h["videos"])
+                    if not b or h.get("duration", 0) < 3:
+                        continue
+                    c.append({"id": h["id"], "type": "vid", "url": b["url"], "w": b["width"], "h": b["height"],
+                              "sharp": sharp, "dur": h["duration"], "tags": h["tags"], "page": h["pageURL"],
+                              "thumb": h["videos"].get("tiny", {}).get("url") or h["videos"]["small"]["url"]})
+        c.sort(key=lambda x: (not x.get("sharp", True)))
+        c = c[: it.get("n", 6)]
+        for x in c:
+            sh = out / "sheets" / f"{x['id']}.jpg"
+            try:
+                if x["type"] == "img":
+                    sh.write_bytes(requests.get(x["prev"], timeout=60).content)
+                else:
+                    tmp = out / "t.mp4"
+                    tmp.write_bytes(requests.get(x["thumb"], timeout=120).content)
+                    d = x["dur"]
+                    fr = []
+                    for i, tt in enumerate([0.15 * d, 0.4 * d, 0.65 * d, 0.9 * d]):
+                        f = out / f"f{i}.jpg"
+                        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{tt:.2f}", "-i", str(tmp), "-frames:v", "1",
+                                        "-vf", "scale=-2:240", str(f)], check=True)
+                        fr.append(str(f))
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *sum([["-i", f] for f in fr], []),
+                                    "-filter_complex", "".join(f"[{i}]" for i in range(4)) + "hstack=4", str(sh)], check=True)
+            except Exception as e:
+                print("sheet fail", x["id"], e)
+        res[it["key"]] = c
+        print(it["key"], len(c))
+    (out / "adaylar.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+
+
+def indir(items, out):
+    (out / "clips").mkdir(parents=True, exist_ok=True)
+    for x in items:
+        ext = "jpg" if x["type"] == "img" else "mp4"
+        with requests.get(x["url"], stream=True, timeout=300) as r, open(out / "clips" / f"{x['id']}.{ext}", "wb") as fh:
+            for ch in r.iter_content(1 << 20):
+                fh.write(ch)
+        print("ok", x["id"])
+
+
+if __name__ == "__main__":
+    mode, inp, out = sys.argv[1], json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3])
+    out.mkdir(parents=True, exist_ok=True)
+    aday(inp, out) if mode == "aday" else indir(inp, out)
