@@ -208,7 +208,7 @@ def build_deal(
     airlines = s.get("airlines") or {}
 
     ratio = s["round_trip"]["max_ratio_to_one_way"]
-    use_rt = rt_row is not None and rt_row["price"] <= cheapest["price"] * ratio
+    use_rt = rt_row is not None and (s["round_trip"].get("prefer") or rt_row["price"] <= cheapest["price"] * ratio)
     notes = []
     if rt_row is None:
         notes.append("İki yönü direkt uygun gidiş-dönüş bulunamadı → tek yön")

@@ -127,10 +127,13 @@ def run(client, cities: dict, today: date | None = None, airports_tz: dict | Non
 
     # Günün seçimi: eşiği geçen en iyi fırsat; yoksa (yedek kural) en iyi aday,
     # "fırsat" denmeden "Ankara'dan direkt" diliyle paylaşılır.
-    good = [d for d in deals if d.discount >= s["scoring"]["min_discount"]]
+    pool = deals
+    if s["round_trip"].get("prefer"):
+        pool = [d for d in deals if d.format == "rt"] or deals
+    good = [d for d in pool if d.discount >= s["scoring"]["min_discount"]]
     pick = None
-    if deals:
-        best = good[0] if good else deals[0]
+    if pool:
+        best = good[0] if good else pool[0]
         pick = {**best.to_dict(), "mode": "firsat" if good else "direkt"}
 
     return {

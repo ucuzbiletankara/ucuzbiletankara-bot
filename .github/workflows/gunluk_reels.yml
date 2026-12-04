@@ -1,0 +1,37 @@
+name: Günlük Reels seçimi
+
+# 4 Aralık'tan itibaren günlük tarama karusel olarak paylaşılmıyor; Reels olarak kullanıcı elle paylaşıyor.
+# Bu iş sadece tarar, günün şehrini (gidiş-dönüş öncelikli) seçer, history.json'a "reels" kaydı düşer
+# ve tarama çıktısını "gunluk" dalına yazar. Instagram'a hiçbir şey göndermez.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Tara
+        env: {TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}"}
+        run: |
+          set -o pipefail
+          python -m bot.scan 2>&1 | tee data/scan_log.txt
+      - name: Seçimi geçmişe yaz
+        run: |
+          python scripts/reels_gecmis.py
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add data/history.json && git commit -q -m "Reels seçimi $(date -u +%F) [skip ci]" || exit 0
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+      - name: Tarama çıktısını "gunluk" dalına yaz
+        env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          mkdir -p /tmp/out && cp data/scan_latest.json data/scan_summary.md data/scan_log.txt /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q -b gunluk && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -q -m gunluk && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" gunluk
