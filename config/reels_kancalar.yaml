@@ -1,0 +1,11 @@
+# Reels açılış kancaları (kullanıcı kuralı 4 Aralık): "Ankaralılar, bu fiyatı kaçırmayın!" artık kullanılmıyor.
+# Her gün sıradaki kullanılır; {sehir} şehir adıyla, {sehire} yönelme hâliyle doldurulur.
+kancalar:
+  - "Bu fiyata {sehire} gidip dönülür mü? 👀"
+  - "Kimse bu rotadan bahsetmiyor 🤫"
+  - "Uçak bileti bu kadar ucuz olmamalı 😳"
+  - "Esenboğa'dan aktarmasız {sehir} ✈️"
+  - "Maaş yattıysa bu rotaya bak 💸"
+  - "Bunu gören ilk iş izin ister 😅"
+  - "Hafta sonu kaçamağı arayanlar buraya 👇"
+  - "Bu fiyat yarın burada olmayabilir ⏳"
