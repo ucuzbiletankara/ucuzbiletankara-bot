@@ -1,0 +1,17 @@
+[
+ {"key":"alev","qs":["flame towers baku","baku flame towers","flame towers"],"must":["flame","baku"],"n":8},
+ {"key":"icerisehir","qs":["baku old city","icherisheher","baku old town","maiden tower baku"],"must":["baku","old city","maiden","icheri"],"n":8},
+ {"key":"aliyev","qs":["heydar aliyev center","heydar aliyev"],"must":["aliyev","heydar"],"n":6},
+ {"key":"bulvar","qs":["baku boulevard","baku seaside","baku caspian","baku promenade"],"must":["baku","caspian"],"n":8},
+ {"key":"gece","qs":["baku night","baku city night","baku skyline"],"must":["baku"],"n":8},
+ {"key":"havadan","qs":["baku aerial","baku drone","baku city","azerbaijan baku"],"must":["baku","azerbaijan"],"n":10},
+ {"key":"yanardag","qs":["yanar dag","burning mountain azerbaijan","ateshgah","gobustan"],"must":["yanar","burning","ateshgah","gobustan","azerbaijan","fire"],"n":6},
+ {"key":"plov_v","qs":["plov","pilaf","azerbaijani food","pilau"],"must":["plov","pilaf","pilau","azerbaijan"],"n":6},
+ {"key":"yemek_v","qs":["dolma","kebab grill","tea glass","baklava"],"must":["dolma","kebab","tea","baklava","shashlik"],"n":8},
+ {"key":"alev_i","qs":["flame towers baku","baku night"],"must":["baku","flame"],"img":true,"n":6},
+ {"key":"icer_i","qs":["maiden tower baku","baku old city","shirvanshah"],"must":["baku","maiden","shirvan","old city"],"img":true,"n":8},
+ {"key":"aliyev_i","qs":["heydar aliyev center"],"must":["aliyev","heydar"],"img":true,"n":4},
+ {"key":"plov_i","qs":["plov","azerbaijani plov","pilaf"],"must":["plov","pilaf","azerbaijan"],"img":true,"n":6},
+ {"key":"qutab_i","qs":["qutab","dolma","azerbaijani food","pakhlava"],"must":["qutab","dolma","azerbaijan","pakhlava","baklava"],"img":true,"n":8},
+ {"key":"cay_i","qs":["azerbaijani tea","armudu","tea glass jam"],"must":["tea","armudu","azerbaijan"],"img":true,"n":6}
+]

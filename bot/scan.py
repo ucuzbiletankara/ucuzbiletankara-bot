@@ -194,7 +194,7 @@ def to_markdown(res: dict, cities: dict, top: int = 15) -> str:
         good = [d for d in res["deals"] if d["discount"] >= min_disc]
         best = good[0] if good else res["deals"][0]
         if good:
-            lines += ["", f"**Bugün paylaşılacak post:** {best['city_name']} – {tl(best['price'])}"]
+            lines += ["", f"**Günün seçimi:** {best['city_name']} – {tl(best['price'])}"]
         else:
             lines += ["", f"**Bugün %{min_disc*100:.0f} eşiğini geçen fırsat yok.** "
                           f"En iyi aday: {best['city_name']} – {tl(best['price'])}"]
