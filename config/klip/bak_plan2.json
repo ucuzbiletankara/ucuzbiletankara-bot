@@ -1,0 +1,7 @@
+[
+ {"key":"dolma_i","qs":["dolma","grape leaves stuffed","sarma"],"must":["dolma","grape","sarma","stuffed"],"img":true,"n":6},
+ {"key":"kebab_v","qs":["shashlik","kebab skewer","barbecue skewers","lula kebab"],"must":["shashlik","kebab","skewer","shish"],"n":6},
+ {"key":"kebab_i","qs":["shashlik","lula kebab","kebab skewers"],"must":["shashlik","kebab","skewer","shish"],"img":true,"n":6},
+ {"key":"baku_v2","qs":["azerbaijan","baku azerbaijan","caspian sea city"],"must":["baku","azerbaijan"],"n":12},
+ {"key":"baku_i2","qs":["baku night","baku boulevard","baku old city street","baku azerbaijan"],"must":["baku"],"img":true,"n":12}
+]
