@@ -1,0 +1,13 @@
+[
+ {"key":"narikala","qs":["narikala","tbilisi fortress","tbilisi old town"],"must":["narikala","tbilisi"],"n":8},
+ {"key":"peace","qs":["peace bridge tbilisi","tbilisi bridge","rike park"],"must":["tbilisi","peace bridge","rike"],"n":6},
+ {"key":"sameba","qs":["sameba cathedral","holy trinity cathedral tbilisi","tbilisi church"],"must":["sameba","tbilisi","trinity"],"n":6},
+ {"key":"teleferik","qs":["tbilisi cable car","tbilisi aerial","tbilisi drone"],"must":["tbilisi"],"n":8},
+ {"key":"gece","qs":["tbilisi night","tbilisi city","tbilisi georgia"],"must":["tbilisi"],"n":10},
+ {"key":"genel","qs":["georgia tbilisi","tbilisi","old tbilisi"],"must":["tbilisi"],"n":10},
+ {"key":"yemek_v","qs":["khachapuri","khinkali","georgian food","churchkhela","georgian wine"],"must":["khachapuri","khinkali","georgian","churchkhela","georgia"],"n":10},
+ {"key":"tbs_i","qs":["tbilisi","narikala","tbilisi old town","peace bridge tbilisi","sameba","abanotubani","tbilisi balcony"],"must":["tbilisi","narikala","sameba","abanotubani"],"img":true,"n":18},
+ {"key":"hacapuri_i","qs":["khachapuri","adjarian khachapuri"],"must":["khachapuri"],"img":true,"n":6},
+ {"key":"hinkali_i","qs":["khinkali","georgian dumplings"],"must":["khinkali","dumpling","georgian"],"img":true,"n":6},
+ {"key":"diger_i","qs":["churchkhela","georgian wine","qvevri","mtsvadi"],"must":["churchkhela","georgian","wine","qvevri","mtsvadi"],"img":true,"n":8}
+]
