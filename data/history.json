@@ -101,13 +101,13 @@
  },
  {
   "date": "2026-12-05",
-  "time": "2026-12-05T10:19+03:00",
+  "time": "2026-12-05T10:25+03:00",
   "type": "reels",
-  "city": "AMS",
-  "country": "NL",
-  "price": 13308,
+  "city": "TBS",
+  "country": "GE",
+  "price": 6869,
   "format": "rt",
-  "out_date": "2026-12-27",
-  "ret_date": "2026-12-31"
+  "out_date": "2027-01-30",
+  "ret_date": "2027-02-04"
  }
 ]
