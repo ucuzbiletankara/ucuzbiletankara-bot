@@ -98,11 +98,15 @@ def run(client, cities: dict, today: date | None = None, airports_tz: dict | Non
         ps.sort()
         return 1 - ps[0] / ps[len(ps) // 2]
 
-    candidates = sorted(grouped, key=pre_score, reverse=True)[:RT_CANDIDATES]
+    n_rt = len(grouped) if s["round_trip"].get("prefer") else RT_CANDIDATES
+    candidates = sorted(grouped, key=pre_score, reverse=True)[:n_rt]
     rt_best: dict[str, dict | None] = {}
     for code in candidates:
         cheap = sorted(grouped[code], key=lambda r: r["price"])[:3]
-        rt_months = sorted({parse_day(r["departure_at"]).strftime("%Y-%m") for r in cheap})
+        rt_months = {parse_day(r["departure_at"]).strftime("%Y-%m") for r in cheap}
+        if s["round_trip"].get("prefer"):
+            rt_months |= set(month_list(today, 3))
+        rt_months = sorted(rt_months)
         rt_rows = []
         for market in s["markets"]:
             for ym in rt_months:
@@ -129,7 +133,9 @@ def run(client, cities: dict, today: date | None = None, airports_tz: dict | Non
     # "fırsat" denmeden "Ankara'dan direkt" diliyle paylaşılır.
     pool = deals
     if s["round_trip"].get("prefer"):
-        pool = [d for d in deals if d.format == "rt"] or deals
+        # Gidiş-dönüş, normal tek yön fiyatının 2 katını aşmıyorsa (yani pahalı değilse) tercih edilir;
+        # makul gidiş-dönüş yoksa tek yön fırsatına düşülür.
+        pool = [d for d in deals if d.format == "rt" and d.price <= 2 * d.median_one_way] or deals
     good = [d for d in pool if d.discount >= s["scoring"]["min_discount"]]
     pick = None
     if pool:
