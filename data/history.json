@@ -98,5 +98,16 @@
   "format": "rt",
   "out_date": "2027-02-19",
   "ret_date": "2027-02-24"
+ },
+ {
+  "date": "2026-12-05",
+  "time": "2026-12-05T10:19+03:00",
+  "type": "reels",
+  "city": "AMS",
+  "country": "NL",
+  "price": 13308,
+  "format": "rt",
+  "out_date": "2026-12-27",
+  "ret_date": "2026-12-31"
  }
 ]
