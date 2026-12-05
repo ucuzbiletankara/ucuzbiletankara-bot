@@ -12,6 +12,11 @@ def vband(i,f,ss,d):
     fc=("[0]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:3,eq=brightness=-0.18[bg];"
         "[0]scale=1080:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2,"+V)
     run(['-ss',str(ss),'-t',str(d),'-i',C+f,'-filter_complex',fc],i)
+def still(i,f,d):
+    # Dikey foto: yakınlaştırma/efekt yok, sadece ekranı dolduracak şekilde ölçek (2:3 → 9:16 kenarlardan az kırpılır)
+    n=int(d*30)
+    vf="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"+V
+    run(['-loop','1','-i',C+f,'-vf',vf,'-frames:v',str(n)],i)
 def img(i,f,d,vert=False):
     n=int(d*30)
     if vert:
@@ -23,10 +28,11 @@ def img(i,f,d,vert=False):
     run(['-loop','1','-i',C+f,'-filter_complex',fc,'-frames:v',str(n)],i)
 def run(a,i):
     subprocess.run(['ffmpeg','-loglevel','error','-y',*a,'-an','-r','30','-c:v','libx264','-crf','12','-preset','medium',f'seg/{i:02d}.mp4'],check=True); print('seg',i)
-S=[('vb','29395.mp4',2,2.6),('v','141635.mp4',3,3.0,0.5),('vb','29404.mp4',4,2.5),('i','4573150.jpg',2.2),('i','2386965.jpg',2.2),('i','3702141.jpg',2.2),('vb','29396.mp4',5,2.2),('iv','4668125.jpg',2.2),('i','4580364.jpg',2.2),('iv','6320627.jpg',2.0),('i','6370769.jpg',2.0),('i','4823529.jpg',2.0),('i','1761613.jpg',2.0),('i','8410353.jpg',2.8)]
+S=[('s','1699050.jpg',2.6),('v','141635.mp4',3,3.0,0.5),('v','141635.mp4',6.2,2.5,0.5),('s','2342977.jpg',2.8),('s','1042511.jpg',2.8),('s','5154022.jpg',2.8),('s','4668125.jpg',2.8),('s','641955.jpg',2.8),('s','6320627.jpg',3.3)]
 for i,s in enumerate(S):
     if s[0]=='v': vid(i,*s[1:])
     elif s[0]=='vb': vband(i,*s[1:])
+    elif s[0]=='s': still(i,*s[1:])
     elif s[0]=='iv': img(i,s[1],s[2],True)
     else: img(i,s[1],s[2])
 open('list.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(len(S))))
