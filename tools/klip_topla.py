@@ -47,7 +47,8 @@ def aday(plan, out):
                 if it.get("img"):
                     if h.get("imageWidth", 0) < 1500:
                         continue
-                    c.append({"id": h["id"], "type": "img", "url": h["largeImageURL"], "w": h["imageWidth"],
+                    c.append({"id": h["id"], "type": "img", "url": h.get("imageURL") or h.get("fullHDURL") or h["largeImageURL"],
+                              "full": bool(h.get("imageURL") or h.get("fullHDURL")), "w": h["imageWidth"],
                               "h": h["imageHeight"], "tags": h["tags"], "page": h["pageURL"], "prev": h["webformatURL"]})
                 else:
                     b, sharp = best(h["videos"])
