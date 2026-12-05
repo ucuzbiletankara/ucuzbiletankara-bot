@@ -1,0 +1,4 @@
+[
+ {"key":"tbs_v","qs":["tbilisi","tbilisi old town","narikala","peace bridge tbilisi","sameba","tbilisi cable car","abanotubani","tbilisi balcony","metekhi","tbilisi night","tbilisi street"],"must":["tbilisi","narikala","sameba","abanotubani","metekhi"],"img":true,"ori":"vertical","n":30},
+ {"key":"yemek_dikey","qs":["khachapuri","khinkali","churchkhela","georgian wine","georgian food","mtsvadi"],"must":["khachapuri","khinkali","churchkhela","georgian","mtsvadi"],"img":true,"ori":"vertical","n":16}
+]

@@ -35,6 +35,8 @@ def aday(plan, out):
             p = {"key": KEY, "q": q, "per_page": 40, "safesearch": "true", "order": "popular"}
             if it.get("img"):
                 p["image_type"] = "photo"
+            if it.get("ori"):
+                p["orientation"] = it["ori"]
             try:
                 hits = requests.get(ep, params=p, timeout=30).json().get("hits", [])
             except Exception:
