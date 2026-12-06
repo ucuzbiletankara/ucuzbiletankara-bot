@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["dusseldorf","düsseldorf","dusseldorf rhine","dusseldorf medienhafen","cologne cathedral","rhine tower"],"must":["dusseldorf","düsseldorf","cologne","köln","rhine"],"n":14},
+ {"key":"i_yer","qs":["dusseldorf","düsseldorf","rheinturm","medienhafen","gehry düsseldorf","königsallee","dusseldorf altstadt","schloss benrath","cologne cathedral","kölner dom","rhine promenade dusseldorf"],"must":["dusseldorf","düsseldorf","rheinturm","medienhafen","gehry","königsallee","benrath","cologne","köln","kölner"],"img":true,"ori":"vertical","n":40},
+ {"key":"i_yemek","qs":["altbier","currywurst","sauerbraten","german beer","schnitzel","pretzel","bratwurst"],"must":["altbier","currywurst","sauerbraten","beer","schnitzel","pretzel","bratwurst","brezel"],"img":true,"ori":"vertical","n":24}
+]
