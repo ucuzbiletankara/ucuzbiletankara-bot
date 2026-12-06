@@ -1,6 +1,6 @@
 """'Telefon ekran kaydı' formatında Reels girişi üretir (kullanıcı isteği, 6 Ara 2026).
 
-Akış: hikâye (uçak klibi) → uygulama değiştirici → Hesap Makinesi (normal fiyat − bu fiyat)
+Akış: hikâye (uçak klibi) → uygulama değiştirici → Hesap Makinesi (gidiş + dönüş = toplam)
 → Arama (rota sorgusu + uçuş kartı) → Galeri (şehir fotoğrafları, ilki tam ekrana açılır).
 Marka/logo taklidi yok: uygulamalar jenerik ("Hesap Makinesi", "Arama", "Galeri").
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 FPS = 30
 # saniye: hikâye, geçiş1, hesap, geçiş2, arama, geçiş3, galeri
-TIMES = {"story": 2.8, "sw1": 0.8, "calc": 2.6, "sw2": 0.8, "search": 3.0, "sw3": 0.8, "gal": 1.4}
+TIMES = {"story": 2.8, "sw1": 0.8, "calc": 5.0, "sw2": 0.8, "search": 3.0, "sw3": 0.8, "gal": 1.4}
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
 
@@ -103,7 +103,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inte
  <div class="app"><div class="ico" style="background:linear-gradient(135deg,#ff5f6d,#ffc371,#47c9ff)">❀</div>Galeri</div></div>
 <div id="zoom"></div>
 <script>
-const Q=%(query)s, CARDS=['story','calc','search','gal'];
+const Q=%(query)s, CARDS=['story','calc','search','gal'], LEGS=%(legs)s, TOTAL=%(total)s;
 function lerp(a,b,t){return a+(b-a)*t}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function clamp(t){return Math.max(0,Math.min(1,t))}
@@ -119,11 +119,21 @@ function sw(a,b,t){
     e.style.transform=`translateX(${x}px) scale(${s})`;e.style.borderRadius=`${lerp(0,70,s1)*(1-s2)}px`;
     e.style.overflow='visible';e.querySelector('.app').style.opacity=(1-s2)*s1;e.style.clipPath=`inset(0 round ${lerp(0,70,s1)*(1-s2)}px)`;});
 }
+function typed(v,k){return v.slice(0,Math.max(1,Math.ceil(v.length*k)))}
+function press(id){const e=document.getElementById(id);if(e)e.classList.add('on')}
 function calc(t,T){full('calc');const ex=document.getElementById('ex'),r=document.getElementById('res');
   document.querySelectorAll('.k').forEach(k=>k.classList.remove('on'));
-  if(t<0.7){ex.textContent='Normal fiyat (gidiş-dönüş)';r.textContent=%(normal)s}
-  else if(t<1.3){ex.textContent=%(normal)s+' − '+%(price)s;r.textContent=%(price)s;document.getElementById('kminus').classList.add('on')}
-  else {ex.textContent=(t<1.9?%(normal)s+' − '+%(price)s+' =':'Normal fiyat − bu bilet');r.textContent=%(save)s+(t<1.9?'':' TL');if(t<1.5)document.getElementById('keq').classList.add('on')}}
+  if(LEGS){const g=LEGS[0],d=LEGS[1];
+    if(t<0.3){ex.textContent='';r.textContent='0'}
+    else if(t<1.5){ex.textContent='Gidiş';r.textContent=typed(g,(t-0.3)/0.9)}
+    else if(t<1.9){ex.textContent='Gidiş '+g+' +';r.textContent=g;press('kplus')}
+    else if(t<3.2){ex.textContent='Gidiş '+g+' + Dönüş';r.textContent=typed(d,(t-1.9)/0.9)}
+    else if(t<3.5){ex.textContent=g+' + '+d+' =';r.textContent=d;press('keq')}
+    else {ex.textContent=g+' + '+d+' =';r.textContent=TOTAL+' TL'}}
+  else {if(t<0.3){ex.textContent='';r.textContent='0'}
+    else if(t<2.4){ex.textContent='Gidiş + dönüş bilet';r.textContent=typed(TOTAL,(t-0.3)/1.6)}
+    else if(t<2.7){ex.textContent='Gidiş + dönüş bilet =';r.textContent=TOTAL;press('keq')}
+    else {ex.textContent='Gidiş + dönüş toplam';r.textContent=TOTAL+' TL'}}}
 function search(t,T){full('search');const n=Math.floor(clamp(t/1.1)*Q.length);document.getElementById('q').textContent=Q.slice(0,n);
   document.getElementById('resbox').style.opacity=clamp((t-1.25)/0.35)}
 function gal(t,T){full('gal');const z=document.getElementById('zoom'),f=document.querySelector('.grid div'),k=ease(clamp((t-0.55)/0.6));
@@ -132,12 +142,12 @@ function gal(t,T){full('gal');const z=document.getElementById('zoom'),f=document
 function frame(name,t,T){document.getElementById('zoom').style.display='none';
   if(name=='story'){full('story')}
   else if(name=='sw1'){sw('story','calc',t/T)} else if(name=='calc'){calc(t,T)}
-  else if(name=='sw2'){calc(T,T);sw('calc','search',t/T)} else if(name=='search'){search(t,T)}
+  else if(name=='sw2'){calc(9,9);sw('calc','search',t/T)} else if(name=='search'){search(t,T)}
   else if(name=='sw3'){search(9,9);sw('search','gal',t/T)} else if(name=='gal'){gal(t,T)}}
 </script></body></html>"""
 
 
-def build_html(p, gallery, story_still, fonts):
+def build_html(p, gallery, story_still, fonts, legs=None):
     sb = ('<div class="sb"><div>12:07</div><div class="r"><div class="bars"><i style="height:12px"></i><i style="height:18px"></i>'
           '<i style="height:24px"></i><i style="height:30px"></i></div><div>5G</div><div class="bat"><b></b></div></div></div>')
     keys = "".join(
@@ -145,7 +155,7 @@ def build_html(p, gallery, story_still, fonts):
             ("AC", "l", ""), ("±", "l", ""), ("%", "l", ""), ("÷", "o", ""),
             ("7", "", ""), ("8", "", ""), ("9", "", ""), ("×", "o", ""),
             ("4", "", ""), ("5", "", ""), ("6", "", ""), ("−", "o", "kminus"),
-            ("1", "", ""), ("2", "", ""), ("3", "", ""), ("+", "o", ""),
+            ("1", "", ""), ("2", "", ""), ("3", "", ""), ("+", "o", "kplus"),
             ("0", "z", ""), (",", "", ""), ("=", "o", "keq")])
     rt = p.get("format") == "rt"
     from datetime import date
@@ -159,18 +169,21 @@ def build_html(p, gallery, story_still, fonts):
           + (leg("DÖNÜŞ", dt(p["ret_date"]), p["destination_airport"], "ESB", p["ret_dep_time"], p["ret_arr_time"]) if rt else "")
           + f'<div class="ft"><div>{p["airline_name"]} {p["flight_number"]}<br><span style="font-size:24px;font-weight:600">{"gidiş-dönüş" if rt else "tek yön"} · yerel saat</span></div>'
           f'<div class="p">{tl(p["price"])} TL</div></div></div>')
-    normal = p["price"] / (1 - p["discount"]) if p.get("discount", 0) > 0.03 else None
+    # Hesap makinesi: iki bacağın o günlerdeki tek yön fiyatı biliniyorsa gidiş + dönüş = toplam;
+    # bilinmiyorsa sadece gidiş-dönüş toplamı yavaşça yazılır. (Kullanıcı isteği: "normal fiyat/şu kadar ucuz" yok.)
+    total = p["price"]
+    if legs:
+        total = legs[0] + legs[1]
     grid = "".join(f'<div style="background-image:url(\'{Path(g).as_uri()}\')"></div>' for g in gallery[:12])
     html = PAGE % dict(fonts=fonts, sb=sb, keys=keys, fc=fc, days=days or "", airline=p["airline_name"], city=p["city_name"],
                        n=len(gallery), grid=grid, query=json.dumps(f"ankara {p['city_name'].lower()} direkt uçuş"),
-                       normal=json.dumps(tl(normal) if normal else tl(p["price"])), price=json.dumps(tl(p["price"])),
-                       save=json.dumps(tl(normal - p["price"]) if normal else tl(p["price"])))
+                       legs=json.dumps([tl(legs[0]), tl(legs[1])] if legs else None), total=json.dumps(tl(total)))
     html = html.replace('<img id="simg">', f'<img id="simg" src="{Path(story_still).as_uri()}">')
     html = html.replace('<div id="bg"></div>', f'<div id="bg" style="background-image:url(\'{Path(story_still).as_uri()}\')"></div>')
-    return html, normal
+    return html, total
 
 
-def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0):
+def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0, legs=None):
     from playwright.sync_api import sync_playwright
     tmp = Path(tempfile.mkdtemp(prefix="tel_"))
     T = TIMES
@@ -180,7 +193,7 @@ def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0)
          "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "14", str(st)])
     still = tmp / "still.png"
     run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-0.1", "-i", str(st), "-frames:v", "1", str(still)])
-    html, normal = build_html(pick, gallery, still, fonts)
+    html, total = build_html(pick, gallery, still, fonts, legs)
     (tmp / "p.html").write_text(html, encoding="utf-8")
     fr = tmp / "fr"
     fr.mkdir()
@@ -209,4 +222,4 @@ def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0)
          "[0][1]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-crf", "14", str(sto)])
     (tmp / "l.txt").write_text(f"file '{sto}'\nfile '{seq}'\n")
     run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "l.txt"), "-c", "copy", out_mp4])
-    return {"normal": normal, "dur": sum(T.values())}
+    return {"total": total, "dur": sum(T.values())}
