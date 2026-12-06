@@ -47,11 +47,11 @@ allowed_countries:
   - ES  # İspanya
   - SE  # İsveç
   - CH  # İsviçre
-  - UA  # Ukrayna
+  # - UA  # Ukrayna — savaş: 6 Ara 2026 kullanıcı kuralıyla çıkarıldı
   - GB  # Birleşik Krallık
   # --- Avrupa dışı, kullanıcının listesi ---
   - AZ  # Azerbaycan
-  - RU  # Rusya
+  # - RU  # Rusya — savaş: Moskova vb. havalimanları İHA saldırılarıyla sık kapanıyor (Reuters 1 Ara 2026). 6 Ara 2026 kullanıcı kuralıyla çıkarıldı
   - TH  # Tayland
   - JP  # Japonya
   - KR  # Güney Kore
