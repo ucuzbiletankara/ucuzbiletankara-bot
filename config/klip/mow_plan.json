@@ -1,0 +1,6 @@
+[
+ {"key":"v_kizil","qs":["red square moscow","saint basil cathedral","kremlin moscow","moscow kremlin"],"must":["moscow","red square","kremlin","basil"],"n":10},
+ {"key":"v_sehir","qs":["moscow city","moscow night","moscow aerial","moscow winter","moscow metro"],"must":["moscow"],"n":12},
+ {"key":"i_yer","qs":["saint basil cathedral","red square","moscow kremlin","bolshoi theatre","moscow city skyscrapers","moscow metro station","gum moscow","christ the saviour cathedral","arbat moscow","moscow winter","zaryadye","moscow night"],"must":["moscow","basil","kremlin","red square","bolshoi","arbat","zaryadye","metro"],"img":true,"ori":"vertical","n":40},
+ {"key":"i_yemek","qs":["borscht","pelmeni","blini","russian pancakes","beef stroganoff","russian food","syrniki","caviar blini"],"must":["borscht","borsch","pelmeni","blini","pancake","stroganoff","russian","syrniki","caviar","dumpling"],"img":true,"ori":"vertical","n":24}
+]
