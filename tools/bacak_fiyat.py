@@ -13,11 +13,15 @@ from bot.travelpayouts import Client  # noqa: E402
 
 def cheapest(c, origin, dest, day, airport=None):
     for market in ("tr", "ru"):
-        try:
-            rows = c.prices_for_dates(origin, day, destination=dest, one_way=True, direct=True, market=market)
-        except Exception:  # noqa: BLE001
-            rows = []
-        rows = [r for r in rows if r.get("transfers", 0) == 0 and r["departure_at"].startswith(day)]
+        rows = []
+        for q in (day, day[:7]):  # önce gün, yoksa ay sorgusu içinden o gün
+            try:
+                rows = c.prices_for_dates(origin, q, destination=dest, one_way=True, direct=True, market=market)
+            except Exception:  # noqa: BLE001
+                rows = []
+            rows = [r for r in rows if r.get("transfers", 0) == 0 and r["departure_at"].startswith(day)]
+            if rows:
+                break
         if rows:
             r = min(rows, key=lambda r: r["price"])
             return {"price": r["price"], "airline": r.get("airline"), "flight_number": r.get("flight_number"),
