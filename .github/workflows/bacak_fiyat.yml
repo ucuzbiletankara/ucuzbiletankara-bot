@@ -1,0 +1,15 @@
+name: Bacak fiyatı (tek seferlik)
+# gunluk dalındaki seçimin gidiş/dönüş tek yön fiyatlarını log'a yazar (gunluk_reels zaten her gün hesaplar).
+on:
+  workflow_dispatch:
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: git fetch -q origin gunluk && git show origin/gunluk:scan_latest.json > data/scan_latest.json
+      - env: {TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}"}
+        run: python tools/bacak_fiyat.py

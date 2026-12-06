@@ -23,6 +23,9 @@ jobs:
         run: |
           set -o pipefail
           python -m bot.scan 2>&1 | tee data/scan_log.txt
+      - name: Gidiş ve dönüş bacaklarının tek yön fiyatı (hesap makinesi sahnesi için)
+        env: {TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}"}
+        run: python tools/bacak_fiyat.py || true
       - name: Seçimi geçmişe yaz
         run: |
           python scripts/reels_gecmis.py
@@ -32,6 +35,6 @@ jobs:
       - name: Tarama çıktısını "gunluk" dalına yaz
         env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
         run: |
-          mkdir -p /tmp/out && cp data/scan_latest.json data/scan_summary.md data/scan_log.txt /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out && cp data/scan_latest.json data/scan_summary.md data/scan_log.txt data/bacaklar.json /tmp/out/ 2>/dev/null || true
           cd /tmp/out && git init -q -b gunluk && git config user.name gha && git config user.email gha@users.noreply.github.com
           git add -A && git commit -q -m gunluk && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" gunluk
