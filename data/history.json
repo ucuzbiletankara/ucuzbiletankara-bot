@@ -109,5 +109,16 @@
   "format": "rt",
   "out_date": "2027-01-30",
   "ret_date": "2027-02-04"
+ },
+ {
+  "date": "2026-12-06",
+  "time": "2026-12-06T10:21+03:00",
+  "type": "reels",
+  "city": "MOW",
+  "country": "RU",
+  "price": 12119,
+  "format": "rt",
+  "out_date": "2027-01-20",
+  "ret_date": "2027-01-26"
  }
 ]
