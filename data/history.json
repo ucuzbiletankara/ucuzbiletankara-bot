@@ -112,13 +112,13 @@
  },
  {
   "date": "2026-12-06",
-  "time": "2026-12-06T10:21+03:00",
+  "time": "2026-12-06T10:35+03:00",
   "type": "reels",
-  "city": "MOW",
-  "country": "RU",
-  "price": 12119,
+  "city": "DUS",
+  "country": "DE",
+  "price": 8056,
   "format": "rt",
-  "out_date": "2027-01-20",
-  "ret_date": "2027-01-26"
+  "out_date": "2027-01-15",
+  "ret_date": "2027-01-22"
  }
 ]
