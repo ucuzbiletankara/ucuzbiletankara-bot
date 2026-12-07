@@ -120,5 +120,16 @@
   "format": "rt",
   "out_date": "2027-01-15",
   "ret_date": "2027-01-22"
+ },
+ {
+  "date": "2026-12-07",
+  "time": "2026-12-07T10:21+03:00",
+  "type": "reels",
+  "city": "ECN",
+  "country": "NY",
+  "price": 3405,
+  "format": "rt",
+  "out_date": "2027-01-10",
+  "ret_date": "2027-01-14"
  }
 ]
