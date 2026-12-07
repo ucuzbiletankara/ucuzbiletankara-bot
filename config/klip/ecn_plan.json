@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["kyrenia","girne","north cyprus","northern cyprus","kyrenia harbour","famagusta","bellapais","cyprus beach","karpaz"],"must":["kyrenia","girne","north cyprus","northern cyprus","famagusta","bellapais","karpaz","cyprus"],"n":16},
+ {"key":"i_yer","qs":["kyrenia","girne","kyrenia harbour","kyrenia castle","bellapais abbey","st hilarion castle","nicosia","lefkosa","selimiye mosque nicosia","famagusta","salamis cyprus","karpaz","north cyprus","northern cyprus","cyprus beach"],"must":["kyrenia","girne","bellapais","hilarion","nicosia","lefkosa","lefkoşa","selimiye","famagusta","salamis","karpaz","north cyprus","northern cyprus"],"img":true,"ori":"vertical","n":40},
+ {"key":"i_yemek","qs":["halloumi","hellim","meze","cyprus food","kleftiko","turkish coffee","souvlaki cyprus","cyprus meze"],"must":["halloumi","hellim","meze","cyprus","kleftiko","coffee","kebab"],"img":true,"ori":"vertical","n":24}
+]
