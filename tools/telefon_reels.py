@@ -15,6 +15,8 @@ import tempfile
 from pathlib import Path
 
 FPS = 30
+# Hikâye başlığındaki profil resmi = hesabın gerçek profil resmi (kullanıcı isteği, 8 Ara)
+PROFIL = Path(__file__).resolve().parent.parent / "assets" / "profil.png"
 # saniye: hikâye, geçiş1, hesap, geçiş2, arama, geçiş3, galeri
 TIMES = {"story": 2.8, "sw1": 0.8, "calc": 5.0, "sw2": 0.8, "search": 3.0, "sw3": 0.8, "gal": 1.4}
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
@@ -48,7 +50,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inte
 #story img{width:100%%;height:100%%;object-fit:cover}
 .prog{position:absolute;left:24px;right:24px;top:150px;height:6px;background:rgba(255,255,255,.35);border-radius:3px}.prog b{display:block;height:100%%;width:70%%;background:#fff;border-radius:3px}
 .who{position:absolute;left:30px;top:262px;display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.who .av{width:78px;height:78px;border-radius:50%%;background:#0F1E33;border:3px solid #FFC533;display:flex;align-items:center;justify-content:center;font-size:30px}
+.who .av{width:78px;height:78px;border-radius:50%%;object-fit:cover;display:block}
 .who span{font-weight:400;opacity:.8}
 .msg{position:absolute;left:30px;right:150px;bottom:70px;height:96px;border:3px solid rgba(255,255,255,.7);border-radius:48px;font-size:34px;padding:26px 40px;color:rgba(255,255,255,.85)}
 .hrt{position:absolute;right:46px;bottom:86px;font-size:60px}
@@ -90,8 +92,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inte
 </style></head><body>
 <div id="bg"></div>
 <div class="card" id="story"><img id="simg">%(sb)s<div class="prog"><b></b></div>
- <div class="who"><div class="av">✈️</div>ucuzbiletankara <span>9 dk</span></div><div class="msg">Mesaj gönder…</div><div class="hrt">♡</div>
- <div class="app"><div class="ico" style="background:#0F1E33;color:#FFC533">✈</div>ucuzbiletankara</div></div>
+ <div class="who"><img class="av" src="%(profil)s">ucuzbiletankara <span>9 dk</span></div><div class="msg">Mesaj gönder…</div><div class="hrt">♡</div>
+ <div class="app"><img class="ico" src="%(profil)s" style="border-radius:50%%">ucuzbiletankara</div></div>
 <div class="card" id="calc">%(sb)s<div class="disp"><div class="ex" id="ex"></div><div class="res" id="res">0</div></div>
  <div class="keys">%(keys)s</div>
  <div class="app"><div class="ico" style="background:#ff9f0a">±</div>Hesap Makinesi</div></div>
@@ -175,7 +177,7 @@ def build_html(p, gallery, story_still, fonts, legs=None):
     if legs:
         total = legs[0] + legs[1]
     grid = "".join(f'<div style="background-image:url(\'{Path(g).as_uri()}\')"></div>' for g in gallery[:12])
-    html = PAGE % dict(fonts=fonts, sb=sb, keys=keys, fc=fc, days=(f"{days} gün" if days else "Tek yön"), airline=p["airline_name"], city=p["city_name"],
+    html = PAGE % dict(profil=PROFIL.as_uri(), fonts=fonts, sb=sb, keys=keys, fc=fc, days=(f"{days} gün" if days else "Tek yön"), airline=p["airline_name"], city=p["city_name"],
                        n=len(gallery), grid=grid, query=json.dumps(f"ankara {p['city_name'].lower()} direkt uçuş"),
                        legs=json.dumps([tl(legs[0]), tl(legs[1])] if legs else None), total=json.dumps(tl(total)), tlbl=json.dumps('Gidiş + dönüş' if rt else 'Tek yön'))
     html = html.replace('<img id="simg">', f'<img id="simg" src="{Path(story_still).as_uri()}">')
