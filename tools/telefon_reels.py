@@ -97,7 +97,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inte
  <div class="app"><div class="ico" style="background:#ff9f0a">±</div>Hesap Makinesi</div></div>
 <div class="card" id="search">%(sb)s<div class="bar">🔍 <span id="q"></span><span class="cur"></span></div>
  <div id="resbox" style="opacity:0"><div class="rtitle">EN UCUZ DİREKT UÇUŞ</div>%(fc)s
- <div class="chips"><div class="chip">Aktarmasız</div><div class="chip">%(days)s gün</div><div class="chip">%(airline)s</div></div></div>
+ <div class="chips"><div class="chip">Aktarmasız</div><div class="chip">%(days)s</div><div class="chip">%(airline)s</div></div></div>
  <div class="app"><div class="ico" style="background:#2f6fed">🔍</div>Arama</div></div>
 <div class="card" id="gal">%(sb)s<div class="gt">Galeri</div><div class="gs">%(city)s · %(n)s fotoğraf</div><div class="grid">%(grid)s</div>
  <div class="app"><div class="ico" style="background:linear-gradient(135deg,#ff5f6d,#ffc371,#47c9ff)">❀</div>Galeri</div></div>
@@ -175,7 +175,7 @@ def build_html(p, gallery, story_still, fonts, legs=None):
     if legs:
         total = legs[0] + legs[1]
     grid = "".join(f'<div style="background-image:url(\'{Path(g).as_uri()}\')"></div>' for g in gallery[:12])
-    html = PAGE % dict(fonts=fonts, sb=sb, keys=keys, fc=fc, days=days or "", airline=p["airline_name"], city=p["city_name"],
+    html = PAGE % dict(fonts=fonts, sb=sb, keys=keys, fc=fc, days=(f"{days} gün" if days else "Tek yön"), airline=p["airline_name"], city=p["city_name"],
                        n=len(gallery), grid=grid, query=json.dumps(f"ankara {p['city_name'].lower()} direkt uçuş"),
                        legs=json.dumps([tl(legs[0]), tl(legs[1])] if legs else None), total=json.dumps(tl(total)), tlbl=json.dumps('Gidiş + dönüş' if rt else 'Tek yön'))
     html = html.replace('<img id="simg">', f'<img id="simg" src="{Path(story_still).as_uri()}">')
