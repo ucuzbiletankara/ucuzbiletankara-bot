@@ -47,10 +47,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inte
 .bars{display:flex;gap:5px;align-items:flex-end}.bars i{display:block;width:8px;background:#fff;border-radius:2px}
 .bat{width:62px;height:30px;border:3px solid rgba(255,255,255,.6);border-radius:9px;padding:3px}.bat b{display:block;height:100%%;width:78%%;background:#fff;border-radius:4px}
 /* hikâye */
-#story img{width:100%%;height:100%%;object-fit:cover}
+#story #simg{width:100%%;height:100%%;object-fit:cover}
 .prog{position:absolute;left:24px;right:24px;top:150px;height:6px;background:rgba(255,255,255,.35);border-radius:3px}.prog b{display:block;height:100%%;width:70%%;background:#fff;border-radius:3px}
 .who{position:absolute;left:30px;top:262px;display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.who .av{width:78px;height:78px;border-radius:50%%;object-fit:cover;display:block}
+#story .who .av{width:78px;height:78px;border-radius:50%%;object-fit:cover;display:block;flex:none}
 .who span{font-weight:400;opacity:.8}
 .msg{position:absolute;left:30px;right:150px;bottom:70px;height:96px;border:3px solid rgba(255,255,255,.7);border-radius:48px;font-size:34px;padding:26px 40px;color:rgba(255,255,255,.85)}
 .hrt{position:absolute;right:46px;bottom:86px;font-size:60px}
