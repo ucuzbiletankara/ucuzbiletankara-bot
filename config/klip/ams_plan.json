@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["amsterdam","amsterdam canal","amsterdam canals","amsterdam bikes","zaanse schans","amsterdam night"],"must":["amsterdam","zaanse"],"n":16},
+ {"key":"i_yer","qs":["amsterdam","amsterdam canal","amsterdam houses","rijksmuseum","dam square amsterdam","amsterdam bicycle","zaanse schans","amsterdam windmill","amsterdam houseboat","amsterdam night","amsterdam bridge","amsterdam centraal"],"must":["amsterdam","rijksmuseum","zaanse"],"img":true,"ori":"vertical","n":40},
+ {"key":"i_yemek","qs":["stroopwafel","bitterballen","poffertjes","dutch cheese","gouda cheese","herring","dutch apple pie","dutch fries"],"must":["stroopwafel","bitterballen","poffertjes","dutch","gouda","herring","cheese","fries","friet"],"img":true,"ori":"vertical","n":24}
+]

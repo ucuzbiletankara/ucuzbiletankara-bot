@@ -103,7 +103,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inte
  <div class="app"><div class="ico" style="background:linear-gradient(135deg,#ff5f6d,#ffc371,#47c9ff)">❀</div>Galeri</div></div>
 <div id="zoom"></div>
 <script>
-const Q=%(query)s, CARDS=['story','calc','search','gal'], LEGS=%(legs)s, TOTAL=%(total)s;
+const Q=%(query)s, CARDS=['story','calc','search','gal'], LEGS=%(legs)s, TOTAL=%(total)s, TLBL=%(tlbl)s;
 function lerp(a,b,t){return a+(b-a)*t}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
 function clamp(t){return Math.max(0,Math.min(1,t))}
@@ -131,9 +131,9 @@ function calc(t,T){full('calc');const ex=document.getElementById('ex'),r=documen
     else if(t<3.5){ex.textContent=g+' + '+d+' =';r.textContent=d;press('keq')}
     else {ex.textContent=g+' + '+d+' =';r.textContent=TOTAL+' TL'}}
   else {if(t<0.3){ex.textContent='';r.textContent='0'}
-    else if(t<2.4){ex.textContent='Gidiş + dönüş bilet';r.textContent=typed(TOTAL,(t-0.3)/1.6)}
-    else if(t<2.7){ex.textContent='Gidiş + dönüş bilet =';r.textContent=TOTAL;press('keq')}
-    else {ex.textContent='Gidiş + dönüş toplam';r.textContent=TOTAL+' TL'}}}
+    else if(t<2.4){ex.textContent=TLBL+' bilet';r.textContent=typed(TOTAL,(t-0.3)/1.6)}
+    else if(t<2.7){ex.textContent=TLBL+' bilet =';r.textContent=TOTAL;press('keq')}
+    else {ex.textContent=TLBL+' toplam';r.textContent=TOTAL+' TL'}}}
 function search(t,T){full('search');const n=Math.floor(clamp(t/1.1)*Q.length);document.getElementById('q').textContent=Q.slice(0,n);
   document.getElementById('resbox').style.opacity=clamp((t-1.25)/0.35)}
 function gal(t,T){full('gal');const z=document.getElementById('zoom'),f=document.querySelector('.grid div'),k=ease(clamp((t-0.55)/0.6));
@@ -177,7 +177,7 @@ def build_html(p, gallery, story_still, fonts, legs=None):
     grid = "".join(f'<div style="background-image:url(\'{Path(g).as_uri()}\')"></div>' for g in gallery[:12])
     html = PAGE % dict(fonts=fonts, sb=sb, keys=keys, fc=fc, days=days or "", airline=p["airline_name"], city=p["city_name"],
                        n=len(gallery), grid=grid, query=json.dumps(f"ankara {p['city_name'].lower()} direkt uçuş"),
-                       legs=json.dumps([tl(legs[0]), tl(legs[1])] if legs else None), total=json.dumps(tl(total)))
+                       legs=json.dumps([tl(legs[0]), tl(legs[1])] if legs else None), total=json.dumps(tl(total)), tlbl=json.dumps('Gidiş + dönüş' if rt else 'Tek yön'))
     html = html.replace('<img id="simg">', f'<img id="simg" src="{Path(story_still).as_uri()}">')
     html = html.replace('<div id="bg"></div>', f'<div id="bg" style="background-image:url(\'{Path(story_still).as_uri()}\')"></div>')
     return html, total
