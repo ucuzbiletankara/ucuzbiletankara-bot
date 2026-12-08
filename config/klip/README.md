@@ -8,3 +8,9 @@ Karusel post otomatik paylaşılmıyor (daily.yml devre dışı). Her gün:
 5. Kanca: `config/reels_kancalar.yaml` sırayla (Ankaralılar kancası yok). Rehber CTA'sı: "📌 Kaydet: gezilecek yerler ve yemekler açıklamada";
    açıklamaya kısa gezi + yemek rehberi yazılır. Video 12:00'de kullanıcıya teslim; müzik ekleyip kendisi paylaşır.
 Kancalar: 4 Ara = 1. kanca. Sonraki gün bir sonraki.
+
+## 8 Ara kararları
+- Açılış dönüşümlü: tek günler (9, 11, 13 Ara…) yeşil ekran kedi (`tools/kedi_sahne.py`, klavye sesi korunur, geçiş vuruştan sonra),
+  çift günler uçak kanadı hikâyesi. Hikâye başlığında hesabın gerçek profil resmi (`assets/profil.png`).
+- Kanca: listeden değil, her gün o rotaya/aya özel esprili cümle (ör. "Toplanın, şubatta Amsterdam'a gidiyoruz 🇳🇱✈️",
+  "Kar mı yağdı, üşüdün mü? ❄️ E hadi o zaman adaya 🏝️").
