@@ -53,7 +53,7 @@ def main(video, post_json, plan_json, out, chrome=None, fonts=FONTS):
             if k in ("bait", "hook", "proof"):
                 html = base[k].replace('<div class="brand">ucuzbilet<span>ankara</span></div>', "")
                 if k == "bait" and t:
-                    html = page(f'<div class="wrap" style="top:640px"><div class="cap" style="font-size:96px">{t}</div></div>', fonts)
+                    html = page(f'<div class="wrap" style="top:{it.get("top", 640)}px"><div class="cap" style="font-size:96px">{t}</div></div>', fonts)
             elif k == "label":
                 sub = it.get("sub", "")
                 html = page(f'<div class="wrap" style="top:300px"><div class="cap" style="font-size:66px">{t}</div>'

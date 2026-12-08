@@ -185,10 +185,13 @@ def build_html(p, gallery, story_still, fonts, legs=None):
     return html, total
 
 
-def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0, legs=None):
+def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0, legs=None, story_dur=None, story_ui=True):
+    """story_ui=False: açılış hazır bir sahne (ör. yeşil ekran kedi) — hikâye arayüzü eklenmez."""
     from playwright.sync_api import sync_playwright
     tmp = Path(tempfile.mkdtemp(prefix="tel_"))
-    T = TIMES
+    T = dict(TIMES)
+    if story_dur:
+        T["story"] = story_dur
     # 1) hikâye videosu (dikey kaynak, büyütme yok) + son kare
     st = tmp / "story.mp4"
     run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(story_ss), "-t", str(T["story"]), "-i", story_mp4, "-an", "-vf",
@@ -207,6 +210,8 @@ def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0,
         # hikâye arayüzü katmanı (şeffaf) — videonun üstüne bindirilir
         pg.evaluate("full('story');document.getElementById('simg').style.visibility='hidden';document.getElementById('story').style.background='transparent';document.body.style.background='transparent';document.getElementById('bg').style.display='none'")
         pg.screenshot(path=str(tmp / "story_ui.png"), omit_background=True)
+        if not story_ui:  # hazır açılış sahnesi: geçişteki kartta hikâye arayüzü görünmesin
+            pg.evaluate("document.querySelectorAll('#story .prog,#story .who,#story .msg,#story .hrt,#story .sb').forEach(e=>e.style.display='none')")
         pg.evaluate("document.getElementById('simg').style.visibility='visible';document.getElementById('story').style.background='#000';document.body.style.background='#000';document.getElementById('bg').style.display='block'")
         i = 0
         for name in ["sw1", "calc", "sw2", "search", "sw3", "gal"]:
@@ -220,8 +225,11 @@ def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0,
     run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", str(fr / "%05d.png"), "-vf", "format=yuv420p",
          "-c:v", "libx264", "-crf", "14", str(seq)])
     sto = tmp / "story_ui.mp4"
-    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(st), "-i", str(tmp / "story_ui.png"), "-filter_complex",
-         "[0][1]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-crf", "14", str(sto)])
+    if story_ui:
+        run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(st), "-i", str(tmp / "story_ui.png"), "-filter_complex",
+             "[0][1]overlay=0:0,format=yuv420p", "-c:v", "libx264", "-crf", "14", str(sto)])
+    else:
+        sto = st
     (tmp / "l.txt").write_text(f"file '{sto}'\nfile '{seq}'\n")
     run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "l.txt"), "-c", "copy", out_mp4])
     return {"total": total, "dur": sum(T.values())}
