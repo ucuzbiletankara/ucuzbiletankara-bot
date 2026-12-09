@@ -142,5 +142,16 @@
   "format": "ow",
   "out_date": "2027-02-07",
   "ret_date": null
+ },
+ {
+  "date": "2026-12-09",
+  "time": "2026-12-09T10:26+03:00",
+  "type": "reels",
+  "city": "PAR",
+  "country": "FR",
+  "price": 6427,
+  "format": "ow",
+  "out_date": "2027-01-18",
+  "ret_date": null
  }
 ]
