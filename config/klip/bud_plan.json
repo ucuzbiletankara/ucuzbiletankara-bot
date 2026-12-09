@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["budapest","budapest parliament","budapest night","chain bridge budapest","danube budapest","budapest christmas","budapest winter"],"must":["budapest","hungary"],"n":18},
+ {"key":"i_yer","qs":["budapest","budapest parliament","fisherman's bastion","chain bridge budapest","szechenyi bath","st stephen's basilica","buda castle","budapest christmas market","budapest winter","budapest night","matthias church","budapest tram","ruin bar budapest"],"must":["budapest","hungary","szechenyi","bastion","buda"],"img":true,"ori":"vertical","n":45},
+ {"key":"i_yemek","qs":["goulash","langos","chimney cake","kurtoskalacs","mulled wine","hungarian food","paprika","christmas market food"],"must":["goulash","langos","chimney","kürtős","kurtos","mulled","hungarian","paprika","gluhwein","glühwein"],"img":true,"ori":"vertical","n":24}
+]
