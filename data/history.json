@@ -147,11 +147,12 @@
   "date": "2026-12-09",
   "time": "2026-12-09T10:26+03:00",
   "type": "reels",
-  "city": "PAR",
-  "country": "FR",
-  "price": 6427,
-  "format": "ow",
-  "out_date": "2027-01-18",
-  "ret_date": null
+  "city": "BUD",
+  "country": "HU",
+  "price": 4915,
+  "format": "rt",
+  "out_date": "2026-12-24",
+  "ret_date": "2026-12-31",
+  "note": "Kullanıcı Paris yerine Budapeşte seçti"
  }
 ]
