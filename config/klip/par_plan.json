@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["paris","eiffel tower","paris eiffel","paris seine","louvre","paris night","montmartre","arc de triomphe"],"must":["paris","eiffel","louvre","montmartre","seine","triomphe"],"n":18},
+ {"key":"i_yer","qs":["eiffel tower","paris","louvre","louvre pyramid","notre dame paris","sacre coeur","montmartre","arc de triomphe","paris street","seine paris","paris winter","paris cafe","galeries lafayette","pont alexandre"],"must":["paris","eiffel","louvre","notre","sacre","montmartre","triomphe","seine","lafayette"],"img":true,"ori":"vertical","n":45},
+ {"key":"i_yemek","qs":["croissant","macarons","crepe","french bakery","baguette","escargot","onion soup","croque monsieur","french food"],"must":["croissant","macaron","crepe","french","baguette","escargot","croque","bakery"],"img":true,"ori":"vertical","n":24}
+]
