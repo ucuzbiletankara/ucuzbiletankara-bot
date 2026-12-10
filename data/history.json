@@ -154,5 +154,16 @@
   "out_date": "2026-12-24",
   "ret_date": "2026-12-31",
   "note": "Kullanıcı Paris yerine Budapeşte seçti"
+ },
+ {
+  "date": "2026-12-10",
+  "time": "2026-12-10T10:24+03:00",
+  "type": "reels",
+  "city": "PAR",
+  "country": "FR",
+  "price": 6604,
+  "format": "ow",
+  "out_date": "2027-01-18",
+  "ret_date": null
  }
 ]
