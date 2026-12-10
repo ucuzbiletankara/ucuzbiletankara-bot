@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["berlin","brandenburg gate","berlin tv tower","berlin christmas market","berlin night","berlin street","berlin winter"],"must":["berlin","brandenburg"],"n":18},
+ {"key":"i_yer","qs":["berlin","brandenburg gate","berlin tv tower","fernsehturm","reichstag","berlin cathedral","berliner dom","east side gallery","berlin wall","checkpoint charlie","berlin christmas market","gendarmenmarkt","oberbaum bridge","berlin winter","berlin night"],"must":["berlin","brandenburg","fernsehturm","reichstag","berliner","checkpoint","gendarmenmarkt","oberbaum"],"img":true,"ori":"vertical","n":45},
+ {"key":"i_yemek","qs":["currywurst","doner kebab","berliner pfannkuchen","pretzel","mulled wine","christmas market food","bratwurst","german beer"],"must":["currywurst","döner","doner","berliner","pretzel","brezel","mulled","glühwein","gluhwein","bratwurst","beer","christmas market"],"img":true,"ori":"vertical","n":24}
+]
