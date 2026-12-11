@@ -1,0 +1,75 @@
+[
+ {
+  "key": "v",
+  "qs": [
+   "madrid",
+   "madrid spain",
+   "madrid christmas",
+   "plaza mayor madrid",
+   "gran via madrid",
+   "madrid night"
+  ],
+  "must": [
+   "madrid"
+  ],
+  "n": 16
+ },
+ {
+  "key": "i_yer",
+  "qs": [
+   "madrid",
+   "madrid spain",
+   "plaza mayor",
+   "gran via",
+   "royal palace madrid",
+   "retiro park",
+   "puerta del sol",
+   "madrid christmas",
+   "cibeles",
+   "almudena",
+   "metropolis madrid",
+   "temple of debod"
+  ],
+  "must": [
+   "madrid",
+   "retiro",
+   "cibeles",
+   "almudena",
+   "debod",
+   "gran via",
+   "plaza mayor",
+   "puerta del sol",
+   "metropolis"
+  ],
+  "img": true,
+  "ori": "vertical",
+  "n": 40
+ },
+ {
+  "key": "i_yemek",
+  "qs": [
+   "churros chocolate",
+   "churros",
+   "paella",
+   "tapas",
+   "jamon iberico",
+   "bocadillo calamares",
+   "tortilla espanola",
+   "patatas bravas"
+  ],
+  "must": [
+   "churro",
+   "paella",
+   "tapas",
+   "jamon",
+   "jamón",
+   "calamar",
+   "tortilla",
+   "bravas",
+   "spanish"
+  ],
+  "img": true,
+  "ori": "vertical",
+  "n": 20
+ }
+]
