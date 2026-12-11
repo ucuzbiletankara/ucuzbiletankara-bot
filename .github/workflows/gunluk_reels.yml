@@ -5,6 +5,9 @@ name: Günlük Reels seçimi
 # ve tarama çıktısını "gunluk" dalına yazar. Instagram'a hiçbir şey göndermez.
 on:
   workflow_dispatch:
+    inputs:
+      min_gece: {description: "Gidiş-dönüş en az gece (boş = ayar)", required: false, default: ""}
+      max_gece: {description: "Gidiş-dönüş en çok gece (boş = ayar)", required: false, default: ""}
 
 permissions:
   contents: write
@@ -19,7 +22,10 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
       - name: Tara
-        env: {TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}"}
+        env:
+          TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}"
+          RT_MIN_NIGHTS: "${{ inputs.min_gece }}"
+          RT_MAX_NIGHTS: "${{ inputs.max_gece }}"
         run: |
           set -o pipefail
           python -m bot.scan 2>&1 | tee data/scan_log.txt

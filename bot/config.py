@@ -17,7 +17,13 @@ def load_yaml(name: str) -> dict:
 
 
 def settings() -> dict:
-    return load_yaml("settings.yaml")
+    s = load_yaml("settings.yaml")
+    # Tek seferlik gece aralığı (ör. kullanıcı "3-4 günlük gidiş-dönüş" isterse): RT_MIN_NIGHTS / RT_MAX_NIGHTS
+    import os
+    for k, env in (("min_nights", "RT_MIN_NIGHTS"), ("max_nights", "RT_MAX_NIGHTS")):
+        if os.environ.get(env):
+            s["round_trip"][k] = int(os.environ[env])
+    return s
 
 
 def destinations() -> dict:
