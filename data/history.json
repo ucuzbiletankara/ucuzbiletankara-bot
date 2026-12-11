@@ -166,5 +166,16 @@
   "out_date": "2026-12-16",
   "ret_date": null,
   "note": "Fiyat kuralı: Paris 6.604 TL tek yön pahalı → Berlin"
+ },
+ {
+  "date": "2026-12-11",
+  "time": "2026-12-11T09:18+03:00",
+  "type": "reels",
+  "city": "LIS",
+  "country": "PT",
+  "price": 4414,
+  "format": "ow",
+  "out_date": "2027-01-10",
+  "ret_date": null
  }
 ]
