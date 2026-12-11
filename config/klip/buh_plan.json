@@ -1,0 +1,5 @@
+[
+ {"key":"v","qs":["bucharest","bucharest romania","palace of parliament bucharest","bucharest night","bucharest old town","romanian athenaeum"],"must":["bucharest","bucuresti","bucurești"],"n":16},
+ {"key":"i_yer","qs":["bucharest","bucharest romania","palace of parliament","romanian athenaeum","bucharest old town","stavropoleos","arcul de triumf bucharest","herastrau","bucharest christmas market","cismigiu","carturesti carusel","bucharest night"],"must":["bucharest","bucuresti","bucurești","athenaeum","stavropoleos","carturesti","cărturești","herastrau","cismigiu"],"img":true,"ori":"vertical","n":40},
+ {"key":"i_yemek","qs":["sarmale","mici","papanasi","romanian food","ciorba","mamaliga","cozonac","mulled wine"],"must":["sarmale","mici","papanasi","papanași","romanian","ciorba","ciorbă","mamaliga","cozonac","mulled"],"img":true,"ori":"vertical","n":20}
+]

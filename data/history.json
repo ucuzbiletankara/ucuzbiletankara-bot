@@ -169,13 +169,14 @@
  },
  {
   "date": "2026-12-11",
-  "time": "2026-12-11T09:18+03:00",
+  "time": "2026-12-11T09:50+03:00",
   "type": "reels",
-  "city": "LIS",
-  "country": "PT",
-  "price": 4414,
-  "format": "ow",
-  "out_date": "2027-01-10",
-  "ret_date": null
+  "city": "BUH",
+  "country": "RO",
+  "price": 8171,
+  "format": "rt",
+  "out_date": "2026-12-19",
+  "ret_date": "2026-12-21",
+  "note": "Kullanıcı: 3-4 günlük ucuz gidiş-dönüş; iki tek yön (3526+4645)"
  }
 ]
