@@ -178,5 +178,16 @@
   "out_date": "2026-12-25",
   "ret_date": null,
   "note": "Fiyat kuralı: tarama seçimi Lizbon gidiş-dönüş 11.534 TL pahalı → Madrid tek yön (Bükreş kullanıcı beğenmedi)"
+ },
+ {
+  "date": "2026-12-12",
+  "time": "2026-12-12T10:21+03:00",
+  "type": "reels",
+  "city": "PAR",
+  "country": "FR",
+  "price": 6697,
+  "format": "ow",
+  "out_date": "2027-01-18",
+  "ret_date": null
  }
 ]
