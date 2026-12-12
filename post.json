@@ -1,0 +1,396 @@
+{
+  "pick": {
+    "city": "PAR",
+    "city_name": "Paris",
+    "country": "FR",
+    "format": "ow",
+    "out_date": "2027-01-18",
+    "ret_date": null,
+    "nights": null,
+    "price": 6697,
+    "one_way_price": 6697,
+    "median_one_way": 9724,
+    "discount": 0.311,
+    "samples": 13,
+    "airline": "VF",
+    "airline_name": "AJet",
+    "origin_airport": "ESB",
+    "destination_airport": "CDG",
+    "duration_min": 255,
+    "season": null,
+    "holidays": [],
+    "score": 36.1,
+    "link": "https://www.aviasales.com/search/ESB1801PAR1?t=VF18002784001800286500000255ESBCDG_909034a9dc7f56ba64d0692dd5920766_10791&search_date=10122026&expected_price_uuid=01a260bd-6369-8030-a7b5-3681a3660d2c&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=TKkaK9_O0BcN0KArL1pSEA&origin_airports=0&expected_price_source=share&expected_price_currency=try&expected_price=6697",
+    "notes": [
+      "İki yönü direkt uygun gidiş-dönüş bulunamadı → tek yön"
+    ],
+    "flight_number": "VF 515",
+    "out_dep_time": "13:20",
+    "out_arr_time": "15:35",
+    "ret_dep_time": null,
+    "ret_arr_time": null,
+    "mode": "firsat"
+  },
+  "content": {
+    "airport_name": "Paris CDG",
+    "city_en": "Paris",
+    "cover": {
+      "subtitle": "Ankara'dan aktarmasız, Ocak'ta Paris",
+      "photo_query": "paris eiffel tower winter"
+    },
+    "why_now": {
+      "title": "Ocak'ta Paris'in sakin yüzü",
+      "subtitle": "18 Ocak'ta Paris'in kış müzeleri ve sergileri açık",
+      "photo_query": "orangerie monet water lilies",
+      "photo_label": "Monet, peindre le temps",
+      "rows": [
+        {
+          "name": "Monet, peindre le temps",
+          "detail": "Orangerie, 25 Ocak 2027'ye kadar"
+        },
+        {
+          "name": "Mary Cassatt",
+          "detail": "Orsay, 31 Ocak 2027'ye kadar"
+        },
+        {
+          "name": "Kerry James Marshall",
+          "detail": "MAM Paris, 24 Ocak'a kadar"
+        },
+        {
+          "name": "Dina Vierny",
+          "detail": "Maillol Müzesi, 2 Mayıs'a kadar"
+        }
+      ],
+      "tip": "18 Ocak Pazartesi; Orsay o gün kapalı, Salı-Pazar planla."
+    },
+    "sights_1": {
+      "title": "Işıkla buluşan müzeler",
+      "items": [
+        {
+          "name": "Musée d'Orsay",
+          "desc": "Eski bir tren garında impresyonist koleksiyon. Pazartesi kapalı, perşembe akşamı 21.45'e kadar açık.",
+          "photo_query": "musee dorsay interior"
+        },
+        {
+          "name": "Orangerie Müzesi",
+          "desc": "Monet'nin Nilüferler panoları burada. Tuileries Bahçesi'nin içinde, Louvre'a yürüme mesafesinde.",
+          "photo_query": "orangerie museum paris"
+        },
+        {
+          "name": "Notre-Dame Çevresi",
+          "desc": "Ile de la Cité'de gotik kilise. Sabah erken saatte kalabalık azalır, kış ışığı cepheyi güzel gösterir.",
+          "photo_query": "notre dame paris facade"
+        },
+        {
+          "name": "Sainte-Chapelle",
+          "desc": "Ile de la Cité'de 13. yüzyıl vitraylı şapel. Dar bir girişi var, saat ayırıp erken gel.",
+          "photo_query": "sainte chapelle stained glass"
+        }
+      ]
+    },
+    "sights_2": {
+      "title": "Yürüyerek keşif",
+      "items": [
+        {
+          "name": "Montmartre ve Sacré-Cœur",
+          "desc": "Bayır üstünde beyaz bazilika ve Place du Tertre. Metro 2 ile Anvers durağından çıkmak pratik.",
+          "photo_query": "sacre coeur montmartre"
+        },
+        {
+          "name": "Le Marais",
+          "desc": "Ortaçağdan kalma dar sokaklar, Place des Vosges ve butikler. Pazar günleri bazı mekânlar kapalı olabilir.",
+          "photo_query": "place des vosges paris"
+        },
+        {
+          "name": "Seine kıyısı",
+          "desc": "Bouquinistes adı verilen yeşil kitap tezgâhları nehir boyunca sıralanır. Yürüyüşü Pont des Arts'a kadar yap.",
+          "photo_query": "bouquinistes seine paris"
+        },
+        {
+          "name": "Luxembourg Bahçesi",
+          "desc": "Ortasında büyük havuz ve sandalyeler olan park. Kışın bile yürümek için keyifli, sabahları daha sakin.",
+          "photo_query": "luxembourg gardens paris"
+        }
+      ]
+    },
+    "food": {
+      "title": "Paris sofrası",
+      "items": [
+        {
+          "name": "Soğan çorbası",
+          "desc": "Gratinli soğan çorbası kışın Paris'in en sıcak lokması. Bistro menülerinde genelde ilk sırada yer alır.",
+          "photo_query": "french onion soup"
+        },
+        {
+          "name": "Croque monsieur",
+          "desc": "Kaşarlı, fırınlanmış sandviç. Kahvaltı ya da öğle arası için pratik ve doyurucu.",
+          "photo_query": "croque monsieur"
+        },
+        {
+          "name": "Crème brûlée",
+          "desc": "Üstü karamelize, altı kremalı bir tatlı. Bistrolarda ve brasserie'lerde sık bulunur.",
+          "photo_query": "creme brulee"
+        },
+        {
+          "name": "Coq au vin",
+          "desc": "Şarapta pişirilmiş tavuk, kış menüsünün klasiği. Sos için ekmek iste, yanında biraz kırmızı şarap iyi gider.",
+          "photo_query": "coq au vin"
+        }
+      ],
+      "note_title": "Menü notu",
+      "note": "Domuz eti ve alkol içeren yemekler sık görülür. Hassasiyetin varsa menüde 'sans porc' veya 'sans alcool' diye sor."
+    },
+    "eat": {
+      "title": "Köklü mekânlar",
+      "photo_query": "bouillon chartier paris",
+      "items": [
+        {
+          "tag": "1686",
+          "name": "Le Procope",
+          "desc": "Paris'in en eski kafelerinden biri. Voltaire ve Diderot'nun uğrak yeri oldu."
+        },
+        {
+          "tag": "1896",
+          "name": "Bouillon Chartier",
+          "desc": "Ucuz ve hızlı klasik Fransız mutfağı. Kalabalık, uzun kuyruk olabilir."
+        },
+        {
+          "tag": "1887",
+          "name": "Café de Flore",
+          "desc": "Saint-Germain'de tarihi kafe. Sıcak çikolata ve sakin bir öğleden sonra için iyi."
+        },
+        {
+          "tag": "1864",
+          "name": "Bofinger",
+          "desc": "Bastille yakınında Alsas mutfağı. Sauerkraut tabağı domuz eti içerebilir, menüye bak."
+        }
+      ],
+      "tip": "Rezervasyon gerekebilir; restoranlar Pazartesi bazen kapalıdır, gitmeden önce kontrol et."
+    },
+    "stay": {
+      "title": "Nerede kalmalı",
+      "photo_query": "le marais street paris",
+      "items": [
+        {
+          "badge": "4",
+          "name": "Le Marais",
+          "desc": "Dar sokaklar, müzeler ve butik kafeler yürüyüş mesafesinde. Gece hayatı canlı."
+        },
+        {
+          "badge": "8",
+          "name": "Saint-Germain",
+          "desc": "Sakin, kafelerle dolu bir semt. Orsay ve Luxembourg Bahçesi'ne yakın."
+        },
+        {
+          "badge": "9",
+          "name": "Opera",
+          "desc": "Galeries Lafayette ve metro bağlantısı güçlü. Alışveriş ve ulaşım için pratik."
+        },
+        {
+          "badge": "11",
+          "name": "Bastille",
+          "desc": "Canlı barları ve bistroları olan, bütçe dostu bir semt. Metro hatları çok."
+        }
+      ],
+      "footnote": "Gece, havalimanı aktarması için 1. bölge önerilmez."
+    },
+    "transport": {
+      "title": "Havalimanından şehre",
+      "photo_query": "rer b train paris",
+      "cards": [
+        {
+          "label": "En pratik",
+          "name": "RER B",
+          "desc": "Gare du Nord'a yaklaşık 35 dakikada tek aktarmasız."
+        },
+        {
+          "label": "Kapıdan kapıya",
+          "name": "Taksi",
+          "desc": "Sabit tarife var, trafiğe göre süre değişir."
+        },
+        {
+          "label": "Gece seçeneği",
+          "name": "Otobüs",
+          "desc": "Gece otobüsleri havalimanı ile şehir arasında çalışır."
+        }
+      ],
+      "city_items": [
+        {
+          "bold": "RER B:",
+          "text": "Gare du Nord'da metro 2'ye geçip Anvers'ten Montmartre'a çıkabilirsin."
+        },
+        {
+          "bold": "Bilet:",
+          "text": "Havalimanı bağlantılı RER biletini girişte al, yalnızca tek yön geçerlidir."
+        }
+      ]
+    },
+    "tips": {
+      "title": "Ankara'dan gidecekler için",
+      "items": [
+        {
+          "title": "Vize randevusu",
+          "text": "Türk vatandaşları için Schengen vizesi gerekir. Randevuyu erken al, Ocak yoğun olabilir."
+        },
+        {
+          "title": "Müze günleri",
+          "text": "18 Ocak Pazartesi; Orsay kapalı. Müzeleri Salı-Pazar arasına koy."
+        },
+        {
+          "title": "Erken saat",
+          "text": "Gare du Nord'daki RER B seferleri sabah erken başlar; uçuş saatine göre planla."
+        },
+        {
+          "title": "Kışlık giyim",
+          "text": "Ocak'ta hava soğuk ve yağmurlu olabilir, katmanlı giyin."
+        },
+        {
+          "title": "Müze rezervasyonu",
+          "text": "Orsay ve Orangerie'de online bilet almak kuyruğu azaltır."
+        },
+        {
+          "title": "Bütçe",
+          "text": "Müzelerde nocturne saatleri var, pahalı bilete bakmadan önce kontrol et."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Paris seni bekliyor",
+      "subtitle": "Bilet linki profilde. Kaydet, planla."
+    },
+    "caption": "Ankara Esenboğa'dan Paris CDG'ye aktarmasız, 6.697 TL'den başlayan fiyatla!\n\nUçuş özeti:\n18 Ocak 2027 tarihli tek yön uçuş, kalkış 13:20, varış 15:35 (yerel saat). Havayolu AJet, uçuş no VF 515. Aktarmasız, kişi başı 6.697 TL'den başlayan fiyat. Dönüş ayrıca alınır.\n\nOcak'ta Paris'in müzeleri daha sakin ve kışın ışığı sanat turunu güzelleştiriyor. Orangerie'deki Monet sergisi 25 Ocak'a kadar açık, o yüzden tarihleri kaçırma.\n\nKaçırmaman gerekenler:\n- Monet, peindre le temps: 25 Ocak 2027'ye kadar Orangerie'de\n- Mary Cassatt: 31 Ocak 2027'ye kadar Orsay'da\n- Pazartesi müzeler kapalı, planını Salı-Pazar'a göre yap\n- Perşembe akşamı Orsay nocturne ile 21.45'e kadar açık\n\nBu sayfayı kaydet, Paris planını yaparken işine yarasın.\n\n✈️ Bu rotaya kiminle gidersin? Ona gönder.\n\nBilet linki profilde.\n\nFiyatlar paylaşım anında bulunan en düşük fiyattır, değişebilir.",
+    "hashtags": [
+      "Paris",
+      "ParisGezisi",
+      "ucuzbilet",
+      "AnkaraDanParise",
+      "Ankara",
+      "AnkaraBilet",
+      "ParisTravel",
+      "FransaGezisi",
+      "ucuzuçak",
+      "seyahat",
+      "gezgin",
+      "FransaRehberi",
+      "Louvre",
+      "Orsay",
+      "ParisIn"
+    ],
+    "sources": [
+      "https://www.offi.fr/expositions-musees/prochainement.html",
+      "https://expo.paris/quelles-expos-voir-a-paris-en-janvier",
+      "https://expo.paris/grandes-expositions-paris-a-venir",
+      "https://www.exposition-paris.info/meilleures-expositions-paris-janvier/",
+      "https://www.jds.fr/paris/actu/10-expositions-a-re-decouvrir-a-paris-en-janvier-2027-1871379_A",
+      "https://paris.evous.fr/musees/musee-d-orsay/",
+      "https://horscadre.paris/musee-orsay/",
+      "https://cdgfacile.com/en/getting-there/rer-b/",
+      "https://cdgfacile.com/en/getting-there/",
+      "https://parisbytrain.com/rer-train-from-paris-to-roissy-charles-de-gaulle-cdg-airport/"
+    ],
+    "disclosure_badge": "Tanıtım · Aviasales"
+  },
+  "photos": {
+    "cover": {
+      "file": "cover.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/eiffel-tower-monument-tower-6976752/"
+    },
+    "why_now": {
+      "file": "why_now.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/eiffel-tower-landmark-paris-france-176935/"
+    },
+    "sights_1_0": {
+      "file": "sights_1_0.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/mus%C3%A9e-dorsay-clock-paris-museum-1089183/"
+    },
+    "sights_1_1": {
+      "file": "sights_1_1.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/louvre-architecture-buildings-5767708/"
+    },
+    "sights_1_2": {
+      "file": "sights_1_2.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/notre-dame-architecture-church-3672868/"
+    },
+    "sights_1_3": {
+      "file": "sights_1_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/church-interiors-arches-windows-2989682/"
+    },
+    "sights_2_0": {
+      "file": "sights_2_0.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/montmartre-sacre-coeur-france-paris-7150549/"
+    },
+    "sights_2_1": {
+      "file": "sights_2_1.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/building-facade-house-brick-9641921/"
+    },
+    "sights_2_2": {
+      "file": "sights_2_2.jpg",
+      "credit": "Benh LIEU SONG / Wikimedia, CC BY-SA 3.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Paris_75005_Quai_de_Montebello_Bouquinistes_20071014.jpg/1920px-Paris_75005_Quai_de_Montebello_Bouquinistes_20071014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "sights_2_3": {
+      "file": "sights_2_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/paris-france-landmark-sky-clouds-341087/"
+    },
+    "food_0": {
+      "file": "food_0.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/bouillabaisse-french-fish-soup-french-1603961/"
+    },
+    "food_1": {
+      "file": "food_1.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/bread-croque-monsieur-d-leisure-1716102/"
+    },
+    "food_2": {
+      "file": "food_2.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/creme-brulee-dessert-flan-currants-3490886/"
+    },
+    "food_3": {
+      "file": "food_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/paris-river-bridge-4398855/"
+    },
+    "eat": {
+      "file": "eat.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/paris-montmartre-path-pavement-3193674/"
+    },
+    "stay": {
+      "file": "stay.jpg",
+      "credit": "Guilhem Vellut from Paris / Wikimedia, CC BY 2.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/H%C3%B4tel_H%C3%A9rouet%2C_Le_Marais%2C_Paris_May_2017.jpg/1920px-H%C3%B4tel_H%C3%A9rouet%2C_Le_Marais%2C_Paris_May_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "transport": {
+      "file": "transport.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/inside-chair-hyundai-travel-bin-3291653/"
+    }
+  },
+  "usage": {
+    "input_tokens": 64275,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 5113,
+    "web_searches": 3,
+    "max_prompt_tokens": 64275,
+    "estimated_cost_usd": 0.039
+  },
+  "disclosure": {
+    "word": "Tanıtım",
+    "brands": "Aviasales",
+    "line": "Tanıtım · Aviasales: profildeki bilet linki satış ortaklığı (komisyon) linkidir.",
+    "badge": "Tanıtım · Aviasales"
+  },
+  "generated_at": "2026-12-12T10:30+03:00"
+}
