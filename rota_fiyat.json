@@ -1,0 +1,61 @@
+{
+ "city": "BUH",
+ "month": "2026-12",
+ "day": null,
+ "ow": [
+  {
+   "price": 3455,
+   "out_date": "2026-12-28",
+   "ret_date": null,
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "OTP",
+   "flight_number": "VF 595",
+   "out_dep_time": "17:40",
+   "out_arr_time": "18:15",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  },
+  {
+   "price": 3526,
+   "out_date": "2026-12-19",
+   "ret_date": null,
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "OTP",
+   "flight_number": "VF 595",
+   "out_dep_time": "17:40",
+   "out_arr_time": "18:15",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  },
+  {
+   "price": 3526,
+   "out_date": "2026-12-21",
+   "ret_date": null,
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "OTP",
+   "flight_number": "VF 595",
+   "out_dep_time": "17:40",
+   "out_arr_time": "18:15",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  }
+ ],
+ "rt": [
+  {
+   "price": 11075,
+   "out_date": "2026-12-17",
+   "ret_date": "2026-12-24",
+   "airline": "TK",
+   "airline_name": "Türk Hava Yolları",
+   "destination_airport": "OTP",
+   "flight_number": "TK 595",
+   "out_dep_time": "17:45",
+   "out_arr_time": "18:20",
+   "ret_dep_time": "19:20",
+   "ret_arr_time": "22:00"
+  }
+ ]
+}
