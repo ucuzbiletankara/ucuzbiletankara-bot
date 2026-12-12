@@ -6,6 +6,7 @@ on:
       sehir: {description: "Varış şehir kodu (ör. SEL)", required: true}
       kalkis: {description: "Kalkış kodları", default: "ESB,IST"}
       aylar: {description: "Aylar", required: true}
+      direkt: {description: "1 = sadece direkt", default: "0"}
 
 permissions:
   contents: write
@@ -21,7 +22,7 @@ jobs:
       - env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           TRAVELPAYOUTS_MARKER: ${{ secrets.TRAVELPAYOUTS_MARKER }}
-        run: python tools/uzak_rota.py "${{ inputs.sehir }}" "${{ inputs.kalkis }}" "${{ inputs.aylar }}"
+        run: python tools/uzak_rota.py "${{ inputs.sehir }}" "${{ inputs.kalkis }}" "${{ inputs.aylar }}" "${{ inputs.direkt }}"
       - name: Sonucu "uzak-rota" dalına yaz
         env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
         run: |

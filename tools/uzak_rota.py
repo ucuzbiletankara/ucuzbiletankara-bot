@@ -14,7 +14,9 @@ def nxt(m):
     if mo == 13: y, mo = y + 1, 1
     return f"{y}-{mo:02d}"
 
-def main(dest, origins, months):
+def main(dest, origins, months, direct="0"):
+    dest = None if dest in ("-", "") else dest
+    direct = direct == "1"
     c = Client(config.secret("TRAVELPAYOUTS_TOKEN"), config.settings().get("currency", "try"))
     out = []
     for o in origins.split(","):
@@ -22,17 +24,17 @@ def main(dest, origins, months):
             for rm in (m, nxt(m)):
                 for market in ("tr", "ru"):
                     try:
-                        rows = c.prices_for_dates(o, m, destination=dest, return_at=rm, one_way=False, direct=False, market=market)
+                        rows = c.prices_for_dates(o, m, destination=dest, return_at=rm, one_way=False, direct=direct, market=market)
                     except Exception as e:  # noqa: BLE001
                         print("ERR", o, m, rm, market, e); rows = []
                     for r in rows:
                         out.append({"origin": o, "price": r["price"], "out": r["departure_at"][:16], "ret": (r.get("return_at") or "")[:16],
                                     "airline": AIRLINES.get(r.get("airline"), r.get("airline")), "transfers": r.get("transfers"),
                                     "return_transfers": r.get("return_transfers"), "duration": r.get("duration"),
-                                    "oa": r.get("origin_airport"), "da": r.get("destination_airport"), "market": market, "link": r.get("link")})
+                                    "dest": r.get("destination"), "oa": r.get("origin_airport"), "da": r.get("destination_airport"), "market": market, "link": r.get("link")})
     seen=set(); res=[]
     for r in sorted(out, key=lambda r: r["price"]):
-        k=(r["origin"],r["out"],r["ret"],r["airline"])
+        k=(r["origin"],r.get("dest"),r["out"],r["ret"],r["airline"])
         if k in seen: continue
         seen.add(k); res.append(r)
     Path("data/uzak_rota.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
