@@ -181,13 +181,14 @@
  },
  {
   "date": "2026-12-12",
-  "time": "2026-12-12T10:21+03:00",
+  "time": "2026-12-12T10:25+03:00",
   "type": "reels",
-  "city": "PAR",
-  "country": "FR",
-  "price": 6697,
+  "city": "KRK",
+  "country": "PL",
+  "price": 4660,
   "format": "ow",
-  "out_date": "2027-01-18",
-  "ret_date": null
+  "out_date": "2026-12-29",
+  "ret_date": null,
+  "note": "Fiyat kuralı: tarama seçimi Paris tek yön 6.697 TL pahalı → Krakov tek yön (yılbaşı)"
  }
 ]

@@ -1,0 +1,71 @@
+[
+ {
+  "key": "v",
+  "qs": [
+   "krakow",
+   "krakow poland",
+   "krakow christmas",
+   "krakow old town",
+   "wawel castle",
+   "krakow winter"
+  ],
+  "must": [
+   "krakow",
+   "kraków",
+   "cracow",
+   "wawel"
+  ],
+  "n": 16
+ },
+ {
+  "key": "i_yer",
+  "qs": [
+   "krakow",
+   "krakow poland",
+   "main market square krakow",
+   "st mary's basilica krakow",
+   "wawel",
+   "cloth hall krakow",
+   "kazimierz krakow",
+   "krakow christmas",
+   "krakow winter",
+   "krakow old town"
+  ],
+  "must": [
+   "krakow",
+   "kraków",
+   "cracow",
+   "wawel",
+   "kazimierz"
+  ],
+  "img": true,
+  "ori": "vertical",
+  "n": 40
+ },
+ {
+  "key": "i_yemek",
+  "qs": [
+   "pierogi",
+   "obwarzanek",
+   "polish food",
+   "zapiekanka",
+   "kielbasa",
+   "oscypek",
+   "polish soup",
+   "mulled wine christmas market"
+  ],
+  "must": [
+   "pierogi",
+   "obwarzanek",
+   "polish",
+   "zapiekanka",
+   "kielbasa",
+   "oscypek",
+   "mulled",
+   "krakow"
+  ],
+  "img": true,
+  "ori": "vertical",
+  "n": 20
+ }
+]
