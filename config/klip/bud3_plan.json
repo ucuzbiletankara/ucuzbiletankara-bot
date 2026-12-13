@@ -1,0 +1,35 @@
+[
+ {
+  "key": "v",
+  "qs": [
+   "budapest",
+   "budapest danube",
+   "budapest parliament",
+   "budapest night",
+   "budapest bridge",
+   "budapest tram",
+   "budapest aerial",
+   "budapest city",
+   "szechenyi",
+   "budapest boat",
+   "budapest street",
+   "hungary budapest",
+   "goulash",
+   "langos",
+   "chimney cake"
+  ],
+  "must": [
+   "budapest",
+   "danube",
+   "szechenyi",
+   "széchenyi",
+   "hungary",
+   "goulash",
+   "langos",
+   "lángos",
+   "chimney",
+   "kurtos"
+  ],
+  "n": 40
+ }
+]
