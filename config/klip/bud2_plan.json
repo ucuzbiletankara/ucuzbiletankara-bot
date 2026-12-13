@@ -1,0 +1,72 @@
+[
+ {
+  "key": "v",
+  "qs": [
+   "szechenyi bath",
+   "budapest thermal bath",
+   "budapest tram",
+   "budapest danube cruise"
+  ],
+  "must": [
+   "szechenyi",
+   "széchenyi",
+   "bath",
+   "thermal",
+   "tram",
+   "cruise",
+   "budapest"
+  ],
+  "n": 12
+ },
+ {
+  "key": "i_yer",
+  "qs": [
+   "szechenyi bath",
+   "szechenyi",
+   "gellert bath",
+   "budapest thermal bath",
+   "ruin bar budapest",
+   "szimpla",
+   "budapest tram",
+   "danube cruise budapest",
+   "central market hall budapest"
+  ],
+  "must": [
+   "szechenyi",
+   "széchenyi",
+   "gellert",
+   "gellért",
+   "bath",
+   "thermal",
+   "ruin",
+   "szimpla",
+   "tram",
+   "cruise",
+   "market",
+   "budapest"
+  ],
+  "img": true,
+  "ori": "vertical",
+  "n": 30
+ },
+ {
+  "key": "i_yemek",
+  "qs": [
+   "langos",
+   "kurtoskalacs",
+   "chimney cake",
+   "dobos torte"
+  ],
+  "must": [
+   "langos",
+   "lángos",
+   "kurtos",
+   "kürtős",
+   "chimney",
+   "dobos"
+  ],
+  "img": true,
+  "ori": "vertical",
+  "n": 12
+ }
+]
