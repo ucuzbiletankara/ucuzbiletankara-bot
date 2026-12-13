@@ -190,5 +190,17 @@
   "out_date": "2026-12-29",
   "ret_date": null,
   "note": "Fiyat kuralı: tarama seçimi Paris tek yön 6.697 TL pahalı → Krakov tek yön (yılbaşı)"
+ },
+ {
+  "date": "2026-12-13",
+  "time": "2026-12-13T09:30+03:00",
+  "type": "reels",
+  "city": "BUD",
+  "country": "HU",
+  "price": 1662,
+  "format": "ow",
+  "out_date": "2027-03-16",
+  "ret_date": null,
+  "note": "Kullanıcı 13 Ara: Haziran 2027'ye kadar tarama, ~1000 TL tek yön; Bükreş yerine. Açıklamada gidiş-dönüş 31 Mar-5 Nis 4.246 TL notu"
  }
 ]
