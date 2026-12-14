@@ -8,7 +8,8 @@ import json, os, subprocess, sys
 from pathlib import Path
 import requests
 
-KEY = os.environ["PIXABAY_API_KEY"]
+KEY = os.environ.get("PIXABAY_API_KEY", "")
+PKEY = os.environ.get("PEXELS_API_KEY", "")
 BLOCK = {"cartoon", "animation", "3d", "render", "ai generated", "illustration", "drawing", "painting", "generated",
          "ai", "digital art", "fantasy", "map", "flag", "logo", "text"}
 
@@ -25,10 +26,54 @@ def tagsof(h):
     return ", ".join(t.strip().lower() for t in h.get("tags", "").split(","))
 
 
+def pexels(it, out):
+    """Pexels video araması. Etiket yok; sayfa adresindeki açıklama kelimeleri 'tags' olarak kullanılır."""
+    seen, c = set(), []
+    for q in it["qs"]:
+        p = {"query": q, "per_page": 40, "size": "large"}
+        if it.get("ori"):
+            p["orientation"] = it["ori"]
+        try:
+            vids = requests.get("https://api.pexels.com/videos/search", params=p, headers={"Authorization": PKEY}, timeout=30).json().get("videos", [])
+        except Exception as e:
+            print("pexels hata", q, e); continue
+        for v in vids:
+            vid = f"px{v['id']}"
+            slug = v.get("url", "").rstrip("/").split("/")[-1].replace("-", " ")
+            if vid in seen or (it.get("must") and not any(m in slug.lower() for m in it["must"])):
+                continue
+            fs = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and f.get("width") and f.get("height")]
+            ok = [f for f in fs if (f["height"] >= f["width"] and f["width"] >= 1080) or (f["width"] > f["height"] and f["height"] >= 2160)]
+            if not ok or v.get("duration", 0) < 3:
+                continue
+            b = min(ok, key=lambda f: f["width"] * f["height"])
+            seen.add(vid)
+            c.append({"id": vid, "type": "vid", "url": b["link"], "w": b["width"], "h": b["height"], "sharp": True,
+                      "dur": v["duration"], "tags": slug, "page": v.get("url"), "author": (v.get("user") or {}).get("name"),
+                      "pics": [x["picture"] for x in v.get("video_pictures", [])][:: max(1, len(v.get("video_pictures", [])) // 4)][:4]})
+    c = c[: it.get("n", 6)]
+    for x in c:
+        sh = out / "sheets" / f"{x['id']}.jpg"
+        try:
+            fr = []
+            for i, u in enumerate(x["pics"]):
+                f = out / f"p{i}.jpg"; f.write_bytes(requests.get(u, timeout=60).content)
+                g = out / f"q{i}.jpg"
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(f), "-vf", "scale=-2:240", str(g)], check=True)
+                fr.append(str(g))
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *sum([["-i", f] for f in fr], []),
+                            "-filter_complex", "".join(f"[{i}]" for i in range(len(fr))) + f"hstack={len(fr)}", str(sh)], check=True)
+        except Exception as e:
+            print("sheet fail", x["id"], e)
+    return c
+
+
 def aday(plan, out):
     (out / "sheets").mkdir(parents=True, exist_ok=True)
     res = {}
     for it in plan:
+        if it.get("src") == "pexels":
+            res[it["key"]] = pexels(it, out); print(it["key"], len(res[it["key"]])); continue
         seen, c = set(), []
         for q in it["qs"]:
             ep = "https://pixabay.com/api/" if it.get("img") else "https://pixabay.com/api/videos/"

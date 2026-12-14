@@ -1,0 +1,42 @@
+[
+ {
+  "key": "v",
+  "src": "pexels",
+  "qs": [
+   "vienna",
+   "vienna austria",
+   "vienna city",
+   "vienna street",
+   "vienna tram",
+   "vienna aerial",
+   "schonbrunn",
+   "stephansdom",
+   "st stephen's cathedral",
+   "vienna ferris wheel",
+   "prater",
+   "hofburg",
+   "vienna opera",
+   "karlskirche",
+   "belvedere vienna",
+   "vienna christmas",
+   "vienna night",
+   "vienna cafe",
+   "vienna walking"
+  ],
+  "ori": "portrait",
+  "n": 60
+ },
+ {
+  "key": "v_yatay",
+  "src": "pexels",
+  "qs": [
+   "vienna",
+   "vienna aerial",
+   "schonbrunn palace",
+   "vienna christmas market",
+   "vienna night"
+  ],
+  "ori": "landscape",
+  "n": 30
+ }
+]
