@@ -1,0 +1,41 @@
+[
+ {
+  "key": "v",
+  "qs": [
+   "vienna",
+   "wien",
+   "vienna city",
+   "vienna street",
+   "vienna tram",
+   "vienna ferris wheel",
+   "riesenrad",
+   "stephansdom",
+   "karlskirche",
+   "vienna parliament",
+   "vienna aerial",
+   "vienna night",
+   "vienna christmas market",
+   "vienna snow",
+   "vienna horse carriage",
+   "fiaker",
+   "vienna cafe",
+   "vienna museum",
+   "hofburg",
+   "schonbrunn palace",
+   "vienna state opera",
+   "vienna danube"
+  ],
+  "must": [
+   "vienna",
+   "wien",
+   "riesenrad",
+   "stephansdom",
+   "karlskirche",
+   "hofburg",
+   "schonbrunn",
+   "schönbrunn",
+   "fiaker"
+  ],
+  "n": 50
+ }
+]
