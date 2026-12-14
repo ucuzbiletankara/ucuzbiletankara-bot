@@ -1,0 +1,395 @@
+{
+  "pick": {
+    "city": "LIS",
+    "city_name": "Lizbon",
+    "country": "PT",
+    "format": "rt",
+    "out_date": "2026-12-31",
+    "ret_date": "2027-01-05",
+    "nights": 5,
+    "price": 12324,
+    "one_way_price": 6282,
+    "median_one_way": 6381,
+    "discount": 0.021,
+    "samples": 6,
+    "airline": "PC",
+    "airline_name": "Pegasus",
+    "origin_airport": "ESB",
+    "destination_airport": "LIS",
+    "duration_min": 330,
+    "season": "Kışın güneşe kaçış",
+    "holidays": [
+      "Yılbaşı"
+    ],
+    "score": -37.9,
+    "link": "https://www.aviasales.com/search/ESB3112LIS05011?t=PC17987181001798727100000330ESBLIS17991630001799190900000285LISESB_ec3c1d0dfae46c4af15ec63782ec0625_20002&search_date=13122026&expected_price_uuid=01a27035-64a7-8030-2133-ebae01b0178c&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=9_PiUOG0-1QNrD-vywhuTg&origin_airports=0&destination_airports=1&expected_price_source=share&expected_price_currency=try&expected_price=12324",
+    "notes": [
+      "Az veri (6 fiyat): indirim %3 → %2",
+      "İndirim %2, eşik %15",
+      "Vize gerekli, kalkışa 17 gün var"
+    ],
+    "flight_number": "PC 1741",
+    "out_dep_time": "11:55",
+    "out_arr_time": "14:25",
+    "ret_dep_time": "15:30",
+    "ret_arr_time": "23:15",
+    "mode": "direkt"
+  },
+  "content": {
+    "airport_name": "Lizbon Portela",
+    "city_en": "Lisbon",
+    "cover": {
+      "subtitle": "Aralık sonu, sakin ve güneşli Lizbon",
+      "photo_query": "lisbon tram alfama"
+    },
+    "why_now": {
+      "title": "31 Aralık'ta Lizbon",
+      "subtitle": "Yılbaşı gecesi nehir kenarında ücretsiz kutlama",
+      "photo_query": "terreiro do paco lisbon",
+      "photo_label": "Terreiro do Paço gece havai fişek",
+      "rows": [
+        {
+          "name": "Yılbaşı konseri",
+          "detail": "Akşam 21:30 civarı başlıyor"
+        },
+        {
+          "name": "Havai fişek",
+          "detail": "Gece yarısı, Tejo nehri üzerinden"
+        },
+        {
+          "name": "Drone gösterisi",
+          "detail": "Havai fişekle birlikte, yaklaşık 250 drone"
+        },
+        {
+          "name": "Ücretsiz giriş",
+          "detail": "Meydan halka açık, bilet yok"
+        }
+      ],
+      "tip": "Program 2026/27 için resmi onay bekliyor; gitmeden Visit Lisboa'ya bak."
+    },
+    "sights_1": {
+      "title": "Nehir kenarı ve tepeler",
+      "items": [
+        {
+          "name": "Terreiro do Paço",
+          "desc": "Tejo kıyısındaki dev meydan. Yılbaşı kutlaması burada olur, gündüz yürüyüşü de keyiflidir.",
+          "photo_query": "terreiro do paco square"
+        },
+        {
+          "name": "Alfama",
+          "desc": "Dar sokaklı eski mahalle. Tepeye çıkıp Tejo manzarasını gör, akşamları fado sesi duyabilirsin.",
+          "photo_query": "alfama streets lisbon"
+        },
+        {
+          "name": "Belém Kulesi",
+          "desc": "Tejo kıyısında 16. yüzyıl yapısı. Pastel de nata için Belém'e uğramadan dönme.",
+          "photo_query": "belem tower lisbon"
+        },
+        {
+          "name": "Jerónimos Manastırı",
+          "desc": "Manueline mimarisinin en güzel örneklerinden. Girişte kuyruk olabileceği için erken git.",
+          "photo_query": "jeronimos monastery belem"
+        }
+      ]
+    },
+    "sights_2": {
+      "title": "Tepeden manzara ve sanat",
+      "items": [
+        {
+          "name": "Miradouro Santa Luzia",
+          "desc": "Alfama'nın üstünde, kiremit çatılara bakan seyir terası. Gün batımında ziyaret etmek en iyisi.",
+          "photo_query": "miradouro santa luzia"
+        },
+        {
+          "name": "Chiado",
+          "desc": "Kafeleri, butikleri ve tarihi kahvehaneleriyle Bairro Alto'ya yakın keyifli bir semt.",
+          "photo_query": "chiado lisbon street"
+        },
+        {
+          "name": "Gulbenkian Müzesi",
+          "desc": "Eski ve modern sanat koleksiyonu, bahçesiyle birlikte rahat bir gezi sunuyor. Pazartesi genelde kapalı.",
+          "photo_query": "gulbenkian museum garden"
+        },
+        {
+          "name": "Sintra",
+          "desc": "Trenle yaklaşık bir saat uzaklıkta. Pena Sarayı'nı ve tepedeki ormanı kısa bir günlük programa ekleyebilirsin.",
+          "photo_query": "pena palace sintra"
+        }
+      ]
+    },
+    "food": {
+      "title": "Lizbon'un tadı",
+      "items": [
+        {
+          "name": "Pastel de nata",
+          "desc": "Portekiz'in en bilinen tatlısı. Belém'deki orijinal fırın, tarifin yapıldığı yer olarak ilgi çeker.",
+          "photo_query": "pastel de nata"
+        },
+        {
+          "name": "Bacalhau",
+          "desc": "Tuzlu morina balığıyla yapılan klasik Portekiz yemeği. Şehirdeki pek çok restoranda bulabilirsin.",
+          "photo_query": "bacalhau a bras"
+        },
+        {
+          "name": "Caldo verde",
+          "desc": "Lahana ve patatesli sade bir çorba. Soğuk havada hafif bir başlangıç olarak ideal.",
+          "photo_query": "caldo verde soup"
+        },
+        {
+          "name": "Sardalya",
+          "desc": "Izgara sardalye, özellikle yaz aylarında popüler. Kış menüsünde de bulunabilir, deneyebilirsin.",
+          "photo_query": "grilled sardines lisbon"
+        }
+      ],
+      "note_title": "Dikkat edilecekler",
+      "note": "Bazı Portekiz yemeklerinde domuz eti ve alkol olabilir. Menüde sor, içerik belirsizse garsondan bilgi al."
+    },
+    "eat": {
+      "title": "Masaya otur",
+      "photo_query": "time out market lisbon",
+      "items": [
+        {
+          "tag": "Pazar",
+          "name": "Time Out Market",
+          "desc": "Tek çatı altında birçok mutfak. Farklı tatları tek yerde denemek için pratik."
+        },
+        {
+          "tag": "Balık",
+          "name": "Cais do Sodré",
+          "desc": "Nehir kenarında balık restoranları. Akşam yemeği için canlı bir atmosfer sunar."
+        },
+        {
+          "tag": "Fado",
+          "name": "Bairro Alto",
+          "desc": "Dar sokaklardaki fado barları. Ücretli, bu yüzden rezervasyon yaptırmak iyi olur."
+        },
+        {
+          "tag": "Tatlı",
+          "name": "Pastéis de Belém",
+          "desc": "Pastel de nata'nın köklü adresi. Kuyruk olabileceğinden erken saatte uğra."
+        }
+      ],
+      "tip": "Restoranların çoğu geç saate kadar açık; yılbaşı gecesi rezervasyon almak sana kolaylık sağlar."
+    },
+    "stay": {
+      "title": "Hangi semtte kalmalı?",
+      "photo_query": "baixa lisbon hotel",
+      "items": [
+        {
+          "badge": "1",
+          "name": "Baixa",
+          "desc": "Merkezde, metro ve tramvaylara yakın. Gezilecek yerlere yürüme mesafesinde."
+        },
+        {
+          "badge": "2",
+          "name": "Chiado",
+          "desc": "Kafeler ve tarihi binalarla dolu. Gece hayatına da yakın, sakin bir konaklama için ideal."
+        },
+        {
+          "badge": "3",
+          "name": "Alfama",
+          "desc": "Dar sokaklı eski mahalle. Otelin yokuşta olabileceğini ve bavulla yürümenin zor olabileceğini unutma."
+        },
+        {
+          "badge": "4",
+          "name": "Parque das Nações",
+          "desc": "Nehir kıyısında modern bir semt. Metroya yakın, sakin ve geniş yürüyüş alanları var."
+        }
+      ],
+      "footnote": "Yılbaşı gecesi ulaşım yoğun olabilir, merkeze yakın kal."
+    },
+    "transport": {
+      "title": "Havalimanından şehre",
+      "photo_query": "lisbon metro station",
+      "cards": [
+        {
+          "label": "En hızlı",
+          "name": "Metro",
+          "desc": "Aeroporto'dan Saldanha'ya yaklaşık 20 dakika."
+        },
+        {
+          "label": "Gece",
+          "name": "Taksi",
+          "desc": "Metro kapandıktan sonra en pratik seçenek."
+        },
+        {
+          "label": "Otobüs",
+          "name": "Aerobus",
+          "desc": "Sık aralıklarla çalışır, bavul için rahat."
+        }
+      ],
+      "city_items": [
+        {
+          "bold": "Metro saatleri",
+          "text": "Genelde 06:30 ile 01:00 arasında çalışır, son trene dikkat et."
+        },
+        {
+          "bold": "Viva Viagem kartı",
+          "text": "Kartı metro makinelerinden alıp bakiye yükleyerek kullanabilirsin."
+        }
+      ]
+    },
+    "tips": {
+      "title": "Gitmeden önce bil",
+      "items": [
+        {
+          "title": "Vize randevusu",
+          "text": "Türk vatandaşları için vize gerekir. Randevuyu erken alarak yoğunluğu aşabilirsin."
+        },
+        {
+          "title": "Bilet erken al",
+          "text": "Uçuşlar hızlı dolabilir, fiyatlar değişebilir; uçuşu erken rezerve et."
+        },
+        {
+          "title": "Kıyafet katmanı",
+          "text": "Lizbon kışın ılıktır ama akşamları serinler; kalın bir mont ve katmanlı giyin."
+        },
+        {
+          "title": "Metro saati",
+          "text": "Metro gece 01:00'de kapanır, yılbaşı gecesi son trenini kaçırma."
+        },
+        {
+          "title": "Tramvay 28",
+          "text": "Alfama ve Baixa'yı dolaşan eski tramvay; kalabalık olduğu için cebini kontrol et."
+        },
+        {
+          "title": "Yürüyüş ayakkabısı",
+          "text": "Şehir yokuşlu ve taşlıdır, rahat ayakkabı seç."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Lizbon seni bekliyor",
+      "subtitle": "Bilet linki profilde, kaçırma"
+    },
+    "caption": "Ankara Esenboğa'dan Lizbon'a aktarmasız, gidiş-dönüş 12.324 TL'den başlayan fiyatla.\n\nUçuş özeti:\nTarih: 31 Aralık 2026 gidiş, 5 Ocak 2027 dönüş (5 gece)\nGidiş: 11:55 kalkış, 14:25 Lizbon varış (yerel saat)\nDönüş: 15:30 kalkış, 23:15 Ankara varış (yerel saat)\nHavayolu: Pegasus, PC 1741\nAktarmasız, gidiş-dönüş, kişi başı\n\nYılbaşını Tejo kıyısında karşılamak için iyi bir zaman. Lizbon'da 31 Aralık gecesi meydanda ücretsiz konser ve gece yarısı havai fişek var, ama program resmi olarak açıklanmadı, gitmeden kontrol et.\n\nKaçırmamak için:\n- Yılbaşı gecesi nehir kenarı kutlaması\n- Belém'de pastel de nata\n- Alfama'da fado ve tramvay yolculuğu\n- Sintra'ya günübirlik kaçış\n\nBu sayfayı kaydet, planını yaparken lazım olacak.\n\n✈️ Bu rotaya kiminle gidersin? Ona gönder.\n\nBilet linki profilde.\n\nFiyatlar paylaşım anında bulunan en düşük fiyattır, değişebilir.",
+    "hashtags": [
+      "Lizbon",
+      "Lisbon",
+      "Portekiz",
+      "Portugal",
+      "Ankara",
+      "AnkaraSeyahat",
+      "AnkaraDanUcuş",
+      "YılbaşıLizbon",
+      "KışınGüneşe",
+      "Pegasus",
+      "UcuzBilet",
+      "GezginAnkara",
+      "SeyahatRehberi",
+      "YurtDışıUçuş",
+      "LisbonTravel"
+    ],
+    "sources": [
+      "https://lovelisbon.com/events/lisbon-new-years-eve-2026",
+      "https://www.hilisbon.com/spending-christmas-in-lisbon/",
+      "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/",
+      "https://casaalmadalisbon.com/lisbon-metro-map/",
+      "https://www.lisbonairport.pt/en/lis/access-parking/getting-to-and-from-the-airport/public-transportation"
+    ],
+    "disclosure_badge": "Tanıtım · Aviasales"
+  },
+  "photos": {
+    "cover": {
+      "file": "cover.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/transport-lisbon-alfama-tram-3895335/"
+    },
+    "why_now": {
+      "file": "why_now.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/terreiro-do-pa%C3%A7o-low-lisbon-335041/"
+    },
+    "sights_1_0": {
+      "file": "sights_1_0.jpg",
+      "credit": "Jcornelius / Wikimedia, CC BY-SA 3.0 de",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Metro_Lisboa_Lisbon_Terreiro_do_Paco_platforms.jpg/1920px-Metro_Lisboa_Lisbon_Terreiro_do_Paco_platforms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "sights_1_1": {
+      "file": "sights_1_1.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/portugal-lisboa-lisbon-alfama-1833814/"
+    },
+    "sights_1_2": {
+      "file": "sights_1_2.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/lisbon-torre-de-bel%C3%A9m-portugal-4876136/"
+    },
+    "sights_1_3": {
+      "file": "sights_1_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/mosteiro-dos-jer%C3%B3nimos-211209/"
+    },
+    "sights_2_0": {
+      "file": "sights_2_0.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/viewpoint-lisbon-miradouro-da-gra%C3%A7a-2048684/"
+    },
+    "sights_2_1": {
+      "file": "sights_2_1.jpg",
+      "credit": "Jules Verne Times Two / Wikimedia, CC BY-SA 4.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Armaz%C3%A9ns_do_Chiado_at_dusk_and_with_Christmas_decorations%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1920px-Armaz%C3%A9ns_do_Chiado_at_dusk_and_with_Christmas_decorations%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "sights_2_2": {
+      "file": "sights_2_2.jpg",
+      "credit": "Jules Verne Times Two / Wikimedia, CC BY-SA 4.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Gabriel_looking_at_sketchbooks%2C_SIZA_temporary_exhibition%2C_Calouste_Gulbenkian_Museum%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1920px-Gabriel_looking_at_sketchbooks%2C_SIZA_temporary_exhibition%2C_Calouste_Gulbenkian_Museum%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "sights_2_3": {
+      "file": "sights_2_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/pal%C3%A1cio-nacional-da-pena-portugal-3236163/"
+    },
+    "food_0": {
+      "file": "food_0.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/nata-pastel-lisbon-portugal-3867787/"
+    },
+    "food_1": {
+      "file": "food_1.jpg",
+      "credit": "Fpenteado at en.wikipedia / Wikimedia, CC BY-SA 3.0",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/39/Bacalhau_a_Bras.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    "food_2": {
+      "file": "food_2.jpg",
+      "credit": "AgainErick / Wikimedia, CC BY-SA 4.0",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Caldo_verde_peru.jpg/1920px-Caldo_verde_peru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "food_3": {
+      "file": "food_3.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/sardines-fish-plated-food-food-1489630/"
+    },
+    "eat": {
+      "file": "eat.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/lisbon-timeout-food-hall-market-2660748/"
+    },
+    "stay": {
+      "file": "stay.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/building-tram-city-historical-3876524/"
+    },
+    "transport": {
+      "file": "transport.jpg",
+      "credit": null,
+      "source": "https://pixabay.com/photos/portugal-lisbon-metro-underground-1881853/"
+    }
+  },
+  "usage": {
+    "input_tokens": 31169,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 4144,
+    "web_searches": 2,
+    "max_prompt_tokens": 31169,
+    "estimated_cost_usd": 0.0252
+  },
+  "disclosure": {
+    "word": "Tanıtım",
+    "brands": "Aviasales",
+    "line": "Tanıtım · Aviasales: profildeki bilet linki satış ortaklığı (komisyon) linkidir.",
+    "badge": "Tanıtım · Aviasales"
+  },
+  "generated_at": "2026-12-14T11:32+03:00"
+}
