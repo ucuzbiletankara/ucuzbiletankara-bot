@@ -202,5 +202,17 @@
   "out_date": "2027-03-16",
   "ret_date": null,
   "note": "Kullanıcı 13 Ara: Haziran 2027'ye kadar tarama, ~1000 TL tek yön; Bükreş yerine. Açıklamada gidiş-dönüş 31 Mar-5 Nis 4.246 TL notu"
+ },
+ {
+  "date": "2026-12-14",
+  "time": "2026-12-14T10:20+03:00",
+  "type": "reels",
+  "city": "VIE",
+  "country": "AT",
+  "price": 6563,
+  "format": "rt",
+  "out_date": "2026-12-27",
+  "ret_date": "2027-01-06",
+  "note": "Haziran 2027'ye kadar tarama; en ucuz direkt gidiş-dönüş (yılbaşı)"
  }
 ]
