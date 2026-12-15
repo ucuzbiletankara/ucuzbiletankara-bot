@@ -214,5 +214,17 @@
   "out_date": "2026-12-27",
   "ret_date": "2027-01-06",
   "note": "Haziran 2027'ye kadar tarama; en ucuz direkt gidiş-dönüş (yılbaşı)"
+ },
+ {
+  "date": "2026-12-15",
+  "time": "2026-12-15T09:30+03:00",
+  "type": "reels",
+  "city": "CAI",
+  "country": "EG",
+  "price": 8537,
+  "format": "rt",
+  "out_date": "2027-01-10",
+  "ret_date": "2027-01-14",
+  "note": "Haziran 2027'ye kadar tarama; son paylaşılmayanlar içinde en ucuz direkt gidiş-dönüş. Karadağ 1 Kas 2026'dan beri vize istiyor"
  }
 ]
