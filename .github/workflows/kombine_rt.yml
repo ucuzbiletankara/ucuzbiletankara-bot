@@ -4,6 +4,8 @@ on:
     inputs:
       min_gece: {default: "2"}
       max_gece: {default: "3"}
+      sehirler: {default: ""}
+      aylar: {default: ""}
 jobs:
   k:
     runs-on: ubuntu-latest
@@ -14,5 +16,5 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
       - run: git fetch -q origin gunluk && git show origin/gunluk:scan_latest.json > data/scan_latest.json
-      - env: {TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}"}
+      - env: {TRAVELPAYOUTS_TOKEN: "${{ secrets.TRAVELPAYOUTS_TOKEN }}", SEHIRLER: "${{ inputs.sehirler }}", AYLAR: "${{ inputs.aylar }}"}
         run: python tools/kombine_rt.py "${{ inputs.min_gece }}" "${{ inputs.max_gece }}"

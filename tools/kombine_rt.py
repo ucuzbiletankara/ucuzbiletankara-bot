@@ -51,8 +51,11 @@ def main(mn="2", mx="3"):
     lo = today + timedelta(days=s["scan"]["min_days_ahead"])
     scan = json.loads(Path("data/scan_latest.json").read_text(encoding="utf-8"))
     cities = {d["city"]: d for d in scan.get("deals", [])}
+    import os
+    if os.environ.get("SEHIRLER"):  # elle şehir listesi (rehber/plan için)
+        cities = {k: {"city": k} for k in os.environ["SEHIRLER"].split(",")}
     c = Client(config.secret("TRAVELPAYOUTS_TOKEN"), s.get("currency", "try"))
-    ms = months(today, 3)
+    ms = os.environ["AYLAR"].split(",") if os.environ.get("AYLAR") else months(today, 3)
     res = []
     for code, d in cities.items():
         out = rows(c, "ESB", code, ms, s["markets"])
