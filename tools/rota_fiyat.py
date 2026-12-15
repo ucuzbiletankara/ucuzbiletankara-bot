@@ -21,6 +21,9 @@ def main(code, month, day=None):
             out["months"][m] = json.loads(Path("data/rota_fiyat.json").read_text(encoding="utf-8"))
         Path("data/rota_fiyat.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         return
+    org = "ESB"
+    if ">" in code:  # ör. BCN>ESB : dönüş yönü
+        org, code = code.split(">")
     c = Client(config.secret("TRAVELPAYOUTS_TOKEN"), config.settings().get("currency", "try"))
     tz = load_airport_timezones()
     res = {"city": code, "month": month, "day": day}
@@ -28,7 +31,7 @@ def main(code, month, day=None):
         rows = []
         for market in ("tr", "ru"):
             try:
-                rows = c.prices_for_dates("ESB", month, destination=code, return_at=month if not one_way else None,
+                rows = c.prices_for_dates(org, month, destination=code, return_at=month if not one_way else None,
                                           one_way=one_way, direct=True, market=market)
             except Exception as e:  # noqa: BLE001
                 res[f"{fmt}_error"] = str(e)
