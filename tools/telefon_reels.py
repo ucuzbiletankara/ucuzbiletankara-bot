@@ -143,7 +143,7 @@ function gal(t,T){full('gal');const z=document.getElementById('zoom'),f=document
   z.style.left=lerp(r.left,0,k)+'px';z.style.top=lerp(r.top,0,k)+'px';z.style.width=lerp(r.width,1080,k)+'px';z.style.height=lerp(r.height,1920,k)+'px'}
 function frame(name,t,T){document.getElementById('zoom').style.display='none';
   if(name=='story'){full('story')}
-  else if(name=='sw1'){sw('story','calc',t/T)} else if(name=='calc'){calc(t,T)}
+  else if(name=='sw1'){sw('story','calc',t/T)} else if(name=='sw1s'){sw('story','search',t/T)} else if(name=='calc'){calc(t,T)}
   else if(name=='sw2'){calc(9,9);sw('calc','search',t/T)} else if(name=='search'){search(t,T)}
   else if(name=='sw3'){search(9,9);sw('search','gal',t/T)} else if(name=='gal'){gal(t,T)}}
 </script></body></html>"""
@@ -185,8 +185,9 @@ def build_html(p, gallery, story_still, fonts, legs=None):
     return html, total
 
 
-def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0, legs=None, story_dur=None, story_ui=True):
-    """story_ui=False: açılış hazır bir sahne (ör. yeşil ekran kedi) — hikâye arayüzü eklenmez."""
+def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0, legs=None, story_dur=None, story_ui=True, calc=True):
+    """story_ui=False: açılış hazır bir sahne (ör. yeşil ekran kedi) — hikâye arayüzü eklenmez.
+    calc=False: hesap makinesi atlanır (kullanıcı 15 Ara), fiyat bilet kartında görünür."""
     from playwright.sync_api import sync_playwright
     tmp = Path(tempfile.mkdtemp(prefix="tel_"))
     T = dict(TIMES)
@@ -214,7 +215,9 @@ def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0,
             pg.evaluate("document.querySelectorAll('#story .prog,#story .who,#story .msg,#story .hrt,#story .sb').forEach(e=>e.style.display='none')")
         pg.evaluate("document.getElementById('simg').style.visibility='visible';document.getElementById('story').style.background='#000';document.body.style.background='#000';document.getElementById('bg').style.display='block'")
         i = 0
-        for name in ["sw1", "calc", "sw2", "search", "sw3", "gal"]:
+        seqn = ["sw1", "calc", "sw2", "search", "sw3", "gal"] if calc else ["sw1s", "search", "sw3", "gal"]
+        T["sw1s"] = T["sw1"]
+        for name in seqn:
             n = int(round(T[name] * FPS))
             for f in range(n):
                 pg.evaluate(f"frame('{name}',{f / FPS},{T[name]})")
@@ -232,4 +235,4 @@ def main(pick, story_mp4, gallery, out_mp4, fonts="", chrome=None, story_ss=0.0,
         sto = st
     (tmp / "l.txt").write_text(f"file '{sto}'\nfile '{seq}'\n")
     run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "l.txt"), "-c", "copy", out_mp4])
-    return {"total": total, "dur": sum(T.values())}
+    return {"total": total, "dur": T["story"] + sum(T[n] for n in seqn)}
