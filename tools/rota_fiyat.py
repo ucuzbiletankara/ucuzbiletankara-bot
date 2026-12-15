@@ -22,6 +22,9 @@ def main(code, month, day=None):
         Path("data/rota_fiyat.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         return
     org = "ESB"
+    direct = True
+    if code.startswith("*"):  # ör. *BCN : aktarmalılar dahil
+        direct, code = False, code[1:]
     if ">" in code:  # ör. BCN>ESB : dönüş yönü
         org, code = code.split(">")
     c = Client(config.secret("TRAVELPAYOUTS_TOKEN"), config.settings().get("currency", "try"))
@@ -32,18 +35,18 @@ def main(code, month, day=None):
         for market in ("tr", "ru"):
             try:
                 rows = c.prices_for_dates(org, month, destination=code, return_at=month if not one_way else None,
-                                          one_way=one_way, direct=True, market=market)
+                                          one_way=one_way, direct=direct, market=market)
             except Exception as e:  # noqa: BLE001
                 res[f"{fmt}_error"] = str(e)
             if rows:
                 break
-        rows = [r for r in rows if r.get("transfers", 0) == 0 and r.get("return_transfers", 0) in (0, None)]
+        rows = [r for r in rows if not direct or (r.get("transfers", 0) == 0 and r.get("return_transfers", 0) in (0, None))]
         rows.sort(key=lambda r: r["price"])
         def view(r):
             t = flight_times(r, tz)
             return {"price": r["price"], "out_date": r["departure_at"][:10], "ret_date": (r.get("return_at") or "")[:10] or None,
                     "airline": r.get("airline"), "airline_name": AIRLINES.get(r.get("airline"), r.get("airline")),
-                    "destination_airport": r.get("destination_airport"), **t}
+                    "destination_airport": r.get("destination_airport"), "transfers": r.get("transfers"), "duration": r.get("duration_to") or r.get("duration"), "origin_airport": r.get("origin_airport"), **t}
         res[fmt] = [view(r) for r in rows[:30]]
         if day:
             same = [r for r in rows if r["departure_at"].startswith(day)]
