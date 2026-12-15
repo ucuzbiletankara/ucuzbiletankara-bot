@@ -14,6 +14,13 @@ AIRLINES = config.settings().get("airlines", {})
 
 
 def main(code, month, day=None):
+    if "," in month:  # çok ay: her ay için rt/ow listeleri (rehber/plan için)
+        out = {"city": code, "months": {}}
+        for m in month.split(","):
+            main(code, m, day)
+            out["months"][m] = json.loads(Path("data/rota_fiyat.json").read_text(encoding="utf-8"))
+        Path("data/rota_fiyat.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
     c = Client(config.secret("TRAVELPAYOUTS_TOKEN"), config.settings().get("currency", "try"))
     tz = load_airport_timezones()
     res = {"city": code, "month": month, "day": day}
@@ -34,12 +41,12 @@ def main(code, month, day=None):
             return {"price": r["price"], "out_date": r["departure_at"][:10], "ret_date": (r.get("return_at") or "")[:10] or None,
                     "airline": r.get("airline"), "airline_name": AIRLINES.get(r.get("airline"), r.get("airline")),
                     "destination_airport": r.get("destination_airport"), **t}
-        res[fmt] = [view(r) for r in rows[:5]]
+        res[fmt] = [view(r) for r in rows[:30]]
         if day:
             same = [r for r in rows if r["departure_at"].startswith(day)]
             res[f"{fmt}_same_day"] = view(same[0]) if same else None
     Path("data/rota_fiyat.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps(res, ensure_ascii=False, indent=1))
+    print(month, "rt", len(res.get("rt", [])), "ow", len(res.get("ow", [])))
 
 
 if __name__ == "__main__":
