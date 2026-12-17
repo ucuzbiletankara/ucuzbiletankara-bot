@@ -238,5 +238,16 @@
   "out_date": "2027-01-15",
   "ret_date": "2027-01-22",
   "note": "AJet VF 531 ESB-STN 12:55-14:25, dönüş 15:25-22:30. İngiltere Standart Ziyaretçi vizesi gerekir (ETA Türklere uygulanmaz). Tüp grevleri 4-7 Oca ve Şubat'ta; seyahat tarihleri etkilenmiyor"
+ },
+ {
+  "date": "2026-12-17",
+  "time": "2026-12-17T08:55+03:00",
+  "type": "reels",
+  "city": "CGN",
+  "country": "DE",
+  "price": 3915,
+  "format": "ow",
+  "out_date": "2027-06-21",
+  "note": "AJet VF 517 ESB-CGN 14:00-16:45 (tek yön). Almanya Schengen vizesi gerekir. Tarama: 9.000 altı yurt dışı gidiş-dönüş yok (son kullanılanlar hariç); PAR 11.136, LIS 11.244 RT"
  }
 ]
