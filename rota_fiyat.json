@@ -1,0 +1,73 @@
+{
+ "city": "TGD",
+ "month": "2027-01",
+ "day": null,
+ "ow": [
+  {
+   "price": 3239,
+   "out_date": "2027-01-11",
+   "ret_date": null,
+   "airline": "PC",
+   "airline_name": "Pegasus",
+   "destination_airport": "TGD",
+   "transfers": 0,
+   "duration": 130,
+   "origin_airport": "ESB",
+   "flight_number": "PC 1755",
+   "out_dep_time": "10:35",
+   "out_arr_time": "10:45",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  },
+  {
+   "price": 3694,
+   "out_date": "2027-01-01",
+   "ret_date": null,
+   "airline": "PC",
+   "airline_name": "Pegasus",
+   "destination_airport": "TGD",
+   "transfers": 0,
+   "duration": 130,
+   "origin_airport": "ESB",
+   "flight_number": "PC 1755",
+   "out_dep_time": "10:35",
+   "out_arr_time": "10:45",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  }
+ ],
+ "rt": [
+  {
+   "price": 6688,
+   "out_date": "2027-01-08",
+   "ret_date": "2027-01-15",
+   "airline": "PC",
+   "airline_name": "Pegasus",
+   "destination_airport": "TGD",
+   "transfers": 0,
+   "duration": 130,
+   "origin_airport": "ESB",
+   "flight_number": "PC 1755",
+   "out_dep_time": "10:35",
+   "out_arr_time": "10:45",
+   "ret_dep_time": "11:30",
+   "ret_arr_time": "15:20"
+  },
+  {
+   "price": 7053,
+   "out_date": "2027-01-01",
+   "ret_date": "2027-01-04",
+   "airline": "PC",
+   "airline_name": "Pegasus",
+   "destination_airport": "TGD",
+   "transfers": 0,
+   "duration": 130,
+   "origin_airport": "ESB",
+   "flight_number": "PC 1755",
+   "out_dep_time": "10:35",
+   "out_arr_time": "10:45",
+   "ret_dep_time": "11:30",
+   "ret_arr_time": "15:20"
+  }
+ ]
+}
