@@ -1,0 +1,28 @@
+name: Canlı fiyat (Google Flights / SerpApi)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sorgular: {description: "ESB-TGD:2027-01-08:2027-01-15;ESB-LED:2027-04-07 (dönüş boşsa tek yön)", required: true}
+      aktarma: {description: "0 = sadece direkt, 1 = aktarmalılar dahil", default: "0"}
+
+permissions:
+  contents: write
+
+jobs:
+  canli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python tools/canli_fiyat.py "${{ inputs.sorgular }}" "${{ inputs.aktarma }}"
+      - name: Sonucu "canli-fiyat" dalına yaz
+        env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          mkdir -p /tmp/o && cp data/canli_fiyat.json /tmp/o/ && cd /tmp/o
+          git init -q -b canli-fiyat && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -q -m canli && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" canli-fiyat
