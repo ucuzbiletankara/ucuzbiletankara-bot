@@ -1,0 +1,85 @@
+{
+ "checked_at": "2026-12-19T06:22:25Z",
+ "results": [
+  {
+   "cheapest": {
+    "price": 7794,
+    "airline": "Pegasus",
+    "flight_number": "PC 1718",
+    "dep": "2027-01-17 17:55",
+    "arr": "2027-01-17 19:20",
+    "from": "ESB",
+    "to": "SSH",
+    "stops": 0,
+    "duration_min": 145,
+    "group": "other_flights"
+   },
+   "options": [
+    {
+     "price": 7794,
+     "airline": "Pegasus",
+     "flight_number": "PC 1718",
+     "dep": "2027-01-17 17:55",
+     "arr": "2027-01-17 19:20",
+     "from": "ESB",
+     "to": "SSH",
+     "stops": 0,
+     "duration_min": 145,
+     "group": "other_flights"
+    }
+   ],
+   "price_level": "typical",
+   "typical_range": [
+    7500,
+    44500
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=tr&gl=tr&curr=TRY&tfs=CBwQAhogEgoyMDI3LTAxLTE3KABqBwgBEgNFU0JyBwgBEgNTU0gaIBIKMjAyNy0wMS0yNCgAagcIARIDU1NIcgcIARIDRVNCQAFIAXABmAEB&tfu=EgIIAQ",
+   "query": "ESB-SSH:2027-01-17:2027-01-24",
+   "origin": "ESB",
+   "dest": "SSH",
+   "out": "2027-01-17",
+   "ret": "2027-01-24",
+   "nonstop_only": true
+  },
+  {
+   "cheapest": {
+    "price": 3568,
+    "airline": "Pegasus",
+    "flight_number": "PC 1719",
+    "dep": "2027-01-24 20:05",
+    "arr": "2027-01-24 23:30",
+    "from": "SSH",
+    "to": "ESB",
+    "stops": 0,
+    "duration_min": 145,
+    "group": "other_flights"
+   },
+   "options": [
+    {
+     "price": 3568,
+     "airline": "Pegasus",
+     "flight_number": "PC 1719",
+     "dep": "2027-01-24 20:05",
+     "arr": "2027-01-24 23:30",
+     "from": "SSH",
+     "to": "ESB",
+     "stops": 0,
+     "duration_min": 145,
+     "group": "other_flights"
+    }
+   ],
+   "price_level": "typical",
+   "typical_range": [
+    3550,
+    13000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=tr&gl=tr&curr=TRY&tfs=CBwQAhogEgoyMDI3LTAxLTI0KABqBwgBEgNTU0hyBwgBEgNFU0JAAUgBcAGYAQI&tfu=EgIIAQ",
+   "query": "SSH-ESB:2027-01-24",
+   "origin": "SSH",
+   "dest": "ESB",
+   "out": "2027-01-24",
+   "ret": null,
+   "nonstop_only": true
+  }
+ ]
+}
