@@ -1,0 +1,14 @@
+[
+ {"key":"tram28","qs":["lisbon tram","lisbon tram 28","lisboa electrico"],"must":["lisbon","lisboa","portugal"],"n":6},
+ {"key":"alfama","qs":["alfama lisbon","lisbon old town street","lisbon alley"],"must":["lisbon","lisboa","alfama"],"n":6},
+ {"key":"miradouro","qs":["lisbon viewpoint","lisbon miradouro","lisbon rooftops"],"must":["lisbon","lisboa"],"n":6},
+ {"key":"belem","qs":["belem tower","torre de belem","padrao dos descobrimentos"],"must":["belem","lisbon","lisboa"],"n":6},
+ {"key":"santajusta","qs":["santa justa lift","elevador santa justa","elevador da bica"],"must":["santa justa","elevador","lisbon","lisboa"],"n":5},
+ {"key":"pena","qs":["pena palace","sintra palace","sintra"],"must":["sintra","pena"],"n":6},
+ {"key":"monserrate","qs":["monserrate palace","monserrate sintra"],"must":["monserrate"],"n":5},
+ {"key":"ponte","qs":["25 de abril bridge","lisbon bridge sunset","tagus river lisbon"],"must":["lisbon","lisboa","25 de abril","tagus"],"n":6},
+ {"key":"nata","qs":["pastel de nata","pasteis de nata"],"must":["nata","pastel","pasteis"],"n":6,"img":true},
+ {"key":"bacalhau","qs":["bacalhau","bacalhau portugal","salted cod portugal"],"must":["bacalhau","cod"],"n":6,"img":true},
+ {"key":"polvo","qs":["polvo a lagareiro","grilled octopus portugal","octopus portuguese"],"must":["octopus","polvo"],"n":6,"img":true},
+ {"key":"pena_img","qs":["pena palace","monserrate palace","sintra"],"must":["sintra","pena","monserrate"],"n":6,"img":true}
+]
