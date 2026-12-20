@@ -1,0 +1,28 @@
+name: Keşif (Google Travel Explore / SerpApi)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ay: {description: "0 = önümüzdeki 6 ay, 1..12 = belirli ay", default: "0"}
+      tipler: {description: "rt,ow (her biri 1 sorgu)", default: "rt,ow"}
+
+permissions:
+  contents: write
+
+jobs:
+  kesif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python tools/kesif.py "${{ inputs.ay }}" "${{ inputs.tipler }}"
+      - name: Sonucu "kesif" dalına yaz
+        env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          mkdir -p /tmp/o && cp data/kesif.json /tmp/o/ && cd /tmp/o
+          git init -q -b kesif && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -q -m kesif && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" kesif
