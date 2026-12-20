@@ -5,6 +5,7 @@ on:
     inputs:
       sorgular: {description: "ESB-TGD:2027-01-08:2027-01-15;ESB-LED:2027-04-07 (dönüş boşsa tek yön)", required: true}
       aktarma: {description: "0 = sadece direkt, 1 = aktarmalılar dahil", default: "0"}
+      yolcu: {description: "yetişkin,çocuk,koltuklu bebek,kucak bebek", default: "1,0,0,0"}
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ jobs:
       - run: pip install requests
       - env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: python tools/canli_fiyat.py "${{ inputs.sorgular }}" "${{ inputs.aktarma }}"
+        run: python tools/canli_fiyat.py "${{ inputs.sorgular }}" "${{ inputs.aktarma }}" "${{ inputs.yolcu }}"
       - name: Sonucu "canli-fiyat" dalına yaz
         env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
         run: |

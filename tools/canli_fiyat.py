@@ -18,7 +18,7 @@ import requests
 API = "https://serpapi.com/search.json"
 
 
-def one(org, dst, out, ret, nonstop):
+def one(org, dst, out, ret, nonstop, pax=(1, 0, 0, 0)):
     p = {
         "engine": "google_flights",
         "departure_id": org,
@@ -28,7 +28,10 @@ def one(org, dst, out, ret, nonstop):
         "currency": "TRY",
         "hl": "tr",
         "gl": "tr",
-        "adults": "1",
+        "adults": str(pax[0]),
+        "children": str(pax[1]),
+        "infants_in_seat": str(pax[2]),
+        "infants_on_lap": str(pax[3]),
         "api_key": os.environ["SERPAPI_KEY"],
     }
     if ret:
@@ -69,7 +72,8 @@ def one(org, dst, out, ret, nonstop):
     }
 
 
-def main(q, aktarma="0"):
+def main(q, aktarma="0", yolcu="1,0,0,0"):
+    pax = tuple(int(x) for x in yolcu.split(","))
     nonstop = aktarma != "1"
     res = []
     for part in [x.strip() for x in q.split(";") if x.strip()]:
@@ -78,7 +82,7 @@ def main(q, aktarma="0"):
         out = bits[1]
         ret = bits[2] if len(bits) > 2 and bits[2] else None
         try:
-            r = one(org, dst, out, ret, nonstop)
+            r = one(org, dst, out, ret, nonstop, pax)
         except Exception as e:  # ağ hatası vb.
             r = {"error": str(e)}
         r.update({"query": part, "origin": org, "dest": dst, "out": out, "ret": ret, "nonstop_only": nonstop})
@@ -93,4 +97,4 @@ def main(q, aktarma="0"):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "0")
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "0", sys.argv[3] if len(sys.argv) > 3 else "1,0,0,0")
