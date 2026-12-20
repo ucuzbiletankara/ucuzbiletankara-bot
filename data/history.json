@@ -278,15 +278,16 @@
  },
  {
   "date": "2026-12-20",
-  "time": "2026-12-20T09:05+03:00",
+  "time": "2026-12-20T09:20+03:00",
   "type": "reels",
-  "city": "FRA",
-  "country": "DE",
-  "price": 4125,
-  "format": "ow",
-  "out_date": "2027-04-18",
-  "airline": "AJet",
-  "flight": "VF 523",
-  "note": "Canlı (Google Flights, 20 Ara 06:00Z): tek yön 4.125 TL, 14:10→16:45. 9.000 altı yeni gidiş-dönüş yok (kombine: BCN 9.317 önbellek / 10.496 canlı, BEG 10.469). Kuraldaki en eski kullanılanlardan FRA (1 Ara) seçildi; 17 Nis canlı 5.058, 10 Nis 5.488."
+  "city": "LIS",
+  "country": "PT",
+  "price": 9979,
+  "format": "rt",
+  "out_date": "2027-03-25",
+  "ret_date": "2027-04-03",
+  "airline": "Pegasus",
+  "flight": "PC 1741/PC 1742",
+  "note": "Kullanıcı seçti (uzak yer, 9.000 sınırını biraz aşsa da). Keşif (Google Travel Explore) ile bulundu; canlı 20 Ara 06:19Z 9.979 TL. Gidiş 11:55→14:25, dönüş 21:55→04:40+1. Önce FRA (tek yön 4.125, 18 Nis) seçilmişti, değiştirildi."
  }
 ]
