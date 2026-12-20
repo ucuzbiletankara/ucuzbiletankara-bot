@@ -1,0 +1,183 @@
+{
+ "ESB": {
+  "2027-01": {},
+  "2027-02": {
+   "BUD": {
+    "price": 2045,
+    "cc": "HU",
+    "date": "2027-02-27",
+    "airline": "W6"
+   },
+   "DUS": {
+    "price": 3202,
+    "cc": "DE",
+    "date": "2027-02-05",
+    "airline": "VF"
+   },
+   "SSH": {
+    "price": 3210,
+    "cc": "EG",
+    "date": "2027-02-07",
+    "airline": "PC"
+   },
+   "BAK": {
+    "price": 3662,
+    "cc": "AZ",
+    "date": "2027-02-21",
+    "airline": "J2"
+   }
+  },
+  "2027-03": {
+   "BUD": {
+    "price": 1858,
+    "cc": "HU",
+    "date": "2027-03-11",
+    "airline": "W6"
+   },
+   "TBS": {
+    "price": 3704,
+    "cc": "GE",
+    "date": "2027-03-13",
+    "airline": "VF"
+   },
+   "BAK": {
+    "price": 3743,
+    "cc": "AZ",
+    "date": "2027-03-02",
+    "airline": "J2"
+   },
+   "CAI": {
+    "price": 3771,
+    "cc": "EG",
+    "date": "2027-03-03",
+    "airline": "VF"
+   }
+  },
+  "2027-04": {
+   "DUS": {
+    "price": 3367,
+    "cc": "DE",
+    "date": "2027-04-19",
+    "airline": "VF"
+   },
+   "TBS": {
+    "price": 3485,
+    "cc": "GE",
+    "date": "2027-04-03",
+    "airline": "VF"
+   },
+   "BAK": {
+    "price": 3727,
+    "cc": "AZ",
+    "date": "2027-04-04",
+    "airline": "J2"
+   },
+   "CAI": {
+    "price": 3963,
+    "cc": "EG",
+    "date": "2027-04-27",
+    "airline": "TK"
+   },
+   "FRA": {
+    "price": 4464,
+    "cc": "DE",
+    "date": "2027-04-17",
+    "airline": "PC"
+   },
+   "NQZ": {
+    "price": 6453,
+    "cc": "KZ",
+    "date": "2027-04-23",
+    "airline": "VF"
+   },
+   "TAS": {
+    "price": 7477,
+    "cc": "UZ",
+    "date": "2027-04-28",
+    "airline": "VF"
+   }
+  },
+  "2027-05": {
+   "BAK": {
+    "price": 4329,
+    "cc": "AZ",
+    "date": "2027-05-24",
+    "airline": "J2"
+   },
+   "JED": {
+    "price": 5108,
+    "cc": "SA",
+    "date": "2027-05-12",
+    "airline": "VF"
+   },
+   "LIS": {
+    "price": 6750,
+    "cc": "PT",
+    "date": "2027-05-08",
+    "airline": "PC"
+   },
+   "TAS": {
+    "price": 8491,
+    "cc": "UZ",
+    "date": "2027-05-10",
+    "airline": "VF"
+   }
+  },
+  "2027-06": {
+   "ECN": {
+    "price": 1906,
+    "cc": "NY",
+    "date": "2027-06-13",
+    "airline": "VF"
+   },
+   "BAK": {
+    "price": 4315,
+    "cc": "AZ",
+    "date": "2027-06-14",
+    "airline": "J2"
+   },
+   "MAD": {
+    "price": 5703,
+    "cc": "ES",
+    "date": "2027-06-04",
+    "airline": "TK"
+   },
+   "BEG": {
+    "price": 6556,
+    "cc": "RS",
+    "date": "2027-06-06",
+    "airline": "VF"
+   },
+   "LIS": {
+    "price": 6842,
+    "cc": "PT",
+    "date": "2027-06-08",
+    "airline": "PC"
+   },
+   "NQZ": {
+    "price": 7529,
+    "cc": "KZ",
+    "date": "2027-06-22",
+    "airline": "VF"
+   },
+   "MOW": {
+    "price": 7577,
+    "cc": "RU",
+    "date": "2027-06-18",
+    "airline": "TK"
+   },
+   "TAS": {
+    "price": 8041,
+    "cc": "UZ",
+    "date": "2027-06-21",
+    "airline": "VF"
+   },
+   "BCN": {
+    "price": 10741,
+    "cc": "ES",
+    "date": "2027-06-24",
+    "airline": "VF"
+   }
+  }
+ }
+}
