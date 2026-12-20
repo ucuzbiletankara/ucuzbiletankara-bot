@@ -1,0 +1,5 @@
+{
+ "kaynak": "flightconnections.com + flightsfrom.com, 19 Ara 2026 kopyası; sezonluk hatlar değişebilir",
+ "taranacak": ["LON","PAR","RTM","AMS","BRU","BER","HAM","HAJ","DUS","CGN","FRA","STR","MUC","VIE","ZRH","GVA","BSL","CPH","ARN","WAW","KRK","BUD","OTP","BEG","SJJ","SKP","TIA","TGD","MAD","BCN","LIS","TBS","BAK","CAI","SSH","LED"],
+ "kural_disi": {"Körfez/Suudi/Ürdün": ["DXB","DOH","JED","MED","AMM"], "Orta Asya": ["TAS","ALA","NQZ","BSZ","SKD"], "Rusya (LED hariç)": ["VKO"], "Güvenlik": ["BGW","EBL","KIK","IKA","KBL","DAM","BEY"], "Yurt içi sayılan": ["ECN"]}
+}
