@@ -5,7 +5,7 @@ on:
     inputs:
       ay: {description: "0 = önümüzdeki 6 ay, 1..12 = belirli ay", default: "0"}
       tipler: {description: "rt,ow (her biri 1 sorgu)", default: "rt,ow"}
-      bolgeler: {description: "avrupa,afrika,asya,rusya ya da havalimanı kodu (SSH = o şehrin en ucuz tarihi); bölge x tip kadar sorgu", default: "avrupa"}
+      bolgeler: {description: "avrupa,afrika,asya,rusya (bölge x tip kadar sorgu)", default: "avrupa"}
 
 permissions:
   contents: write

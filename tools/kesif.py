@@ -18,7 +18,7 @@ import requests
 API = "https://serpapi.com/search.json"
 
 
-def explore(typ, month, duration="2", area=None, dest=None):
+def explore(typ, month, duration="2", area=None):
     p = {"engine": "google_travel_explore", "departure_id": "ESB", "currency": "TRY", "hl": "tr", "gl": "tr",
          "stops": "1", "travel_mode": "1", "month": month, "type": "1" if typ == "rt" else "2",
          "api_key": os.environ["SERPAPI_KEY"]}
@@ -26,8 +26,6 @@ def explore(typ, month, duration="2", area=None, dest=None):
         p["travel_duration"] = duration
     if area:
         p["arrival_area_id"] = area
-    if dest:
-        p["arrival_id"] = dest
     d = requests.get(API, params=p, timeout=120).json()
     if "error" in d:
         return {"error": d["error"]}
@@ -51,8 +49,7 @@ def main(month="0", types="rt,ow", bolgeler="avrupa"):
     for b in [x.strip() for x in bolgeler.split(",") if x.strip()]:
       for t in types.split(","):
         key = f"{b}:{t.strip()}"
-        dest = b if (len(b) == 3 and b.isupper()) else None  # havalimanı kodu: o şehrin 6 aydaki en ucuz tarihi
-        res = explore(t.strip(), month, area=None if dest else AREAS.get(b, b if b.startswith("/") else None), dest=dest)
+        res = explore(t.strip(), month, area=AREAS.get(b, b if b.startswith("/") else None))
         out["results"][key] = res
         print(f"== {key} (ay={month}) ==")
         if "error" in res:
