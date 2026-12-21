@@ -1,0 +1,29 @@
+name: Fiyat takvimi (Google Flights Calendar / SerpApi)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sorgular: {description: "ESB-XXX:başlangıç:bitiş[:gece]; ... (her biri 1 sorgu)", required: true}
+      aktarma: {description: "0 = sadece direkt, 1 = aktarmalı dahil", default: "0"}
+      yolcu: {description: "yetişkin,çocuk,koltuklu bebek,kucak bebek", default: "1,0,0,0"}
+
+permissions:
+  contents: write
+
+jobs:
+  takvim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python tools/takvim.py "${{ inputs.sorgular }}" "${{ inputs.aktarma }}" "${{ inputs.yolcu }}"
+      - name: Sonucu "takvim" dalına yaz
+        env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          mkdir -p /tmp/o && cp data/takvim.json /tmp/o/ && cd /tmp/o
+          git init -q -b takvim && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -q -m takvim && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" takvim

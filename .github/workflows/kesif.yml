@@ -5,6 +5,7 @@ on:
     inputs:
       ay: {description: "0 = önümüzdeki 6 ay, 1..12 = belirli ay", default: "0"}
       tipler: {description: "rt,ow (her biri 1 sorgu)", default: "rt,ow"}
+      bolgeler: {description: "avrupa,afrika,asya,rusya (bölge x tip kadar sorgu)", default: "avrupa"}
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ jobs:
       - run: pip install requests
       - env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: python tools/kesif.py "${{ inputs.ay }}" "${{ inputs.tipler }}"
+        run: python tools/kesif.py "${{ inputs.ay }}" "${{ inputs.tipler }}" "${{ inputs.bolgeler }}"
       - name: Sonucu "kesif" dalına yaz
         env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
         run: |

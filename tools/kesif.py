@@ -18,12 +18,14 @@ import requests
 API = "https://serpapi.com/search.json"
 
 
-def explore(typ, month, duration="2"):
+def explore(typ, month, duration="2", area=None):
     p = {"engine": "google_travel_explore", "departure_id": "ESB", "currency": "TRY", "hl": "tr", "gl": "tr",
          "stops": "1", "travel_mode": "1", "month": month, "type": "1" if typ == "rt" else "2",
          "api_key": os.environ["SERPAPI_KEY"]}
     if typ == "rt":
         p["travel_duration"] = duration
+    if area:
+        p["arrival_area_id"] = area
     d = requests.get(API, params=p, timeout=120).json()
     if "error" in d:
         return {"error": d["error"]}
@@ -38,15 +40,22 @@ def explore(typ, month, duration="2"):
     return {"rows": rows, "url": (d.get("search_metadata") or {}).get("google_travel_explore_url")}
 
 
-def main(month="0", types="rt,ow"):
+# Bölgeler (Freebase kgmid): Avrupa /m/02j9z, Afrika /m/0dg3n1, Asya /m/0j0k, Rusya /m/06bnz
+AREAS = {"avrupa": None, "afrika": "/m/0dg3n1", "asya": "/m/0j0k", "rusya": "/m/06bnz"}
+
+
+def main(month="0", types="rt,ow", bolgeler="avrupa"):
     out = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "month": month, "results": {}}
-    for t in types.split(","):
-        res = explore(t.strip(), month)
-        out["results"][t] = res
-        print(f"== {t} (ay={month}) ==")
+    for b in [x.strip() for x in bolgeler.split(",") if x.strip()]:
+      for t in types.split(","):
+        key = f"{b}:{t.strip()}"
+        res = explore(t.strip(), month, area=AREAS.get(b, b if b.startswith("/") else None))
+        out["results"][key] = res
+        print(f"== {key} (ay={month}) ==")
         if "error" in res:
             print("HATA", res["error"]); continue
         for r in res["rows"]:
+            if r["price"] is None: continue
             print(f"{r['airport'] or '?':4} {r['name'] or '?':22} {r['country'] or '':18} {r['price']} TL  {r['start']}→{r['end'] or '-'}  {r['airline']} stops={r['stops']}")
     Path("data").mkdir(exist_ok=True)
     Path("data/kesif.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
