@@ -289,5 +289,19 @@
   "airline": "Pegasus",
   "flight": "PC 1741/PC 1742",
   "note": "Kullanıcı seçti (uzak yer, 9.000 sınırını biraz aşsa da). Keşif (Google Travel Explore) ile bulundu; canlı 20 Ara 06:19Z 9.979 TL. Gidiş 11:55→14:25, dönüş 21:55→04:40+1. Önce FRA (tek yön 4.125, 18 Nis) seçilmişti, değiştirildi."
+ },
+ {
+  "date": "2026-12-21",
+  "time": "2026-12-21T08:50+03:00",
+  "type": "reels",
+  "city": "OTP",
+  "country": "RO",
+  "price": 5914,
+  "format": "rt",
+  "out_date": "2027-01-16",
+  "ret_date": "2027-01-23",
+  "airline": "AJet",
+  "flight": "VF 595/VF 596",
+  "note": "Keşif (Google Travel Explore) ile bulundu, ilk kez paylaşılıyor. Canlı 21 Ara 05:47Z 5.914 TL, Google 'düşük' (tipik 6.900–9.700). Gidiş 17:40→18:15, dönüş 19:15→21:55."
  }
 ]
