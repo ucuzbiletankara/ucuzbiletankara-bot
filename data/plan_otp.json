@@ -1,0 +1,9 @@
+[
+ {"key":"parlamento","qs":["palace of parliament bucharest","bucharest parliament","casa poporului"],"must":["bucharest","bucuresti","parliament","romania"],"n":6},
+ {"key":"bran","qs":["bran castle","dracula castle romania"],"must":["bran","dracula"],"n":6},
+ {"key":"oldtown","qs":["bucharest old town","lipscani","bucharest street"],"must":["bucharest","bucuresti","lipscani"],"n":6},
+ {"key":"arc","qs":["arcul de triumf bucharest","bucharest arch"],"must":["bucharest","bucuresti","arcul"],"n":4},
+ {"key":"papanasi","qs":["papanasi","romanian dessert"],"must":["papanasi","romanian"],"n":6,"img":true},
+ {"key":"sarmale","qs":["sarmale","romanian food","mici romania"],"must":["sarmale","romanian","mici","romania"],"n":6,"img":true},
+ {"key":"parl_img","qs":["palace of parliament bucharest","bran castle"],"must":["bucharest","bran","parliament"],"n":6,"img":true}
+]
