@@ -57,7 +57,7 @@ def main(mode, inp, out):
         (out / "commons.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     else:
         for x in data:
-            ext = x["url"].rsplit(".", 1)[-1].lower()
+            ext = x["url"].split("?")[0].rsplit(".", 1)[-1].lower()
             r = S.get(x["url"], stream=True, timeout=600)
             print(x["slug"], r.status_code)
             with open(out / "clips" / f"{x['slug']}.{ext}", "wb") as fh:
