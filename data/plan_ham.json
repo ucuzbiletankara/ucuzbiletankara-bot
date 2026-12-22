@@ -1,0 +1,8 @@
+[
+ {"key":"dikey_hamburg","qs":["hamburg","hamburg harbor","elbphilharmonie","speicherstadt","hamburg port","landungsbrücken"],"ori":"vertical","must":["hamburg","elbphilharmonie","speicherstadt","landungsbr"],"n":20},
+ {"key":"liman","qs":["hamburg harbor","hamburg port","hamburg hafen","hamburg ship","hamburg elbe"],"must":["hamburg"],"n":18},
+ {"key":"festival","qs":["hafengeburtstag","hamburg sailing ship","hamburg fireworks","tall ship hamburg","hamburg festival"],"must":["hafengeburtstag","hamburg"],"n":14},
+ {"key":"speicherstadt","qs":["speicherstadt","hamburg warehouse district","hamburg canal"],"must":["speicherstadt","hamburg"],"n":10},
+ {"key":"elphi","qs":["elbphilharmonie","hamburg hafencity"],"must":["elbphilharmonie","hamburg"],"n":10},
+ {"key":"alster","qs":["alster hamburg","hamburg lake"],"must":["alster","hamburg"],"n":6}
+]

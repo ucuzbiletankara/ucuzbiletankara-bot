@@ -5,6 +5,7 @@ on:
     inputs:
       mod: {description: "aday | indir", required: true, default: aday}
       girdi: {description: "Repo içindeki plan/ids json yolu", required: true}
+      arac: {description: "klip_topla (Pixabay) | commons_ara (Wikimedia)", default: klip_topla}
 
 permissions:
   contents: write
@@ -19,7 +20,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install requests && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null
       - env: {PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}", PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}"}
-        run: python tools/klip_topla.py "${{ inputs.mod }}" "${{ inputs.girdi }}" out
+        run: python tools/${{ inputs.arac }}.py "${{ inputs.mod }}" "${{ inputs.girdi }}" out
       - name: Sonucu "klipler" dalına yaz (100MB üstü dosyalar parçalanır)
         env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
         run: |
