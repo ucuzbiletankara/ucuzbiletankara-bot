@@ -1,0 +1,8 @@
+[
+ {"key":"bud_dikey","qs":["budapest","budapest parliament","budapest danube","budapest winter"],"ori":"vertical","must":["budapest"],"n":14},
+ {"key":"bud","qs":["budapest","budapest night","budapest bath","szechenyi","fisherman's bastion","budapest tram","budapest winter","chain bridge","budapest ice","vajdahunyad"],"must":["budapest","szechenyi","széchenyi"],"n":30},
+ {"key":"bud_yemek","qs":["chimney cake","kurtoskalacs","langos","goulash"],"must":["chimney","kurtos","langos","goulash","trdelnik"],"n":6},
+ {"key":"bcn_dikey","qs":["barcelona","sagrada familia","park guell","barceloneta"],"ori":"vertical","must":["barcelona","sagrada","guell","güell","barceloneta"],"n":14},
+ {"key":"bcn","qs":["barcelona","sagrada familia","park guell","barceloneta","casa batllo","barcelona beach","barcelona aerial","gothic quarter","montjuic","tibidabo","la rambla"],"must":["barcelona","sagrada","guell","güell","barceloneta","tibidabo"],"n":34},
+ {"key":"bcn_yemek","qs":["paella","churros","tapas","boqueria"],"must":["paella","churros","tapas","boqueria"],"n":8}
+]
