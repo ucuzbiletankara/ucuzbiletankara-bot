@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 import kullanici_reels as k
 from playwright.sync_api import sync_playwright
-B=Path('/home/claude/ham'); G='/home/claude/sabit/gf/ofl'; W=B/'_ov'; W.mkdir(exist_ok=True)
+B=Path('/home/claude/bcn2'); G='/home/claude/sabit/gf/ofl'; W=B/'_ov'; W.mkdir(exist_ok=True)
 F=f"""<style>@font-face{{font-family:Poppins;font-style:italic;font-weight:900;src:url('{Path(G+'/poppins/Poppins-BlackItalic.ttf').as_uri()}')}}
 @font-face{{font-family:Poppins;font-style:italic;font-weight:800;src:url('{Path(G+'/poppins/Poppins-ExtraBoldItalic.ttf').as_uri()}')}}
 @font-face{{font-family:'Space Grotesk';font-weight:300 700;src:url('{Path(G+'/spacegrotesk/SpaceGrotesk[wght].ttf').as_uri()}')}}</style>"""
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     logo=shot(pg,k.page('<div class="brand">ucuzbilet<span>ankara</span></div>',F),'logo'); ims=[]
     for i,it in enumerate(plan):
         if it['kind']=='label':
-            h=f'<div class="wrap" style="top:300px"><div class="cap" style="font-size:66px">{it["text"]}</div><div class="cap" style="font-size:42px;font-weight:800">{it["sub"]}</div></div>'
+            h=f'<div class="wrap" style="top:{it.get("top",300)}px"><div class="cap" style="font-size:66px">{it["text"]}</div><div class="cap" style="font-size:42px;font-weight:800">{it["sub"]}</div></div>'
         else: h=f'<div class="wrap" style="top:{it["top"]}px"><div class="cap">{it["text"]}</div></div>'
         ims.append(shot(pg,k.page(h,F),f'ov{i:02d}'))
     b.close()
@@ -45,4 +45,4 @@ for key,n in runs:
 lst.append(f"file '{cache[key]}'\n"); (W/'l.txt').write_text(''.join(lst))
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(B/'edit.mp4'),'-f','concat','-safe','0','-i',str(W/'l.txt'),'-filter_complex',
  '[1:v]fps=30,format=rgba[o];[0:v][o]overlay=0:0:eof_action=pass,format=yuv420p[v]','-map','[v]','-an','-c:v','libx264','-preset','fast','-crf','13','-profile:v','high','-r','30',
- '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart','-t',f'{dur:.3f}',str(B/'hamburg_reels.mp4')],check=True); print('tamam',dur)
+ '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart','-t',f'{dur:.3f}',str(B/'barselona_reels.mp4')],check=True); print('tamam',dur)

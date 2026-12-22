@@ -1,4 +1,4 @@
-"""Budapeşte: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
+"""Barselona: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
 import subprocess, sys
 import cv2, numpy as np
 SRC='src/'; W,H,FPS=1080,1920,30
@@ -33,15 +33,15 @@ def pan(out,f,d,c0,c1,konfeti=False):
     p.stdin.close(); assert p.wait()==0; print(out)
 D=3.3
 if __name__=='__main__':
-    vid('ac/90.mp4','448b3943-14784309_1080_1920_24fps.mp4',5.0,2.5)
-    vid('ac/91.mp4','d2b55280-16296417_1440_2562_30fps.mp4',1.5,3.0)
-    pan('seg/00.mp4','maske.jpg',D,0.49,0.59,konfeti=True)
-    pan('seg/01.mp4','siyah.jpg',D,0.36,0.70)
-    pan('seg/02.mp4','araba.jpg',D,0.34,0.70)
-    pan('seg/03.mp4','pist.jpg',D,0.38,0.60)
-    vid('seg/04.mp4','17099251_2160_3840_30fps.mp4',0.3,D)
-    vid('seg/05.mp4','16242e5d-14777334_2160_3840_24fps.mp4',2.5,D)
-    pan('seg/06.mp4','keki.jpg',D,0.5,0.5)
+    pan('ac/90.mp4','kule.jpg',2.5,0.45,0.56)
+    vid('ac/91.mp4','58398.mp4',4.0,3.0,0.74)
+    vid('seg/00.mp4','381257.mp4',1.0,D,0.487)
+    vid('seg/01.mp4','381267.mp4',9.4,D,0.52)
+    vid('seg/02.mp4','382923.mp4',1.0,D,'(0.12+0.80*t/3.3)')
+    vid('seg/03.mp4','382921.mp4',1.0,D,'(0.40+0.12*t/3.3)')
+    vid('seg/04.mp4','213934.mp4',3.0,D,0.43)
+    vid('seg/05.mp4','63362.mp4',2.0,D,'(0.25+0.30*t/3.3)')
+    pan('seg/06.mp4','churros.jpg',D,0.27,0.62)
     open('list_ac.txt','w').write("file 'ac/90.mp4'\nfile 'ac/91.mp4'\n")
     open('list_scenes.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(7)))
     for a,b in (('list_ac.txt','acilis.mp4'),('list_scenes.txt','scenes.mp4')):
