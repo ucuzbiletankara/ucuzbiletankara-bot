@@ -1,0 +1,10 @@
+[
+ {"key":"tbs_dikey","qs":["tbilisi","tbilisi old town","georgia tbilisi","narikala"],"ori":"vertical","must":["tbilisi","tiflis","narikala"],"n":12},
+ {"key":"tbs","qs":["tbilisi","tbilisi city","tbilisi night","tbilisi georgia","tiflis","tbilisi church","tbilisi cathedral","sameba"],"must":["tbilisi","tiflis","sameba"],"n":24},
+ {"key":"tbs_yemek","qs":["khinkali","khachapuri","georgian food"],"must":["khinkali","khachapuri","georgian"],"n":8},
+ {"key":"muc_dikey","qs":["munich","münchen","munich surfing","eisbach"],"ori":"vertical","must":["munich","münchen","eisbach","munchen"],"n":12},
+ {"key":"muc_sorf","qs":["eisbach","river surfing","munich surfer","surfing munich"],"must":["eisbach","munich","river surf","münchen"],"n":10},
+ {"key":"muc","qs":["munich","munich city","marienplatz","munich aerial","frauenkirche","english garden munich","nymphenburg","olympiapark"],"must":["munich","münchen","marienplatz","nymphenburg","olympiapark","munchen"],"n":24},
+ {"key":"muc_kale","qs":["neuschwanstein","neuschwanstein castle"],"must":["neuschwanstein"],"n":10},
+ {"key":"muc_brezel","qs":["pretzel","brezel","bavarian pretzel"],"must":["pretzel","brezel"],"n":6}
+]
