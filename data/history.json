@@ -316,5 +316,32 @@
   "airline": "Pegasus",
   "flight": "PC 1685",
   "note": "Keşif (Explore) ile bulundu, ilk kez. Canlı 22 Ara 05:47Z 3.463 TL, Google 'düşük' (tipik 5.500–14.000). 10:45→13:20. Hafengeburtstag 6–9 May 2027. Direkt dönüş 9 May PC 1686 9.203 TL; gidiş-dönüş 13.023 TL. 5, 6 ve 10 May direkt uçuş yok."
+ },
+ {
+  "date": "2026-12-23",
+  "time": "2026-12-22T21:20+03:00",
+  "type": "reels",
+  "city": "TBS",
+  "country": "GE",
+  "price": 6771,
+  "format": "rt",
+  "out_date": "2027-01-04",
+  "ret_date": "2027-01-11",
+  "airline": "AJet",
+  "flight": "VF 615/VF 616",
+  "note": "22 Ara akşamı önceden hazırlandı (kullanıcı 23-24 Ara yoğun). Canlı 22 Ara 18:14Z 6.771 TL, Google 'normal' (tipik 5.500-8.200). Gidiş 00:10→03:00, dönüş 05:15→06:15. Vizesiz, çipli kimlikle; seyahat sağlık+kaza sigortası zorunlu (1 Oca 2026). 7 Oca Ortodoks Noeli. Sabah sadece fiyat kontrolü yapılacak, yeni tarama yok."
+ },
+ {
+  "date": "2026-12-24",
+  "time": "2026-12-22T21:20+03:00",
+  "type": "reels",
+  "city": "MUC",
+  "country": "DE",
+  "price": 4952,
+  "format": "ow",
+  "out_date": "2027-03-01",
+  "airline": "SunExpress",
+  "flight": "XQ 714",
+  "note": "22 Ara akşamı önceden hazırlandı, ilk kez. Canlı 22 Ara 18:12Z tek yön 4.952 TL, 'normal' (4.550-6.800). 08:40→10:00. Dönüş 7 Mar XQ 715 11:10→16:10; gidiş-dönüş 10.458 TL. Eisbach sörfü 8 May 2026'dan beri yine serbest. Sabah sadece fiyat kontrolü."
  }
 ]
