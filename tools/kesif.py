@@ -2,7 +2,9 @@
 
 Kullanım:
   python tools/kesif.py [ay] [tipler]
-    ay: "0" = önümüzdeki 6 ay (varsayılan), "1".."12" = belirli ay
+    ay: "0" = önümüzdeki 6 ay (varsayılan), "1".."12" = belirli ay (yalnız önümüzdeki 6 ay)
+        virgülle birden çok: "2,3,4,5,6"
+        6 aydan uzak için kesin tarih: "2027-07-06:2027-07-13" (gidiş:dönüş; tek yönde dönüş yok sayılır)
     tipler: "rt,ow" (varsayılan) — rt: gidiş-dönüş (1 hafta), ow: tek yön
 Her tip 1 SerpApi sorgusu harcar.
 Çıktı: data/kesif.json
@@ -20,10 +22,17 @@ API = "https://serpapi.com/search.json"
 
 def explore(typ, month, duration="2", area=None):
     p = {"engine": "google_travel_explore", "departure_id": "ESB", "currency": "TRY", "hl": "tr", "gl": "tr",
-         "stops": "1", "travel_mode": "1", "month": month, "type": "1" if typ == "rt" else "2",
+         "stops": "1", "travel_mode": "1", "type": "1" if typ == "rt" else "2",
          "api_key": os.environ["SERPAPI_KEY"]}
-    if typ == "rt":
-        p["travel_duration"] = duration
+    if "-" in month:
+        o, _, r = month.partition(":")
+        p["outbound_date"] = o
+        if typ == "rt":
+            p["return_date"] = r
+    else:
+        p["month"] = month
+        if typ == "rt":
+            p["travel_duration"] = duration
     if area:
         p["arrival_area_id"] = area
     d = requests.get(API, params=p, timeout=120).json()
@@ -46,9 +55,11 @@ AREAS = {"avrupa": None, "afrika": "/m/0dg3n1", "asya": "/m/0j0k", "rusya": "/m/
 
 def main(month="0", types="rt,ow", bolgeler="avrupa"):
     out = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "month": month, "results": {}}
-    for b in [x.strip() for x in bolgeler.split(",") if x.strip()]:
+    aylar = [m.strip() for m in month.split(",") if m.strip()]
+    for month in aylar:
+     for b in [x.strip() for x in bolgeler.split(",") if x.strip()]:
       for t in types.split(","):
-        key = f"{b}:{t.strip()}"
+        key = f"{b}:{t.strip()}" + (f"@{month}" if len(aylar) > 1 else "")
         res = explore(t.strip(), month, area=AREAS.get(b, b if b.startswith("/") else None))
         out["results"][key] = res
         print(f"== {key} (ay={month}) ==")
@@ -57,6 +68,12 @@ def main(month="0", types="rt,ow", bolgeler="avrupa"):
         for r in res["rows"]:
             if r["price"] is None: continue
             print(f"{r['airport'] or '?':4} {r['name'] or '?':22} {r['country'] or '':18} {r['price']} TL  {r['start']}→{r['end'] or '-'}  {r['airline']} stops={r['stops']}")
+    try:
+        a = requests.get("https://serpapi.com/account.json", params={"api_key": os.environ["SERPAPI_KEY"]}, timeout=60).json()
+        out["kalan_sorgu"] = a.get("total_searches_left"); out["bu_ay"] = a.get("this_month_usage")
+    except Exception:
+        out["kalan_sorgu"] = None
+    print("SerpApi kalan:", out["kalan_sorgu"])
     Path("data").mkdir(exist_ok=True)
     Path("data/kesif.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
