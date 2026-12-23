@@ -9,6 +9,10 @@ F=f"""<style>@font-face{{font-family:Poppins;font-style:italic;font-weight:900;s
 @font-face{{font-family:Poppins;font-style:italic;font-weight:800;src:url('{Path(G+'/poppins/Poppins-ExtraBoldItalic.ttf').as_uri()}')}}
 @font-face{{font-family:'Space Grotesk';font-weight:300 700;src:url('{Path(G+'/spacegrotesk/SpaceGrotesk[wght].ttf').as_uri()}')}}</style>"""
 plan=json.load(open(B/'plan.json')); FPS=30
+# Sabit yazı konumları (kullanıcı, 23 Ara 2026: yazılar ortada-yukarıda, aşağı inmez)
+KONUM={'bait':640,'label':300,'center':760}
+def ust(it):
+    t=it.get('top',KONUM[it['kind']]); assert t<=760, f"yazı çok aşağıda ({t}px): {it['text'][:40]}"; return t
 def shot(pg,html,n):
     f=W/f'{n}.html'; f.write_text(html,encoding='utf-8'); pg.goto(f.as_uri(),wait_until='networkidle'); pg.evaluate("document.fonts.ready"); pg.screenshot(path=str(W/f'{n}.png'),omit_background=True)
     return Image.open(W/f'{n}.png').convert('RGBA')
@@ -17,8 +21,8 @@ with sync_playwright() as pw:
     logo=shot(pg,k.page('<div class="brand">ucuzbilet<span>ankara</span></div>',F),'logo'); ims=[]
     for i,it in enumerate(plan):
         if it['kind']=='label':
-            h=f'<div class="wrap" style="top:{it.get("top",300)}px"><div class="cap" style="font-size:66px">{it["text"]}</div><div class="cap" style="font-size:42px;font-weight:800">{it["sub"]}</div></div>'
-        else: h=f'<div class="wrap" style="top:{it["top"]}px"><div class="cap">{it["text"]}</div></div>'
+            h=f'<div class="wrap" style="top:{ust(it)}px"><div class="cap" style="font-size:66px">{it["text"]}</div><div class="cap" style="font-size:42px;font-weight:800">{it["sub"]}</div></div>'
+        else: h=f'<div class="wrap" style="top:{ust(it)}px"><div class="cap">{it["text"]}</div></div>'
         ims.append(shot(pg,k.page(h,F),f'ov{i:02d}'))
     b.close()
 POP=[.55,.8,.98,1.09,1.06,1.02]
