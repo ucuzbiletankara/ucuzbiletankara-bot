@@ -1,0 +1,7 @@
+[
+ {"key":"par_dikey","qs":["paris","eiffel tower","montmartre","paris seine","louvre"],"ori":"vertical","must":["paris","eiffel","montmartre","louvre","seine"],"n":24},
+ {"key":"eyfel","qs":["eiffel tower","eiffel tower night","eiffel tower sparkle","paris aerial","paris drone"],"must":["paris","eiffel"],"n":24},
+ {"key":"montmartre","qs":["montmartre","sacre coeur","paris street cafe","paris cafe"],"must":["montmartre","sacre","sacré","paris"],"n":16},
+ {"key":"sehir","qs":["champs elysees","arc de triomphe","notre dame paris","seine river boat","louvre pyramid","paris metro"],"must":["paris","seine","louvre","arc de triomphe","champs","notre dame"],"n":30},
+ {"key":"yemek","qs":["croissant","macarons","french bakery","crepe paris"],"must":["croissant","macaron","crepe","baguette","bakery"],"n":12}
+]
