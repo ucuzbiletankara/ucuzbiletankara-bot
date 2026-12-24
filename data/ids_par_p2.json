@@ -1,0 +1,50 @@
+[
+ {
+  "id": 248698,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2024/12/25/248698_small.mp4",
+  "w": 1080,
+  "h": 1920,
+  "sharp": true,
+  "dur": 15,
+  "tags": "cathedral, Notre-Dame de Paris, Paris, France, Gothic architecture, church, landmark, facade, bell tower, rose window, stone, tourism, tourist, crowd, square, walking, restoration, historic, architecture, daylight",
+  "page": "https://pixabay.com/videos/id-248698/",
+  "thumb": "https://cdn.pixabay.com/video/2024/12/25/248698_tiny.mp4"
+ },
+ {
+  "id": 300045,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2025/08/27/300045_small.mp4",
+  "w": 1080,
+  "h": 1920,
+  "sharp": true,
+  "dur": 12,
+  "tags": "eiffel tower, paris, france, the seine, boat, water, to flow, movement, structure, metal, elegant, river, sky, urban, city, to visit, tourism, famous, historical, foliage, reflections, dock, trees, blue",
+  "page": "https://pixabay.com/videos/id-300045/",
+  "thumb": "https://cdn.pixabay.com/video/2025/08/27/300045_tiny.mp4"
+ },
+ {
+  "id": 31754,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2020/01/30/31754-388997414_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 18,
+  "tags": "croissant, pastry, bakery, chocolate-pastry, pain-au-chocolat, puff-pastry, baked-good, butter, flaky, golden-brown, breakfast, dessert, food, fresh, artisan, display, close-up, shallow-focus, paper-wrapper, appetizing",
+  "page": "https://pixabay.com/videos/id-31754/",
+  "thumb": "https://cdn.pixabay.com/video/2020/01/30/31754-388997414_tiny.mp4"
+ },
+ {
+  "id": 282566,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2025/05/29/282566_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 8,
+  "tags": "Eiffel Tower, Paris, France, Trocadéro, landmark, plaza, tourism, travel, architecture, monument, sightseeing, tourist, crowd, pedestrian, geometric pavement, cloudy sky, urban, viewpoint, Palais de Chaillot, wide shot",
+  "page": "https://pixabay.com/videos/id-282566/",
+  "thumb": "https://cdn.pixabay.com/video/2025/05/29/282566_tiny.mp4"
+ }
+]
