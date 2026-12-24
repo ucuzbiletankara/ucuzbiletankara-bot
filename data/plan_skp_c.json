@@ -1,0 +1,7 @@
+[
+ {"key":"video","tur":"video","qs":["Skopje","Ohrid lake","Matka canyon"],"n":30},
+ {"key":"ohrid","tur":"foto","qs":["Church of St. John at Kaneo Ohrid","Lake Ohrid beach","Ohrid lake boat","Monastery Saint Naum Ohrid","Bay of Bones museum Ohrid"],"n":90},
+ {"key":"skopje","tur":"foto","qs":["Old Bazaar Skopje","Stone Bridge Skopje","Skopje Macedonia Square statue","Skopje 2024","Skopje 2025"],"n":90},
+ {"key":"matka","tur":"foto","qs":["Matka Canyon","Matka Canyon boat kayak"],"n":50},
+ {"key":"yemek","tur":"foto","qs":["Tavče gravče","Macedonian burek Skopje","trileče cake"],"n":40}
+]

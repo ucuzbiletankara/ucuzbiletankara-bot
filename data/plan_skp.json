@@ -1,0 +1,5 @@
+[
+ {"key":"skp_dikey","qs":["skopje","ohrid","macedonia","matka canyon"],"ori":"vertical","must":["skopje","ohrid","macedonia","matka","uskup"],"n":14},
+ {"key":"skp","qs":["skopje","skopje city","skopje macedonia","stone bridge skopje","macedonia","matka canyon","matka"],"must":["skopje","macedonia","matka"],"n":30},
+ {"key":"ohrid","qs":["ohrid","lake ohrid","ohrid lake","kaneo","sveti naum","ohrid macedonia"],"must":["ohrid","kaneo","naum"],"n":30}
+]
