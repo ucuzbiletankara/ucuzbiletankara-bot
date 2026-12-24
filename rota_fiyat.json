@@ -1,0 +1,141 @@
+{
+ "city": "PAR",
+ "months": {
+  "2027-05": {
+   "city": "PAR",
+   "month": "2027-05",
+   "day": null,
+   "ow": [
+    {
+     "price": 9490,
+     "out_date": "2027-05-01",
+     "ret_date": null,
+     "airline": "VF",
+     "airline_name": "AJet",
+     "destination_airport": "CDG",
+     "transfers": 0,
+     "duration": 250,
+     "origin_airport": "ESB",
+     "flight_number": "VF 515",
+     "out_dep_time": "13:30",
+     "out_arr_time": "16:40",
+     "ret_dep_time": null,
+     "ret_arr_time": null
+    }
+   ],
+   "rt": [
+    {
+     "price": 17445,
+     "out_date": "2027-05-10",
+     "ret_date": "2027-05-17",
+     "airline": "VF",
+     "airline_name": "AJet",
+     "destination_airport": "CDG",
+     "transfers": 0,
+     "duration": 250,
+     "origin_airport": "ESB",
+     "flight_number": "VF 515",
+     "out_dep_time": "13:30",
+     "out_arr_time": "16:40",
+     "ret_dep_time": "17:40",
+     "ret_arr_time": "22:25"
+    }
+   ]
+  },
+  "2027-06": {
+   "city": "PAR",
+   "month": "2027-06",
+   "day": null,
+   "ow": [
+    {
+     "price": 8866,
+     "out_date": "2027-06-11",
+     "ret_date": null,
+     "airline": "VF",
+     "airline_name": "AJet",
+     "destination_airport": "CDG",
+     "transfers": 0,
+     "duration": 250,
+     "origin_airport": "ESB",
+     "flight_number": "VF 515",
+     "out_dep_time": "13:30",
+     "out_arr_time": "16:40",
+     "ret_dep_time": null,
+     "ret_arr_time": null
+    },
+    {
+     "price": 8874,
+     "out_date": "2027-06-12",
+     "ret_date": null,
+     "airline": "VF",
+     "airline_name": "AJet",
+     "destination_airport": "CDG",
+     "transfers": 0,
+     "duration": 250,
+     "origin_airport": "ESB",
+     "flight_number": "VF 515",
+     "out_dep_time": "13:30",
+     "out_arr_time": "16:40",
+     "ret_dep_time": null,
+     "ret_arr_time": null
+    }
+   ],
+   "rt": []
+  },
+  "2027-07": {
+   "city": "PAR",
+   "month": "2027-07",
+   "day": null,
+   "ow": [
+    {
+     "price": 8846,
+     "out_date": "2027-07-12",
+     "ret_date": null,
+     "airline": "VF",
+     "airline_name": "AJet",
+     "destination_airport": "CDG",
+     "transfers": 0,
+     "duration": 250,
+     "origin_airport": "ESB",
+     "flight_number": "VF 515",
+     "out_dep_time": "13:30",
+     "out_arr_time": "16:40",
+     "ret_dep_time": null,
+     "ret_arr_time": null
+    }
+   ],
+   "rt": []
+  },
+  "2027-08": {
+   "city": "PAR",
+   "month": "2027-08",
+   "day": null,
+   "ow": [],
+   "rt": []
+  },
+  "2027-09": {
+   "city": "PAR",
+   "month": "2027-09",
+   "day": null,
+   "ow": [],
+   "rt": [
+    {
+     "price": 24100,
+     "out_date": "2027-09-01",
+     "ret_date": "2027-09-04",
+     "airline": "TO",
+     "airline_name": "Transavia France",
+     "destination_airport": "ORY",
+     "transfers": 0,
+     "duration": 250,
+     "origin_airport": "ESB",
+     "flight_number": "TO 3295",
+     "out_dep_time": "11:40",
+     "out_arr_time": "14:50",
+     "ret_dep_time": "17:40",
+     "ret_arr_time": "22:25"
+    }
+   ]
+  }
+ }
+}
