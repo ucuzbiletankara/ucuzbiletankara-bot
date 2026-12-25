@@ -1,3 +1,5 @@
 [
- {"key":"ank_c","qs":["Ankara Kızılay street 2025","Ankara Atakule 2025","Ankara Castle view city","Ankara skyline panorama","Ankara kış kar","Esenboğa Airport terminal","Ankara Kızılay Meydanı"],"n":40}
+ {"key":"video","tur":"video","qs":["Ankara","Esenboğa","Ankara Turkey street"],"n":30},
+ {"key":"sehir","tur":"foto","qs":["Kızılay Ankara 2025","Kızılay Meydanı Ankara","Atakule Ankara","Ankara skyline","Ankara panorama from castle","Ankara Kalesi view","Ankara snow","Ankara fog","Ankara traffic","Ankara Atatürk Bulvarı"],"n":120},
+ {"key":"esb","tur":"foto","qs":["Esenboğa Airport","Esenboğa Havalimanı terminal","Esenboğa takeoff"],"n":50}
 ]
