@@ -1,0 +1,4 @@
+[
+ {"key":"ank","qs":["ankara","ankara turkey","ankara city","ankara castle","atakule","kizilay ankara","ankara night","ankara snow","ankara aerial","ankara timelapse"],"must":["ankara","atakule","kizilay","kızılay"],"n":40},
+ {"key":"ucak","qs":["airplane take off","airplane window clouds","plane sunset takeoff","airplane wing"],"must":["airplane","plane","aircraft"],"n":24}
+]
