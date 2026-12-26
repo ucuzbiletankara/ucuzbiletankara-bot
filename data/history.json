@@ -360,16 +360,16 @@
  },
  {
   "date": "2026-12-26",
-  "time": "2026-12-26T08:55+03:00",
+  "time": "2026-12-26T15:35+03:00",
   "type": "reels",
-  "city": "BAK",
-  "country": "AZ",
-  "price": 7968,
+  "city": "ZRH",
+  "country": "CH",
+  "price": 11614,
   "format": "rt",
-  "out_date": "2027-02-19",
-  "ret_date": "2027-02-26",
-  "airline": "AJet",
-  "flight": "VF 577/VF 578",
-  "note": "Önerildi, kullanıcı onayı bekleniyor. Canlı 26 Ara 05:48Z 7.968 TL ('normal' 6.900-10.000). Gidiş 12:15→15:35, dönüş 16:35→18:15. Diğer tarihler: 5-12 Şub 7.968, 12-19 Şub 8.243, 26 Şub-5 Mar 9.674. Konu: vizesiz ve kimlikle (mfa.gov.tr). Yanardağ (CC0 lumoplank), çamur volkanları (Bernard Gagnon CC BY 4.0; Maris Teteris CC BY 3.0), martılar Pixabay 263014. Ramazan ayına denk geliyor."
+  "out_date": "2027-03-12",
+  "ret_date": "2027-03-19",
+  "airline": "SunExpress",
+  "flight": "XQ 732",
+  "note": "Kullanıcı seçti ('10 bin küsur' görmüş; Google canlı 26 Ara 12:14Z 11.614 TL, 'düşük', normal 13.000-28.000). Gidiş 16:15→17:35. 19-26 Mar 18.251; diğer haftalarda direkt çıkmadı. Video konusu: Interlaken + Bern (Zürih değil, kullanıcı isteği). Sabah önerilen Bakü (g-d 7.968, 19-26 Şub ve 5-12 Şub) paylaşılmadı, yedekte; görüntüleri /home/claude/gyd."
  }
 ]

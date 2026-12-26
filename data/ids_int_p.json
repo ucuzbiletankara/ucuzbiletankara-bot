@@ -1,0 +1,62 @@
+[
+ {
+  "id": 134561,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2022/10/12/134561-759734903_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 24,
+  "tags": "lake, Lake Brienz, Switzerland, Ringgenberg, aerial view, drone, mountain, Alps, turquoise, sailboat, boat, shoreline, village, lakeside, summer, travel, landscape, water, boat dock, scenic",
+  "page": "https://pixabay.com/videos/id-134561/",
+  "thumb": "https://cdn.pixabay.com/video/2022/10/12/134561-759734903_tiny.mp4"
+ },
+ {
+  "id": 318415,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2025/11/27/318415_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 54,
+  "tags": "Grindelwald, Switzerland, Swiss Alps, alpine village, chalet, snow, winter, drone, aerial view, mountain, landscape, forest, tree, fog, tourism, architecture, rural, snow-covered, valley, scenic, drone footage",
+  "page": "https://pixabay.com/videos/id-318415/",
+  "thumb": "https://cdn.pixabay.com/video/2025/11/27/318415_tiny.mp4"
+ },
+ {
+  "id": 318412,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2025/11/27/318412_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 52,
+  "tags": "Grindelwald, Switzerland, Swiss Alps, mountain, snow, winter, cable car, gondola, conifer forest, snow-covered forest, alpine landscape, aerial view, cableway, sun glow, ski resort, tourism, travel, evergreen, valley, blue sky",
+  "page": "https://pixabay.com/videos/id-318412/",
+  "thumb": "https://cdn.pixabay.com/video/2025/11/27/318412_tiny.mp4"
+ },
+ {
+  "id": 318884,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2025/11/29/318884_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 32,
+  "tags": "Grindelwald, Switzerland, nature, mountains, Alps, landscape, scenic, tourism, chalet, greenery, drone, valley, snow, winter, forest, village, panoramic, cliff, travel, adventure",
+  "page": "https://pixabay.com/videos/id-318884/",
+  "thumb": "https://cdn.pixabay.com/video/2025/11/29/318884_tiny.mp4"
+ },
+ {
+  "id": 114594,
+  "type": "vid",
+  "url": "https://cdn.pixabay.com/video/2022/04/20/114594-701775953_large.mp4",
+  "w": 3840,
+  "h": 2160,
+  "sharp": true,
+  "dur": 16,
+  "tags": "nature, Switzerland, Interlaken, Europe, beautiful, landscape, mountains, lake, scenic, outdoors, greenery, travel, summer, clear-sky, tranquility, tourism, alpine, view, countryside, hills",
+  "page": "https://pixabay.com/videos/id-114594/",
+  "thumb": "https://cdn.pixabay.com/video/2022/04/20/114594-701775953_tiny.mp4"
+ }
+]
