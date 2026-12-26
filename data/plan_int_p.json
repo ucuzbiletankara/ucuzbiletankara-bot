@@ -1,0 +1,4 @@
+[
+ {"key":"int","qs":["interlaken","lauterbrunnen","grindelwald","jungfraujoch","jungfrau switzerland","lake brienz","iseltwald","lake thun","staubbach falls","swiss alps train","paragliding switzerland","murren switzerland","wengen","harder kulm","giessbach","kleine scheidegg","eiger","oeschinen"],"must":["interlaken","lauterbrunnen","grindelwald","jungfrau","brienz","iseltwald","thun","staubbach","murren","mürren","wengen","harder","giessbach","scheidegg","eiger","bernese","oeschinen"],"n":90},
+ {"key":"bern","qs":["bern","bern switzerland","bern old town","aare bern","zytglogge","berne"],"must":["bern","berne","zytglogge","aare"],"n":40}
+]
