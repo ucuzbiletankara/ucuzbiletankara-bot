@@ -1,0 +1,4 @@
+[
+ {"key":"zrh","qs":["zurich","zurich switzerland","zurich lake","zurich old town","limmat zurich","grossmunster","zurich night","zurich tram","lake zurich swans","zurich aerial"],"must":["zurich","zürich","limmat","grossm"],"n":60},
+ {"key":"cevre","qs":["rhine falls","rheinfall","uetliberg","swiss chocolate","cheese fondue","raclette","swiss train alps","rapperswil","lucerne","mount rigi"],"must":["rhine","rheinfall","uetliberg","chocolate","fondue","raclette","swiss","switzerland","rapperswil","lucerne","luzern","rigi"],"n":60}
+]
