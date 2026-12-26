@@ -1,12 +1,12 @@
-"""Barselona: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
+"""Interlaken: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
 import subprocess, sys
 import cv2, numpy as np
 SRC='src/'; W,H,FPS=1080,1920,30
 GR="eq=saturation=1.12:contrast=1.02:gamma=1.05,"
 ENC=['-an','-r','30','-c:v','libx264','-crf','12','-preset','medium','-pix_fmt','yuv420p']
-def vid(out,f,ss,d,x=None):
+def vid(out,f,ss,d,x=None,gr=None,yavas=False):
     crop=f"crop=ih*9/16:ih:(iw-ih*9/16)*{x}:0," if x is not None else ""
-    subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(ss),'-t',str(d),'-i',SRC+f,'-vf',f"{crop}scale=1080:1920:flags=lanczos,{GR}fps=30,setsar=1,format=yuv420p",*ENC,out],check=True); print(out)
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-ss',str(ss),'-i',SRC+f,'-t',str(d),'-vf',f"{crop}scale=1080:1920:flags=lanczos,{gr or GR}{'setpts=N/30/TB,' if yavas else ''}fps=30,setsar=1,format=yuv420p",*ENC,out],check=True); print(out)
 class Konfeti:
     C=[(51,197,255),(60,60,235),(235,160,40),(90,200,80),(200,80,220),(255,255,255)]
     def __init__(s,n=90,seed=3):
@@ -31,18 +31,19 @@ def pan(out,f,d,c0,c1,konfeti=False):
         if kf: kf.draw(fr,i/FPS)
         p.stdin.write(fr.tobytes())
     p.stdin.close(); assert p.wait()==0; print(out)
-D=3.3
+D=3.15
 if __name__=='__main__':
-    pan('ac/90.mp4','kule.jpg',2.5,0.45,0.56)
-    vid('ac/91.mp4','58398.mp4',4.0,3.0,0.74)
-    vid('seg/00.mp4','381257.mp4',1.0,D,0.487)
-    vid('seg/01.mp4','381267.mp4',9.4,D,0.52)
-    vid('seg/02.mp4','382923.mp4',1.0,D,'(0.12+0.80*t/3.3)')
-    vid('seg/03.mp4','382921.mp4',1.0,D,'(0.40+0.12*t/3.3)')
-    vid('seg/04.mp4','213934.mp4',3.0,D,0.43)
-    vid('seg/05.mp4','63362.mp4',2.0,D,'(0.25+0.30*t/3.3)')
-    pan('seg/06.mp4','churros.jpg',D,0.27,0.62)
+    vid('ac/90.mp4','u_hava.mp4',2.0,2.5,gr='eq=saturation=1.28:contrast=1.06:gamma=1.22,')
+    vid('ac/91.mp4','u_parasut.mp4',3.7,3.0,gr='eq=saturation=1.2:contrast=1.08:gamma=1.12,')
+    vid('seg/00.mp4','u_lauter.mp4',0.6,D)
+    vid('seg/01.mp4','u_cliff.mp4',13.2,D,gr='eq=saturation=1.2:contrast=1.06:gamma=1.32,',yavas=True)
+    vid('seg/02.mp4','u_gol.mp4',3.6,D)
+    vid('seg/03.mp4','u_tren.mp4',10.6,D)
+    pan('seg/04.mp4','jungfrau.jpg',D,0.52,0.74)
+    vid('seg/05.mp4','u_parasut.mp4',1.6,D,gr='eq=saturation=1.2:contrast=1.08:gamma=1.12,')
+    vid('seg/06.mp4','u_rhein.mp4',1.0,D)
+    vid('seg/07.mp4','u_fondu.mp4',9.0,D,0.5)
     open('list_ac.txt','w').write("file 'ac/90.mp4'\nfile 'ac/91.mp4'\n")
-    open('list_scenes.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(7)))
+    open('list_scenes.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(8)))
     for a,b in (('list_ac.txt','acilis.mp4'),('list_scenes.txt','scenes.mp4')):
         subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',a,'-c','copy',b],check=True)
