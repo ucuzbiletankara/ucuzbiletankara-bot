@@ -1,0 +1,91 @@
+{
+ "kontrol": "26 Aralık",
+ "ust": "8.000",
+ "sehir": [
+  {
+   "ad": "Bakü",
+   "bayrak": "🇦🇿",
+   "kod": "GYD",
+   "img": "fr/bak_full.jpg",
+   "pos": "30% 0",
+   "ph": 1130,
+   "tarih": "19–26 Şubat",
+   "gece": 7,
+   "hava": "AJet",
+   "fiyat": "7.968",
+   "alt": "Hiç sönmeyen ateşi gör: Yanardağ 🔥",
+   "vize": "Vizesiz, kimlikle gidilir",
+   "serbest": 1
+  },
+  {
+   "ad": "Bükreş",
+   "bayrak": "🇷🇴",
+   "kod": "OTP",
+   "img": "fr/otp1.jpg",
+   "pos": "50% 10%",
+   "tarih": "11–20 Mart",
+   "gece": 9,
+   "hava": "AJet",
+   "fiyat": "6.960",
+   "alt": "'Küçük Paris'in sokaklarında kaybol 🎻",
+   "vize": "Schengen vizesi gerekir"
+  },
+  {
+   "ad": "Viyana",
+   "bayrak": "🇦🇹",
+   "kod": "VIE",
+   "img": "fr/vie2.jpg",
+   "pos": "50% 25%",
+   "tarih": "19–26 Şubat",
+   "gece": 7,
+   "hava": "AJet",
+   "fiyat": "6.755",
+   "alt": "Schönbrunn'un tepesinden şehri izle 👑",
+   "vize": "Schengen vizesi gerekir"
+  },
+  {
+   "ad": "Şarm El-Şeyh",
+   "bayrak": "🇪🇬",
+   "kod": "SSH",
+   "img": "fr/ssh1.jpg",
+   "pos": "50% 45%",
+   "tarih": "21–28 Şubat",
+   "gece": 7,
+   "hava": "Pegasus",
+   "fiyat": "6.752",
+   "alt": "Şubatta denize gir, mercanlara dal 🐠",
+   "vize": "15 günden kısaya ücretsiz giriş damgası, uçmadan teyit et"
+  },
+  {
+   "ad": "Köln",
+   "bayrak": "🇩🇪",
+   "kod": "CGN",
+   "img": "fr/cgn1.jpg",
+   "pos": "50% 0",
+   "tarih": "12–21 Şubat",
+   "gece": 9,
+   "hava": "AJet",
+   "fiyat": "6.420",
+   "alt": "533 basamakla katedralin kulesine çık 😮‍💨",
+   "vize": "Schengen vizesi gerekir"
+  },
+  {
+   "ad": "Budapeşte",
+   "bayrak": "🇭🇺",
+   "kod": "BUD",
+   "img": "fr/bud2.jpg",
+   "pos": "50% 0",
+   "tarih": "20–27 Şubat",
+   "gece": 7,
+   "hava": "Wizz Air",
+   "fiyat": "3.594",
+   "alt": "Parlamento'yu gece Tuna'dan izle ✨",
+   "vize": "Schengen vizesi gerekir",
+   "ust": 110,
+   "zemin": "rgb(4,6,21)"
+  }
+ ],
+ "kapak": "fr/otp2.jpg",
+ "kapak_pos": "50% 10%",
+ "kapak_yer": "sol"
+}
