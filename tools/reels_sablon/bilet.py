@@ -32,7 +32,7 @@ H=CSS+f"""<body><div class="b">
 <div style="position:absolute;left:44px;right:44px;top:1216px;border-top:5px dashed #B9B2A3"></div>
 <div style="position:absolute;left:48px;right:48px;top:1248px;text-align:center"><div style="font:172px/1 BR;white-space:nowrap;transform:scale(1.0,1.15);transform-origin:top;height:128px;overflow:hidden">*{b['barkod']}*</div><div style="font:700 33px CP;margin-top:20px;letter-spacing:0;color:#6B7688">{b['alt']}</div></div>
 </div>"""
-D=CSS+f"""<body style="width:760px;padding:30px"><div style="display:inline-block;border:13px solid #C6212B;border-radius:26px;padding:6px 10px;color:#C6212B"><div style="border:4px solid #C6212B;border-radius:16px;padding:20px 34px 2px;text-align:center"><div style="font:128px/1 BO;letter-spacing:2px;white-space:nowrap">{b['damga']}</div></div></div>"""
+D=CSS+f"""<body style="width:1300px;padding:30px"><div style="display:inline-block;border:13px solid #C6212B;border-radius:26px;padding:6px 10px;color:#C6212B"><div style="border:4px solid #C6212B;border-radius:16px;padding:20px 34px 2px;text-align:center"><div style="font:128px/1 BO;letter-spacing:2px;white-space:nowrap">{b['damga']}</div></div></div>"""
 Y=CSS+f"""<body style="width:520px"><svg width="520" height="520" viewBox="0 0 520 520" style="display:block"><defs><path id="u" d="M 88 260 A 172 172 0 0 1 432 260"/><path id="a" d="M 66 260 A 194 194 0 0 0 454 260"/><mask id="m"><rect width="520" height="520" fill="#fff"/><rect x="14" y="196" width="492" height="128" fill="#000"/></mask></defs>
 <g fill="none" stroke="#1D4FB4" mask="url(#m)"><circle cx="260" cy="260" r="224" stroke-width="14"/><circle cx="260" cy="260" r="146" stroke-width="5"/></g>
 <g fill="#1D4FB4" style="font:700 54px BC;letter-spacing:5px"><text><textPath href="#u" startOffset="50%" text-anchor="middle">DİREKT UÇUŞ</textPath></text><text><textPath href="#a" startOffset="50%" text-anchor="middle">ANKARA · ESB</textPath></text></g>
@@ -42,7 +42,9 @@ Y=CSS+f"""<body style="width:520px"><svg width="520" height="520" viewBox="0 0 5
 <text x="260" y="283" text-anchor="middle" textLength="440" lengthAdjust="spacingAndGlyphs" fill="#1D4FB4" style="font:66px BO">{b['muhur']}</text></svg>"""
 with sync_playwright() as p:
     br=p.chromium.launch(executable_path='/usr/bin/google-chrome')
-    for n,h,w,hh in(('bilet',H,860,1470),('damga',D,760,330),('muhur',Y,520,520)):
+    for n,h,w,hh in(('bilet',H,860,1470),('damga',D,1300,330),('muhur',Y,520,520)):
         pg=br.new_page(viewport={'width':w,'height':hh},device_scale_factor=2); f=B/'_ov'/f'{n}.html'; f.write_text('<!doctype html><meta charset=utf-8>'+h,encoding='utf-8')
         pg.goto(f.as_uri()); pg.evaluate('document.fonts.ready'); pg.screenshot(path=str(B/'bilet'/f'{n}.png'),omit_background=True)
     br.close()
+from PIL import Image
+im=Image.open(B/'bilet/damga.png'); im.crop(im.getbbox()).save(B/'bilet/damga.png')   # metin uzunluğundan bağımsız: boşluklar kırpılır

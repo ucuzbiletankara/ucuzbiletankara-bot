@@ -7,3 +7,5 @@
 - İki damga: önce VİZESİZ (kare 26), sonra sol üste yuvarlak AKTARMASIZ mührü (kare 49); ikisinde de gerçek mühür sesi (`ses.py`, kaynaklar `ses/` içinde, CC0). Bilet 4,6 sn, toplam 29,8 sn.
 - Ses videoya gömülür (yalnızca mühür sesi, müzik yok): `python3 ses.py SURE` -> ses/damga.wav, dışa aktarımda `-c:a aac -b:a 192k`.
 - Yeni ses efekti: `klip_topla.yml` arac=ses_ara (Openverse/Freesound + Commons).
+
+- Son kullanım: Hallstatt (28 Ara 2026). Tek konu biçimi: etiketin üst satırı soru (Nasıl gidilir? Nerede kalınır? Ne yenir? Ne yapılır?), alt satırı cevap. Kırmızı damga metni artık istenen uzunlukta olabilir (bilet.py boşlukları kırpar).

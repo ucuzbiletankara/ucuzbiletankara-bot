@@ -7,12 +7,12 @@ VUR=26; VUR2=49     # damgaların kağıda değdiği kareler (ses.py de bunları
 CIK0,CIK1=120,140   # biletin çıkışı
 rng=np.random.default_rng(7)
 # --- arka plan: Kaneo, yükseklik ekrana oturur, yatay kayar
-im=cv2.imread('src/kaneo.jpg'); h,w=im.shape[:2]; bg=cv2.resize(im,(round(w*H/h),H),interpolation=cv2.INTER_AREA); BW=bg.shape[1]
+im=cv2.imread('src/kartpostal.jpg'); h,w=im.shape[:2]; bg=cv2.resize(im,(round(w*H/h),H),interpolation=cv2.INTER_AREA); BW=bg.shape[1]
 hsv=cv2.cvtColor(bg,cv2.COLOR_BGR2HSV); hsv[...,1]=cv2.convertScaleAbs(hsv[...,1],alpha=1.12); bg=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
 def bulanik(s):
     k=cv2.resize(bg,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); k=cv2.GaussianBlur(k,(0,0),s/4); return cv2.resize(k,(BW,H),interpolation=cv2.INTER_CUBIC)
 SEV=[bulanik(22),bulanik(12),bulanik(6),bulanik(3),bg]
-C0,C1=0.44,0.56
+C0,C1=0.50,0.62
 def arka(i,odak):
     u=i/(N-1); x=min(max((C0+(C1-C0)*u)*BW-W/2,0),BW-W); M=np.float32([[1,0,-x],[0,1,0]])
     f=lambda a:cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR)
@@ -42,7 +42,7 @@ class Damga:
     def bas(d,yuz,opak=.93):
         a=cv2.warpAffine(d.a,d.mat(),(TW,TH),flags=cv2.INTER_LINEAR)*opak; a=(a*(alfa/255.))[...,None]; o=yuz.astype(np.float32); m=o*(d.renk/255.)*.55+d.renk*.45
         return np.clip(o*(1-a)+m*a*np.clip(o.mean(2,keepdims=True)/90,.35,1)+0,0,255).astype(np.uint8)
-D1=Damga('bilet/damga.png',640,690,1043,11,(43,33,198)); D2=Damga('bilet/muhur.png',452,264,338,-13,(176,76,24))
+D1=Damga('bilet/damga.png',600,650,1040,9,(43,33,198)); D2=Damga('bilet/muhur.png',452,264,338,-13,(176,76,24))
 YUZ1=D1.bas(TEMIZ); YUZ2=D2.bas(YUZ1)
 # --- 3B duruş
 def durus(cx,cy,s,rz,rx,ry):

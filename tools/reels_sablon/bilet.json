@@ -1,14 +1,6 @@
 {
- "kod1": "ESB",
- "sehir1": "ANKARA",
- "kod2": "SKP",
- "sehir2": "ÜSKÜP",
- "gidis": "24 HAZ 08:35",
- "donus": "1 TEM 10:25",
- "hava": "AJET VF 625",
- "fiyat": "9.485",
- "damga": "VİZESİZ",
- "barkod": "UCUZBILETANKARA",
- "alt": "24 HAZİRAN – 1 TEMMUZ 2027",
- "muhur": "AKTARMASIZ"
+ "kod1": "ESB", "sehir1": "ANKARA", "kod2": "VIE", "sehir2": "VİYANA",
+ "gidis": "5 EKİ 13:50", "donus": "9 EKİ 11:25", "hava": "PEGASUS PC 1673",
+ "fiyat": "6.575", "damga": "MASAL KÖYÜ", "barkod": "UCUZBILETANKARA",
+ "alt": "5 – 9 EKİM 2027", "muhur": "AKTARMASIZ"
 }

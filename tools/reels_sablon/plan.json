@@ -1,77 +1,79 @@
 [
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">📸 Bu manzara vizesiz</span>",
-  "sub": "Kaneo Kilisesi, Ohri Gölü",
+  "text": "<span style=\"font-size:64px\">🏔️ Masal değil, gerçek köy</span>",
+  "sub": "Hallstatt, Avusturya",
   "t0": 4.7333,
   "t1": 7.7333
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🌊 Burası deniz değil, göl</span>",
-  "sub": "Ohri, dünyanın en eski göllerinden",
+  "text": "<span style=\"font-size:64px\">🚆 Nasıl gidilir?</span>",
+  "sub": "Viyana'dan trenle ~3,5 saat + tekne",
   "t0": 7.7333,
   "t1": 10.9
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🏖️ Göl kenarında yüz</span>",
-  "sub": "Ohri'de yaz, deniz tatili gibi",
+  "text": "<span style=\"font-size:64px\">🛏️ Nerede kalınır?</span>",
+  "sub": "Göl kıyısı pahalı, Obertraun daha ucuz",
   "t0": 10.9,
-  "t1": 14.0333
+  "t1": 14.0667
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🦚 Tavus kuşlarıyla tanış</span>",
-  "sub": "Sveti Naum Manastırı, Ohri",
-  "t0": 14.0333,
-  "t1": 17.1667
+  "text": "<span style=\"font-size:64px\">🐟 Ne yenir?</span>",
+  "sub": "Gölün kendi balığı: Reinanke",
+  "t0": 14.0667,
+  "t1": 17.2333
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🛶 Kanyonda kanoya bin</span>",
-  "sub": "Matka Kanyonu, Üsküp'e 17 km",
-  "t0": 17.1667,
-  "t1": 20.3333
+  "text": "<span style=\"font-size:64px\">🥞 Üstüne de tatlı</span>",
+  "sub": "Kaiserschmarrn, pudra şekerli",
+  "t0": 17.2333,
+  "t1": 20.3667
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🐎 Dev heykelin altında buluş</span>",
-  "sub": "Üsküp Meydanı",
-  "t0": 20.3333,
-  "t1": 23.5,
-  "top": 640
+  "text": "<span style=\"font-size:64px\">🚡 Ne yapılır?</span>",
+  "sub": "Füniküler, Skywalk, tuz madeni",
+  "t0": 20.3667,
+  "t1": 23.5
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🌉 Osmanlı köprüsünden geç</span>",
-  "sub": "Taş Köprü, Türk Çarşısı'na çıkar",
+  "text": "<span style=\"font-size:64px\">🍁 Sonbaharda köy böyle</span>",
+  "sub": "Kızıl ağaçlar, lacivert göl",
   "t0": 23.5,
   "t1": 26.6333
  },
  {
   "kind": "label",
-  "text": "<span style=\"font-size:64px\">🍮 Trileçeyi burada ye</span>",
-  "sub": "Balkanların sütlü tatlısı",
+  "text": "<span style=\"font-size:64px\">☕ Meydanda mola ver</span>",
+  "sub": "Renkli evler, küçük kafeler",
   "t0": 26.6333,
   "t1": 29.7667
  },
  {
-  "t0": 14.4333,
-  "t1": 16.9333,
   "kind": "center",
-  "text": "<span style=\"font-size:62px\">💌 Ohri'ye birlikte<br>gideceğin kişiye gönder</span>"
+  "t0": 11.4,
+  "t1": 14.0667,
+  "text": "<span style=\"font-size:62px\">📌 Kaydet: oteller ve<br>fiyatlar açıklamada</span>",
+  "top": 500
  },
  {
-  "t0": 17.6667,
-  "t1": 20.1333,
   "kind": "center",
-  "text": "<span style=\"font-size:62px\">📌 Kaydet: tüm rota<br>açıklamada</span>"
+  "t0": 24.0,
+  "t1": 26.6333,
+  "text": "<span style=\"font-size:62px\">💌 Bu köye birlikte<br>gideceğin kişiye gönder</span>",
+  "top": 500
  },
  {
-  "t0": 26.9667,
+  "kind": "center",
+  "t0": 27.0333,
   "t1": 29.7667,
-  "kind": "center",
-  "text": "<span style=\"font-size:62px\">✈️ Her gün 12:00'de Ankara<br>çıkışlı fırsat için takip et</span>"
+  "text": "<span style=\"font-size:62px\">✈️ Her gün 12:00'de Ankara<br>çıkışlı fırsat için takip et</span>",
+  "top": 500
  }
 ]

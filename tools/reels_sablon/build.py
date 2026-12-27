@@ -1,4 +1,4 @@
-"""Üsküp + Ohri: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
+"""Hallstatt: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
 import subprocess, sys
 import cv2, numpy as np
 SRC='src/'; W,H,FPS=1080,1920,30
@@ -42,17 +42,13 @@ def sabit(out,f,d,s0=1.07,s1=1.012):
     p.stdin.close(); assert p.wait()==0; print(out)
 D=3.15
 if __name__=='__main__':
-    import os
-    U='/mnt/user-data/uploads/'
-    for a,k in (('a74515ff-13758519_1080_1920_60fps.mp4','u_tekne.mp4'),('68257128-12852382_1080_1920_60fps.mp4','u_matka.mp4'),('cdd2f6d0-14574729_2160_3840_30fps.mp4','u_meydan.mp4')):
-        if not os.path.exists(SRC+k): os.symlink(U+a,SRC+k)
-    subprocess.run([sys.executable,'bilet_anim.py','seg/00.mp4'],check=True)      # bilet 4,2 sn + Kaneo 3,15 sn
-    vid('seg/01.mp4','u_tekne.mp4',0.5,D)
-    pan('seg/02.mp4','yuzme.jpg',D,0.60,0.72)
-    pan('seg/03.mp4','tavus.jpg',D,0.49,0.55)
-    vid('seg/04.mp4','u_matka.mp4',1.0,D,gr='eq=saturation=1.45:contrast=1.08:gamma=1.22,')
-    vid('seg/05.mp4','u_meydan.mp4',1.5,D,gr='eq=saturation=1.2:contrast=1.04:gamma=1.22,')
-    pan('seg/06.mp4','kopru_gece.jpg',D,0.36,0.56)
-    sabit('seg/07.mp4','trilece.jpg',D)
+    subprocess.run([sys.executable,'bilet_anim.py','seg/00.mp4'],check=True)      # bilet 4,6 sn + kartpostal manzarası 3,15 sn
+    vid('seg/01.mp4','294129.mp4',5.0,D,x=.05,gr='eq=saturation=1.22:contrast=1.0:gamma=.86,')
+    vid('seg/02.mp4','181377.mp4',3.0,D,x=.38)
+    vid('seg/03.mp4','181376.mp4',2.0,D,x=.50,gr='eq=saturation=1.2:contrast=1.04:gamma=1.12,')
+    pan('seg/04.mp4','kaiser.jpg',D,0.46,0.53)
+    pan('seg/05.mp4','funikuler.jpg',D,0.40,0.58)
+    pan('seg/06.mp4','sonbahar.jpg',D,0.36,0.52)
+    pan('seg/07.mp4','meydan_t.jpg',D,0.40,0.60)
     open('list.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(8)))
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','list.txt','-c','copy','edit.mp4'],check=True)
