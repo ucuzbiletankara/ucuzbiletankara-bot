@@ -36,6 +36,7 @@ def kapak(img,pos,yer='sol'):
     return page(ph(img,pos,ust=V.get('kapak_ust',0))+'<div class="sh" style="background:linear-gradient(180deg,rgba(11,22,38,.45),rgba(11,22,38,.05) 45%,rgba(11,22,38,0) 70%,rgba(11,22,38,.7))"></div>'+BR+
      f'''<div style="position:absolute;left:64px;right:64px;top:190px;text-align:{al}"><div style="display:inline-block;background:var(--y);color:var(--n);font:700 40px SG;padding:12px 28px;border-radius:14px;margin-bottom:24px">Ankara'dan direkt</div>
      <div class="t" style="font-size:118px;letter-spacing:-3px;white-space:nowrap"><y>{V["ust"]} TL</y>'nin<br>altına {n} şehir</div><div class="t" style="font-size:50px;margin-top:24px;-webkit-text-stroke-width:9px;letter-spacing:-.5px">Gidiş-dönüş, aktarmasız</div></div>
+     {f'<div style="position:absolute;left:0;right:0;bottom:158px;text-align:center"><span style="display:inline-block;background:var(--c);color:var(--n);font:700 35px SG,Noto Color Emoji;padding:15px 30px;border-radius:99px;box-shadow:0 10px 26px rgba(0,0,0,.4)">{V["kapak_not"]}</span></div>' if V.get("kapak_not") else ""}
      <div style="position:absolute;left:0;right:0;bottom:64px;text-align:center"><span style="background:var(--n);font:700 36px SG,'Noto Color Emoji';padding:16px 32px;border-radius:99px">En ucuzu en sonda 👀&nbsp; Kaydır →</span></div>''')
 def sehir(k,x):
     sira=n-k; son=sira==1
