@@ -1,0 +1,31 @@
+[
+ {
+  "key": "eski",
+  "tur": "foto",
+  "qs": [
+   "Maiden Tower Baku",
+   "Icherisheher Baku old city",
+   "Shirvanshahs Palace Baku"
+  ],
+  "n": 60
+ },
+ {
+  "key": "alev",
+  "tur": "foto",
+  "qs": [
+   "Flame Towers Baku night",
+   "Baku Boulevard Caspian"
+  ],
+  "n": 60
+ },
+ {
+  "key": "yemek",
+  "tur": "foto",
+  "qs": [
+   "Azerbaijani plov",
+   "Azerbaijani qutab",
+   "Armudu tea glass Azerbaijan"
+  ],
+  "n": 60
+ }
+]
