@@ -371,5 +371,24 @@
   "airline": "SunExpress",
   "flight": "XQ 732/XQ 733",
   "note": "Kullanıcı seçti ('10 bin küsur' görmüş; Google canlı 26 Ara 12:14Z 11.614 TL, 'düşük', normal 13.000-28.000). Gidiş 16:15→17:35. 19-26 Mar 18.251; diğer haftalarda direkt çıkmadı. Video konusu: Interlaken + Bern (Zürih değil, kullanıcı isteği). Sabah önerilen Bakü (g-d 7.968, 19-26 Şub ve 5-12 Şub) paylaşılmadı, yedekte; görüntüleri /home/claude/gyd. Video hazır 26 Ara. Dönüş 18:40→23:45. Açılış: 'Bu ekran koruyucu değil / İsviçre seni çağırıyor'. Kullanılan: kullanıcının Pexels 17283452 (Lauterbrunnen), 16471585 (Grindelwald), 18774478 (Rheinfall), 17499073 (fondü); Pixabay 318884, 134561, 318415; Jungfraujoch kuhnmi CC BY 2.0. Kullanılmayan: 15057090 (Dolomitler, İtalya), 14146956 (Interlaken bölgesi, boşta). Bern görüntüsü yoktu, yazıyla geçti. | v2 (26 Ara 16:45, kullanıcı notları): açılış 14146956 (Interlaken havadan) + 15057090 (yamaç paraşütü; Dolomitler olduğu söylendi, kullanıcı istedi, açıklamada 'temsili'), galeri ekranı yok, 8 sahne × 3,15 sn: 17283452, 15165865 (Cliff Walk), 12227776 (turkuaz göl, büyük olasılıkla Lungern), 12831672 (Kleine Scheidegg treni), Jungfraujoch kuhnmi, 15057090, 18774478, 17499073. Beğenilmeyen: 16471585, Pixabay 134561/318415/318884."
+ },
+ {
+  "date": "2026-12-27",
+  "type": "reels",
+  "city": "SKP",
+  "country": "MK",
+  "price": 9485,
+  "format": "rt",
+  "out_date": "2027-06-24",
+  "ret_date": "2027-07-01",
+  "airline": "AJet VF 625/626",
+  "note": "İlk kez. Canlı 27 Ara 10:15Z 9.485, Google 'düşük' (9.500-13.500). 08:35→09:25, dönüş 10:25→13:10. 8-15 Tem ve 19-26 Ağu da 9.485. Konu Üsküp + Ohri, vizesiz. YENİ KURGU (kullanıcı fikri): açılış doğrudan basılı bilet + VİZESİZ damgası, sonra şehir turu; 29,4 sn. Kullanıcı Pexels: 13758519 (Ohri tekne), 12852382 (Matka), 14574729 (Üsküp Meydanı), 11773067 (trileçe, foto). Commons CC BY 2.0: Sharon Hahn Darlin (Kaneo), Sandor Diego Weijn (Drim), Albena (tavus kuşu), jjmusgrove (Taş Köprü gece). Bakü güvenlik nedeniyle vazgeçildi."
+ },
+ {
+  "date": "2026-12-27",
+  "type": "carousel",
+  "city": "LISTE",
+  "format": "rt",
+  "note": "19:00. '7.000 TL'nin altına 5 şehir': BUD 3.594 (20-27 Şub), CGN 6.420 (12-21 Şub), SSH 6.752 (21-28 Şub), VIE 6.755 (19-26 Şub), OTP 6.960 (11-20 Mar). Hepsi canlı 27 Ara 10:15Z. 4 haftalık deneme 1/4."
  }
 ]

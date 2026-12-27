@@ -1,0 +1,6 @@
+# Reels şablonu: biletle açılış
+- `bilet.json`: bilet bilgileri ve damga yazısı (VİZESİZ, DİREKT vb.). `bilet_anim.py` içindeki `src/kaneo.jpg` = biletin arkasındaki manzara ve 1. sahne (yatay fotoğraf, yükseklik >= 1920); C0/C1 kadraj.
+- Fontlar: /home/claude/car/font (google/fonts: Poppins Black/ExtraBold Italic, SpaceGrotesk, CourierPrime-Bold, BarlowCondensed-Bold/SemiBold, LibreBarcode39, BlackOpsOne) ve /home/claude/sabit/gf/ofl/{poppins,spacegrotesk}.
+- Sahne kare sayıları ffprobe ile okunur, plan.json buna göre yazılır. Bilet ekrandayken logo gösterilmez (LOGO0).
+- Yazı heykel/kubbe gibi önemli bir şeyi kapatıyorsa etiket top=640.
+- Dışa aktarım: IG crf 17; YT scale=2160:3840 crf 16; bt709.

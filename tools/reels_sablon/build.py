@@ -1,4 +1,4 @@
-"""Interlaken: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
+"""Üsküp + Ohri: fotoğraflar tam boy (yükseklik=1920, büyütme yok), kamera yatayda kayar. Videolar en az 1080p'den küçültülür."""
 import subprocess, sys
 import cv2, numpy as np
 SRC='src/'; W,H,FPS=1080,1920,30
@@ -23,7 +23,7 @@ def pan(out,f,d,c0,c1,konfeti=False):
     """c0,c1: kadraj merkezinin fotoğraf genişliğine oranı (başlangıç, bitiş)"""
     im=cv2.imread(SRC+f); h,w=im.shape[:2]; assert h>=H, 'büyütme olur'
     im=cv2.resize(im,(round(w*H/h),H),interpolation=cv2.INTER_AREA); w=im.shape[1]; n=round(d*FPS); kf=Konfeti() if konfeti else None
-    p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-vf',GR+'setsar=1,format=yuv420p',*ENC,out],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,'+GR+'setsar=1,format=yuv420p',*ENC,out],stdin=subprocess.PIPE)
     for i in range(n):
         u=i/(n-1); e=u*u*(3-2*u)*.35+u*.65
         x=min(max((c0+(c1-c0)*e)*w-W/2,0),w-W)
@@ -31,19 +31,28 @@ def pan(out,f,d,c0,c1,konfeti=False):
         if kf: kf.draw(fr,i/FPS)
         p.stdin.write(fr.tobytes())
     p.stdin.close(); assert p.wait()==0; print(out)
+
+def sabit(out,f,d,s0=1.06,s1=1.0):
+    """Dikey fotoğraf: çok hafif uzaklaşma, büyütme yok (kaynak genişliği yeterli olmalı)"""
+    im=cv2.imread(SRC+f); h,w=im.shape[:2]; assert w/s0>=W, 'büyütme olur'; n=round(d*FPS)
+    p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,'+GR+'setsar=1,format=yuv420p',*ENC,out],stdin=subprocess.PIPE)
+    for i in range(n):
+        s=s0+(s1-s0)*i/(n-1); k=W/w*s; M=np.float32([[k,0,W/2-w*k/2],[0,k,H/2-h*k/2]])
+        p.stdin.write(cv2.cvtColor(cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA),cv2.COLOR_BGR2RGB).tobytes())
+    p.stdin.close(); assert p.wait()==0; print(out)
 D=3.15
 if __name__=='__main__':
-    vid('ac/90.mp4','u_hava.mp4',2.0,2.5,gr='eq=saturation=1.28:contrast=1.06:gamma=1.22,')
-    vid('ac/91.mp4','u_parasut.mp4',3.7,3.0,gr='eq=saturation=1.2:contrast=1.08:gamma=1.12,')
-    vid('seg/00.mp4','u_lauter.mp4',0.6,D)
-    vid('seg/01.mp4','u_cliff.mp4',13.2,D,gr='eq=saturation=1.2:contrast=1.06:gamma=1.32,',yavas=True)
-    vid('seg/02.mp4','u_gol.mp4',3.6,D)
-    vid('seg/03.mp4','u_tren.mp4',10.6,D)
-    pan('seg/04.mp4','jungfrau.jpg',D,0.52,0.74)
-    vid('seg/05.mp4','u_parasut.mp4',1.6,D,gr='eq=saturation=1.2:contrast=1.08:gamma=1.12,')
-    vid('seg/06.mp4','u_rhein.mp4',1.0,D)
-    vid('seg/07.mp4','u_fondu.mp4',9.0,D,0.5)
-    open('list_ac.txt','w').write("file 'ac/90.mp4'\nfile 'ac/91.mp4'\n")
-    open('list_scenes.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(8)))
-    for a,b in (('list_ac.txt','acilis.mp4'),('list_scenes.txt','scenes.mp4')):
-        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',a,'-c','copy',b],check=True)
+    import os
+    U='/mnt/user-data/uploads/'
+    for a,k in (('a74515ff-13758519_1080_1920_60fps.mp4','u_tekne.mp4'),('68257128-12852382_1080_1920_60fps.mp4','u_matka.mp4'),('cdd2f6d0-14574729_2160_3840_30fps.mp4','u_meydan.mp4')):
+        if not os.path.exists(SRC+k): os.symlink(U+a,SRC+k)
+    subprocess.run([sys.executable,'bilet_anim.py','seg/00.mp4'],check=True)      # bilet 4,2 sn + Kaneo 3,15 sn
+    vid('seg/01.mp4','u_tekne.mp4',0.5,D)
+    pan('seg/02.mp4','yuzme.jpg',D,0.60,0.72)
+    pan('seg/03.mp4','tavus.jpg',D,0.49,0.55)
+    vid('seg/04.mp4','u_matka.mp4',1.0,D,gr='eq=saturation=1.45:contrast=1.08:gamma=1.22,')
+    vid('seg/05.mp4','u_meydan.mp4',1.5,D,gr='eq=saturation=1.2:contrast=1.04:gamma=1.22,')
+    pan('seg/06.mp4','kopru_gece.jpg',D,0.36,0.56)
+    sabit('seg/07.mp4','trilece.jpg',D)
+    open('list.txt','w').write(''.join(f"file 'seg/{i:02d}.mp4'\n" for i in range(8)))
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','list.txt','-c','copy','edit.mp4'],check=True)
