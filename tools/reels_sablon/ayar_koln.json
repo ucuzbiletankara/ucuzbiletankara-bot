@@ -1,0 +1,133 @@
+{
+ "ad": "koln",
+ "zemin": "k_gecit.jpg",
+ "c": [
+  0.44,
+  0.56
+ ],
+ "konfeti": true,
+ "bilet": {
+  "kod1": "ESB",
+  "sehir1": "ANKARA",
+  "kod2": "CGN",
+  "sehir2": "KÖLN",
+  "gidis": "7 ŞUB 13:50",
+  "donus": "12 ŞUB 16:45",
+  "hava": "AJET VF 517",
+  "fiyat": "6.420",
+  "damga": "KARNAVAL",
+  "barkod": "UCUZBILETANKARA",
+  "alt": "7 – 12 ŞUBAT 2027",
+  "muhur": "AKTARMASIZ"
+ },
+ "sahneler": [
+  {
+   "tip": "pan",
+   "f": "k_sari.jpg",
+   "c": [
+    0.36,
+    0.45
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "k_mavi.jpg",
+   "c": [
+    0.46,
+    0.6
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "k_palyaco.jpg",
+   "c": [
+    0.48,
+    0.52
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "k_kukla.jpg",
+   "c": [
+    0.8155,
+    0.805
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "k_akrobat.jpg",
+   "c": [
+    0.44,
+    0.54
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "k_kalabalik.jpg",
+   "c": [
+    0.42,
+    0.58
+   ],
+   "konfeti": true
+  },
+  {
+   "tip": "vid",
+   "f": "264520.mp4",
+   "ss": 3,
+   "x": 0.12,
+   "gr": "eq=saturation=1.25:contrast=1.02:gamma=1.35,"
+  }
+ ],
+ "yazi": [
+  [
+   "🎉 Burası Rio değil, Köln",
+   "Karnaval: 4–9 Şubat 2027"
+  ],
+  [
+   "🎊 Büyük geçit 8 Şubat'ta",
+   "8,5 km, kenardan izlemesi ücretsiz"
+  ],
+  [
+   "🍬 Havada 300 ton şeker",
+   "\"Kamelle!\" diye bağır, yakala"
+  ],
+  [
+   "🤡 Kostümünü kap gel",
+   "Palyaço, korsan, süper kahraman"
+  ],
+  [
+   "🎎 Dev kuklalar geçiyor",
+   "160'tan fazla araba, 12.000 kişi",
+   640
+  ],
+  [
+   "🤸 Sokakta akrobasi var",
+   "Ön sıra için sabah erken git"
+  ],
+  [
+   "📣 \"Kölle Alaaf!\" diye bağır",
+   "Karnavalın selamı bu"
+  ],
+  [
+   "🌉 Akşam Ren kıyısında yürü",
+   "Köln Katedrali ışıklar içinde"
+  ]
+ ],
+ "orta": [
+  [
+   3,
+   "🔖 Kaydet: karnaval<br>programı açıklamada",
+   500
+  ],
+  [
+   6,
+   "💌 Kostümü birlikte<br>seçeceğin kişiye gönder",
+   500
+  ],
+  [
+   7,
+   "✈️ Her gün 12:00'de Ankara<br>çıkışlı fırsat için takip et",
+   500
+  ]
+ ]
+}

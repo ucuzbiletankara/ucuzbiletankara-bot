@@ -1,0 +1,130 @@
+{
+ "ad": "munih",
+ "zemin": "s_sato2.jpg",
+ "c": [
+  0.4,
+  0.5
+ ],
+ "bilet": {
+  "kod1": "ESB",
+  "sehir1": "ANKARA",
+  "kod2": "MUC",
+  "sehir2": "MÜNİH",
+  "gidis": "3 MAR 08:40",
+  "donus": "7 MAR 11:10",
+  "hava": "SUNEXPRESS XQ 714",
+  "fiyat": "9.125",
+  "damga": "ŞATO ROTASI",
+  "barkod": "UCUZBILETANKARA",
+  "alt": "3 – 7 MART 2027",
+  "muhur": "AKTARMASIZ"
+ },
+ "sahneler": [
+  {
+   "tip": "pan",
+   "f": "s_tren.jpg",
+   "c": [
+    0.66,
+    0.74
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "s_kapi2.jpg",
+   "c": [
+    0.26,
+    0.46
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "s_han.jpg",
+   "c": [
+    0.32,
+    0.62
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "s_kopru2.jpg",
+   "c": [
+    0.38,
+    0.52
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "s_salon.jpg",
+   "c": [
+    0.36,
+    0.62
+   ]
+  },
+  {
+   "tip": "pan",
+   "f": "s_peynir.jpg",
+   "c": [
+    0.44,
+    0.52
+   ]
+  },
+  {
+   "tip": "vid",
+   "f": "102999.mp4",
+   "ss": 3,
+   "x": 0.27,
+   "gr": "eq=saturation=1.05:contrast=1.03,"
+  }
+ ],
+ "yazi": [
+  [
+   "✨ Disney'in ilham aldığı şato",
+   "Neuschwanstein, Almanya"
+  ],
+  [
+   "🚆 Nasıl gidilir?",
+   "Münih'ten trenle 2 saat + otobüs 10 dk"
+  ],
+  [
+   "🎟️ Bilet nasıl alınır?",
+   "Online al: 21 €, çabuk tükeniyor"
+  ],
+  [
+   "🛏️ Nerede kalınır?",
+   "Füssen'de kal, sabah ilk sen gir"
+  ],
+  [
+   "📸 En iyi kare bu köprüden",
+   "Marienbrücke, buzlanınca kapanıyor"
+  ],
+  [
+   "👑 İçinde fotoğraf yasak",
+   "Taht Salonu, 1890'lardan bir baskı"
+  ],
+  [
+   "🧀 Ne yenir?",
+   "Kässpatzen: peynirli, soğanlı makarna"
+  ],
+  [
+   "❄️ Kar yağarsa böyle",
+   "Mart başında şansın var"
+  ]
+ ],
+ "orta": [
+  [
+   2,
+   "📌 Kaydet: adım adım<br>plan açıklamada",
+   500
+  ],
+  [
+   4,
+   "💌 Şatoya birlikte<br>gideceğin kişiye gönder",
+   500
+  ],
+  [
+   7,
+   "✈️ Her gün 12:00'de Ankara<br>çıkışlı fırsat için takip et",
+   500
+  ]
+ ]
+}

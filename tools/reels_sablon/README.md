@@ -9,3 +9,7 @@
 - Yeni ses efekti: `klip_topla.yml` arac=ses_ara (Openverse/Freesound + Commons).
 
 - Son kullanım: Hallstatt (28 Ara 2026). Tek konu biçimi: etiketin üst satırı soru (Nasıl gidilir? Nerede kalınır? Ne yenir? Ne yapılır?), alt satırı cevap. Kırmızı damga metni artık istenen uzunlukta olabilir (bilet.py boşlukları kırpar).
+
+## Hızlı kurulum (27 Ara 2026 akşamı)
+- `proje.py KLASOR [bilet | sahne:1,4 | hepsi]`: tek `ayar.json` dosyasından (bilet, zemin fotoğrafı, 7 sahne, etiketler, orta yazılar, konfeti) videoyu kurar. Örnekler: `ayar_koln.json`, `ayar_munih.json`. Betikler /home/claude/hal klasöründen kopyalanır.
+- `cf.sh "ESB-XXX:g:d;..."`: canlı fiyatı çalıştırıp sonucu yazdırır. `kt.sh mod girdi arac hedef`: klip aramayı çalıştırıp /tmp/hedef'e indirir. `sheetc.py`: serbest_ara sonucundan numaralı önizleme.
