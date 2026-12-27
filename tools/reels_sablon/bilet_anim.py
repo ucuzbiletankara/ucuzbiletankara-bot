@@ -2,9 +2,9 @@
 python3 bilet_anim.py cikti.mp4 [kare_no kare_no ...]  -> kare verilirse sadece JPG önizleme"""
 import cv2, numpy as np, subprocess, sys, math
 W,H,FPS=1080,1920,30
-T_BILET=4.2; T_SAHNE=3.15; N=round((T_BILET+T_SAHNE)*FPS)
-VUR=27          # damganın kağıda değdiği kare (0,9 sn)
-CIK0,CIK1=108,128   # biletin çıkışı
+T_BILET=4.6; T_SAHNE=3.15; N=round((T_BILET+T_SAHNE)*FPS)
+VUR=26; VUR2=49     # damgaların kağıda değdiği kareler (ses.py de bunları okur)
+CIK0,CIK1=120,140   # biletin çıkışı
 rng=np.random.default_rng(7)
 # --- arka plan: Kaneo, yükseklik ekrana oturur, yatay kayar
 im=cv2.imread('src/kaneo.jpg'); h,w=im.shape[:2]; bg=cv2.resize(im,(round(w*H/h),H),interpolation=cv2.INTER_AREA); BW=bg.shape[1]
@@ -32,16 +32,18 @@ kat=TH*.505; d=(yy-kat); k*= (1-.055*np.exp(-(d-3)**2/18)+.05*np.exp(-(d+3)**2/1
 ink=k.mean(2)<110; k[ink]+= (np.clip(rng.normal(8,10,ink.sum()),0,40))[:,None]     # baskı hafif solgun
 kenar=cv2.erode(alfa,np.ones((5,5),np.uint8)); k[(alfa>0)&(kenar==0)]*=.93
 TEMIZ=np.clip(k,0,255).astype(np.uint8)
-# --- damga mürekkebi (çarpma karışımı)
-dm=oku('bilet/damga.png',640); da=dm[...,3].astype(np.float32)/255
-lek=cv2.GaussianBlur(rng.normal(0,1,da.shape).astype(np.float32),(0,0),2.2); lek/=lek.std(); da*=np.clip(1.02-.16*np.maximum(lek-.5,0)*2,.35,1)
-DR=np.float32([43,33,198])   # BGR kırmızı
-def damgala(olcek,opak):
-    M=cv2.getRotationMatrix2D((da.shape[1]/2,da.shape[0]/2),11,olcek); cx,cy=672,TH*.532; M[0,2]+=cx-da.shape[1]/2; M[1,2]+=cy-da.shape[0]/2
-    a=cv2.warpAffine(da,M,(TW,TH),flags=cv2.INTER_LINEAR)*opak; a=(a*(alfa/255.))[...,None]
-    o=TEMIZ.astype(np.float32); m=o*(DR/255.)*.55+DR*.45
-    return np.clip(o*(1-a)+m*a,0,255).astype(np.uint8)
-DAMGALI=damgala(1,.93)
+# --- damga mürekkebi (çarpma karışımı): (dosya, genişlik, merkez x, merkez y, açı, BGR)
+class Damga:
+    def __init__(d,dosya,w,cx,cy,aci,renk):
+        m=oku(dosya,w); d.a=m[...,3].astype(np.float32)/255; d.cx,d.cy,d.aci,d.renk=cx,cy,aci,np.float32(renk)
+        lek=cv2.GaussianBlur(rng.normal(0,1,d.a.shape).astype(np.float32),(0,0),2.2); lek/=lek.std(); d.a*=np.clip(1.02-.16*np.maximum(lek-.5,0)*2,.35,1)
+    def mat(d,o=1):
+        h,w=d.a.shape; M=cv2.getRotationMatrix2D((w/2,h/2),d.aci,o); M[0,2]+=d.cx-w/2; M[1,2]+=d.cy-h/2; return M
+    def bas(d,yuz,opak=.93):
+        a=cv2.warpAffine(d.a,d.mat(),(TW,TH),flags=cv2.INTER_LINEAR)*opak; a=(a*(alfa/255.))[...,None]; o=yuz.astype(np.float32); m=o*(d.renk/255.)*.55+d.renk*.45
+        return np.clip(o*(1-a)+m*a*np.clip(o.mean(2,keepdims=True)/90,.35,1)+0,0,255).astype(np.uint8)
+D1=Damga('bilet/damga.png',640,690,1043,11,(43,33,198)); D2=Damga('bilet/muhur.png',452,264,338,-13,(176,76,24))
+YUZ1=D1.bas(TEMIZ); YUZ2=D2.bas(YUZ1)
 # --- 3B duruş
 def durus(cx,cy,s,rz,rx,ry):
     f=2600.; P=np.float32([[-TW/2,-TH/2,0],[TW/2,-TH/2,0],[TW/2,TH/2,0],[-TW/2,TH/2,0]])*s
@@ -61,30 +63,32 @@ def koy(fr,yuz,q,golge=1.):
     return cv2.add(cv2.multiply(fr,255-A,scale=1/255.),cv2.multiply(c,A,scale=1/255.))
 ease=lambda u:1-(1-u)**3
 def parlak(yuz,i):
-    u=(i-46)/34
+    u=(i-66)/34
     if not 0<u<1: return yuz
     x0=-300+u*(TW+900); m=np.exp(-((xx+yy*.45-x0)/95)**2)*34; return cv2.add(yuz,cv2.merge([m.astype(np.uint8)]*3))
 def kare(i):
     odak=0. if i<CIK0-4 else min(1,(i-CIK0+4)/26.); odak=odak*odak*(3-2*odak)
     fr=arka(i,odak)
     if i>=CIK1: return fr
-    s0=.845; t=i/FPS
-    a=ease(min(1,i/12)); s=s0*(1.075-.075*a); rz=-3.2+(-2.2)*(1-a)+.5*math.sin(t*1.7); rx=5+1.6*math.sin(t*1.3+1); ry=-7+2.6*math.sin(t*1.1); cx=540; cy=915+30*(1-a)+5*math.sin(t*1.9)
+    s0=.80; t=i/FPS
+    a=ease(min(1,i/12)); s=s0*(1.075-.075*a); rz=-3.2+(-2.2)*(1-a)+.5*math.sin(t*1.7); rx=5+1.6*math.sin(t*1.3+1); ry=-7+2.6*math.sin(t*1.1); cx=540; cy=905+26*(1-a)+5*math.sin(t*1.9)
     dx=dy=0
-    if i>=VUR:
-        j=i-VUR; e=math.exp(-j/3.2); s*=1-.035*e*math.cos(j*1.1); dy=16*e*math.cos(j*1.5); dx=9*e*math.sin(j*2.1); rx+=5*e
+    for v0,yon in ((VUR,1),(VUR2,-1)):
+        if i>=v0:
+            j=i-v0; e=math.exp(-j/3.2); s*=1-.035*e*math.cos(j*1.1); dy+=16*e*math.cos(j*1.5); dx+=9*yon*e*math.sin(j*2.1); rx+=5*yon*e; ry+=-3*(yon<0)*e
     if i>=CIK0:
         u=(i-CIK0)/(CIK1-CIK0); v=u*u*(1.9*u-.9) if False else u**2.2*1.0-.12*math.sin(math.pi*min(u*2,1))*(u<.5)
         cy-=2150*v; cx+=260*v; rz+=24*v; rx+=30*v; s*=1-.12*v
-    yuz=TEMIZ if i<VUR else DAMGALI
+    yuz=TEMIZ if i<VUR else (YUZ1 if i<VUR2 else YUZ2)
     yuz=parlak(yuz,i)
     q=durus(cx+dx,cy+dy,s,rz,rx,ry); fr=koy(fr,yuz,q)
     # inen damga (kağıda değmeden önce, büyükten küçüğe)
-    if VUR-6<=i<VUR:
-        u=(i-(VUR-6))/6; o=2.5-1.5*u**1.6; M=cv2.getPerspectiveTransform(KOSE,q); R=cv2.getRotationMatrix2D((da.shape[1]/2,da.shape[0]/2),11,o); R[0,2]+=672-da.shape[1]/2; R[1,2]+=TH*.532-da.shape[0]/2
-        MM=M@np.vstack([R,[0,0,1]]); a=cv2.warpPerspective((da*255).astype(np.uint8),MM,(W,H)); a=cv2.GaussianBlur(a,(0,0),1+7*(1-u)); a=cv2.convertScaleAbs(a,alpha=.35+.6*u); A=cv2.merge([a]*3)
-        fr=cv2.add(cv2.multiply(fr,255-A,scale=1/255.),cv2.multiply(np.full_like(fr,(43,33,198)),A,scale=1/255.))
-    if VUR<=i<VUR+3: fr=cv2.convertScaleAbs(fr,alpha=1+.10*(1-(i-VUR)/3))
+    for v0,d in ((VUR,D1),(VUR2,D2)):
+        if v0-6<=i<v0:
+            u=(i-(v0-6))/6; o=2.5-1.5*u**1.6; M=cv2.getPerspectiveTransform(KOSE,q); MM=M@np.vstack([d.mat(o),[0,0,1]])
+            a=cv2.warpPerspective((d.a*255).astype(np.uint8),MM,(W,H)); a=cv2.GaussianBlur(a,(0,0),1+7*(1-u)); a=cv2.convertScaleAbs(a,alpha=.35+.6*u); A=cv2.merge([a]*3)
+            fr=cv2.add(cv2.multiply(fr,255-A,scale=1/255.),cv2.multiply(np.full_like(fr,tuple(int(c) for c in d.renk)),A,scale=1/255.))
+        if v0<=i<v0+3: fr=cv2.convertScaleAbs(fr,alpha=1+.10*(1-(i-v0)/3))
     return fr
 if __name__=='__main__':
     out=sys.argv[1]

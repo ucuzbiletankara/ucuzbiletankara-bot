@@ -3,74 +3,74 @@
   "kind": "label",
   "text": "<span style=\"font-size:64px\">📸 Bu manzara vizesiz</span>",
   "sub": "Kaneo Kilisesi, Ohri Gölü",
-  "t0": 4.3333,
-  "t1": 7.3333
+  "t0": 4.7333,
+  "t1": 7.7333
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🌊 Burası deniz değil, göl</span>",
   "sub": "Ohri, dünyanın en eski göllerinden",
-  "t0": 7.3333,
-  "t1": 10.5
+  "t0": 7.7333,
+  "t1": 10.9
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🏖️ Göl kenarında yüz</span>",
   "sub": "Ohri'de yaz, deniz tatili gibi",
-  "t0": 10.5,
-  "t1": 13.6333
+  "t0": 10.9,
+  "t1": 14.0333
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🦚 Tavus kuşlarıyla tanış</span>",
   "sub": "Sveti Naum Manastırı, Ohri",
-  "t0": 13.6333,
-  "t1": 16.7667
+  "t0": 14.0333,
+  "t1": 17.1667
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🛶 Kanyonda kanoya bin</span>",
   "sub": "Matka Kanyonu, Üsküp'e 17 km",
-  "t0": 16.7667,
-  "t1": 19.9333
+  "t0": 17.1667,
+  "t1": 20.3333
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🐎 Dev heykelin altında buluş</span>",
   "sub": "Üsküp Meydanı",
-  "t0": 19.9333,
-  "t1": 23.1,
+  "t0": 20.3333,
+  "t1": 23.5,
   "top": 640
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🌉 Osmanlı köprüsünden geç</span>",
   "sub": "Taş Köprü, Türk Çarşısı'na çıkar",
-  "t0": 23.1,
-  "t1": 26.2333
+  "t0": 23.5,
+  "t1": 26.6333
  },
  {
   "kind": "label",
   "text": "<span style=\"font-size:64px\">🍮 Trileçeyi burada ye</span>",
   "sub": "Balkanların sütlü tatlısı",
-  "t0": 26.2333,
-  "t1": 29.3667
+  "t0": 26.6333,
+  "t1": 29.7667
  },
  {
-  "t0": 14.0333,
-  "t1": 16.5333,
+  "t0": 14.4333,
+  "t1": 16.9333,
   "kind": "center",
   "text": "<span style=\"font-size:62px\">💌 Ohri'ye birlikte<br>gideceğin kişiye gönder</span>"
  },
  {
-  "t0": 17.2667,
-  "t1": 19.7333,
+  "t0": 17.6667,
+  "t1": 20.1333,
   "kind": "center",
   "text": "<span style=\"font-size:62px\">📌 Kaydet: tüm rota<br>açıklamada</span>"
  },
  {
-  "t0": 26.5667,
-  "t1": 29.3667,
+  "t0": 26.9667,
+  "t1": 29.7667,
   "kind": "center",
   "text": "<span style=\"font-size:62px\">✈️ Her gün 12:00'de Ankara<br>çıkışlı fırsat için takip et</span>"
  }

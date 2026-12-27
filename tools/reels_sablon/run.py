@@ -30,7 +30,7 @@ def pop(im,s):
     x0,y0,x1,y1=im.getbbox(); c=im.crop((x0,y0,x1,y1)); c=c.resize((max(1,round(c.width*s)),max(1,round(c.height*s))),Image.LANCZOS)
     o=Image.new('RGBA',im.size); cx,cy=(x0+x1)//2,(y0+y1)//2; o.paste(c,(cx-c.width//2,cy-c.height//2)); return o
 dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(B/'edit.mp4')])); N=round(dur*FPS)
-LOGO0=128  # bilet ekrandayken logo yok (biletin üstünde var)
+LOGO0=140  # bilet ekrandayken logo yok (biletin üstünde var)
 cache={}; prev=None; runs=[]
 for f in range(N):
     key=[('logo',0)] if f>=LOGO0 else [('bos',0)]

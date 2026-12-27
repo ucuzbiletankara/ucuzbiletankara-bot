@@ -32,7 +32,7 @@ def pan(out,f,d,c0,c1,konfeti=False):
         p.stdin.write(fr.tobytes())
     p.stdin.close(); assert p.wait()==0; print(out)
 
-def sabit(out,f,d,s0=1.06,s1=1.0):
+def sabit(out,f,d,s0=1.07,s1=1.012):
     """Dikey fotoğraf: çok hafif uzaklaşma, büyütme yok (kaynak genişliği yeterli olmalı)"""
     im=cv2.imread(SRC+f); h,w=im.shape[:2]; assert w/s0>=W, 'büyütme olur'; n=round(d*FPS)
     p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,'+GR+'setsar=1,format=yuv420p',*ENC,out],stdin=subprocess.PIPE)
