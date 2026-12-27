@@ -1,22 +1,7 @@
 {
  "kontrol": "26 Aralık",
- "ust": "8.000",
+ "ust": "7.000",
  "sehir": [
-  {
-   "ad": "Bakü",
-   "bayrak": "🇦🇿",
-   "kod": "GYD",
-   "img": "fr/bak_full.jpg",
-   "pos": "30% 0",
-   "ph": 1130,
-   "tarih": "19–26 Şubat",
-   "gece": 7,
-   "hava": "AJet",
-   "fiyat": "7.968",
-   "alt": "Hiç sönmeyen ateşi gör: Yanardağ 🔥",
-   "vize": "Vizesiz, kimlikle gidilir",
-   "serbest": 1
-  },
   {
    "ad": "Bükreş",
    "bayrak": "🇷🇴",

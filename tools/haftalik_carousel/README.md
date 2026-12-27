@@ -9,3 +9,5 @@
 
 Kareler (kullanıcının Pexels klipleri): otp2 = 15833606 sn 3 (Peleş, kapak) · otp1 = 19840174 sn 3 (Romen Atheneumu) · vie2 = 9453399 sn 3 (Gloriette) ·
 ssh1 = 16117127 sn 4 · cgn1 = 16544915 sn 2 · bud2 = 16296417 sn 2 · bak_full = Commons "Gobustan and Absheron - GobustanAbsheron8379.jpg" (lumoplank, CC0; `data/ids_gyd_yanardag.json`, 2400 px'e küçültülür).
+
+**27 Ara 2026:** Bakü çıkarıldı (İran savaşı sürüyor, Azerbaycan hava sahası kapanabilir; ABD uyarısı 3. seviye). Kapak: "7.000 TL'nin altına 5 şehir". Savaş bitene kadar Bakü ne reels'te ne carousel'de önerilir.
