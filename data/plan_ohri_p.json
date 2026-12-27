@@ -1,0 +1,25 @@
+[
+ {
+  "key": "ohri",
+  "qs": [
+   "ohrid",
+   "lake ohrid",
+   "ohrid macedonia",
+   "skopje",
+   "macedonia",
+   "matka canyon",
+   "ohrid lake drone",
+   "kaneo"
+  ],
+  "must": [
+   "ohrid",
+   "macedonia",
+   "skopje",
+   "matka",
+   "kaneo",
+   "mazedonien",
+   "makedon"
+  ],
+  "n": 60
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "key": "ohri",
+  "tur": "foto",
+  "qs": [
+   "Saint John Kaneo Ohrid",
+   "Lake Ohrid summer beach",
+   "Ohrid old town",
+   "Saint Naum springs Ohrid boat"
+  ],
+  "n": 60
+ },
+ {
+  "key": "uskup",
+  "tur": "foto",
+  "qs": [
+   "Skopje Old Bazaar",
+   "Stone Bridge Skopje night",
+   "Matka Canyon kayak",
+   "Vrelo cave Matka"
+  ],
+  "n": 60
+ },
+ {
+  "key": "yemek",
+  "tur": "foto",
+  "qs": [
+   "Tavče gravče",
+   "Trileče cake",
+   "Kebapi Skopje"
+  ],
+  "n": 40
+ }
+]
