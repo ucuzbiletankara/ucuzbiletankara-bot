@@ -58,8 +58,13 @@ def main(mode, inp, out):
     else:
         for x in data:
             ext = x["url"].split("?")[0].rsplit(".", 1)[-1].lower()
-            r = S.get(x["url"], stream=True, timeout=600)
-            print(x["slug"], r.status_code)
+            for deneme in range(6):   # Commons yoğunlukta 429 döner: istenen süre kadar bekle, sonra yeniden dene
+                r = S.get(x["url"], stream=True, timeout=600)
+                print(x["slug"], r.status_code)
+                if r.ok: break
+                time.sleep(min(int(r.headers.get("retry-after") or 0) or 15 * (deneme + 1), 120))
+            if not r.ok: continue
+            time.sleep(2)
             with open(out / "clips" / f"{x['slug']}.{ext}", "wb") as fh:
                 for ch in r.iter_content(1 << 20): fh.write(ch)
 
