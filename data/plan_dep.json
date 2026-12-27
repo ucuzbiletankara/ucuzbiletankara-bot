@@ -1,0 +1,65 @@
+[
+ {
+  "key": "karnaval",
+  "qs": [
+   "cologne carnival",
+   "koeln karneval",
+   "rosenmontag",
+   "cologne parade",
+   "carnival germany parade"
+  ],
+  "must": [
+   "cologne",
+   "köln",
+   "koeln",
+   "rosenmontag"
+  ],
+  "n": 25
+ },
+ {
+  "key": "koln",
+  "qs": [
+   "cologne cathedral",
+   "cologne germany"
+  ],
+  "must": [
+   "cologne",
+   "köln",
+   "koeln"
+  ],
+  "n": 20
+ },
+ {
+  "key": "sato",
+  "qs": [
+   "neuschwanstein",
+   "neuschwanstein castle winter",
+   "hohenschwangau",
+   "fussen bavaria",
+   "alpsee"
+  ],
+  "must": [
+   "neuschwanstein",
+   "hohenschwangau",
+   "füssen",
+   "fussen",
+   "alpsee",
+   "marienbr"
+  ],
+  "n": 40
+ },
+ {
+  "key": "munih",
+  "qs": [
+   "munich",
+   "munich marienplatz",
+   "munich viktualienmarkt"
+  ],
+  "must": [
+   "munich",
+   "münchen",
+   "muenchen"
+  ],
+  "n": 25
+ }
+]
