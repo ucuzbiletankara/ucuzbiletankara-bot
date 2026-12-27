@@ -1,0 +1,85 @@
+{
+ "ad": "munih",
+ "vizesiz": false,
+ "bilet": {
+  "kod1": "ESB",
+  "sehir1": "ANKARA",
+  "kod2": "MUC",
+  "sehir2": "MÜNİH",
+  "gidis": "3 MAR 08:40",
+  "donus": "7 MAR 11:10",
+  "hava": "SUNEXPRESS XQ 714",
+  "fiyat": "9.125",
+  "damga": "VİZESİZ",
+  "barkod": "UCUZBILETANKARA",
+  "alt": "3 – 7 MART 2027",
+  "muhur": "AKTARMASIZ"
+ },
+ "sahneler": [
+  {
+   "f": "102999.mp4",
+   "ss": 0.5,
+   "x": 0.27,
+   "d": 4.4,
+   "gr": "eq=saturation=1.05:contrast=1.04,",
+   "punto": 64,
+   "baslik": "🏰 Disney'in ilham aldığı şato",
+   "satir": [
+    "Neuschwanstein, Almanya",
+    "Münih'ten *nasıl gidilir?*"
+   ]
+  },
+  {
+   "f": "127797.mp4",
+   "ss": 2,
+   "x": 0.55,
+   "d": 5.6,
+   "gr": "eq=saturation=1.35:contrast=1.08:gamma=1.12,",
+   "baslik": "🚆 Trenle: ~2,5 saat",
+   "satir": [
+    "Münih → Füssen: 2 saat tren",
+    "Sonra 73 ya da 78 otobüsü, 10 dk",
+    "Bayern-Ticket: *35 €*, 2 kişi *47 €*"
+   ]
+  },
+  {
+   "f": "114600.mp4",
+   "ss": 6.6,
+   "x": 0.62,
+   "d": 5.6,
+   "gr": "eq=saturation=1.3:contrast=1.05:gamma=1.12,",
+   "baslik": "🚗 Arabayla: ~2 saat",
+   "satir": [
+    "Otopark 6 saate kadar *12 €*",
+    "Sonra saati 1 €, en çok *16 €*",
+    "Şatonun önüne araç çıkmıyor"
+   ]
+  },
+  {
+   "f": "299717.mp4",
+   "ss": 2,
+   "x": 0.62,
+   "d": 5.4,
+   "gr": "colorbalance=gm=-.04:gh=-.04,eq=saturation=1.3:contrast=1.12:gamma=1.08,",
+   "baslik": "🎟️ Şato bileti: 21 €",
+   "satir": [
+    "18 yaş altı *ücretsiz*",
+    "Online al, çabuk tükeniyor",
+    "Mart başında 10:00–16:00 açık"
+   ]
+  },
+  {
+   "f": "278381.mp4",
+   "ss": 0,
+   "x": 0.26,
+   "d": 5.0,
+   "gr": "eq=saturation=1.3:contrast=1.05:gamma=1.45,",
+   "baslik": "🚶 Köyden şatoya çıkış",
+   "satir": [
+    "Yürüyerek 30–40 dakika",
+    "Servis *3,50 €*, at arabası *8 €*",
+    "📌 Kaydet, plan açıklamada"
+   ]
+  }
+ ]
+}
