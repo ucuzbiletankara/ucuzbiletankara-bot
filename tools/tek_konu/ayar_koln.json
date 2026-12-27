@@ -1,0 +1,138 @@
+{
+ "ad": "koln",
+ "vizesiz": false,
+ "bilet": {
+  "kod1": "ESB",
+  "sehir1": "ANKARA",
+  "kod2": "CGN",
+  "sehir2": "KÖLN",
+  "gidis": "7 ŞUB 13:50",
+  "donus": "12 ŞUB 16:45",
+  "hava": "AJET VF 517",
+  "fiyat": "6.420",
+  "damga": "VİZESİZ",
+  "barkod": "UCUZBILETANKARA",
+  "alt": "7 – 12 ŞUBAT 2027",
+  "muhur": "AKTARMASIZ"
+ },
+ "sahneler": [
+  {
+   "f": "karnaval.mp4",
+   "dusuk": true,
+   "gr": "eq=saturation=1.3:contrast=1.07:gamma=1.0,",
+   "kesit": [
+    [
+     23.8,
+     2.4
+    ],
+    [
+     43.0,
+     2.0
+    ]
+   ],
+   "d": 4.4,
+   "baslik": "🎉 Köln Karnavalı",
+   "satir": [
+    "*4–9 Şubat 2027*",
+    "Bütün şehir kostümle sokakta"
+   ],
+   "konfeti": true,
+   "zemin_ss": 30.4,
+   "punto": 80
+  },
+  {
+   "f": "karnaval.mp4",
+   "dusuk": true,
+   "gr": "eq=saturation=1.3:contrast=1.07:gamma=1.0,",
+   "kesit": [
+    [
+     45.5,
+     2.8
+    ],
+    [
+     0.0,
+     2.6
+    ]
+   ],
+   "d": 5.4,
+   "baslik": "🎊 Büyük geçit: 8 Şubat",
+   "satir": [
+    "Pazartesi, saat *10:00*",
+    "12.000 kişi, 160'tan fazla araba"
+   ],
+   "konfeti": false
+  },
+  {
+   "f": "karnaval.mp4",
+   "dusuk": true,
+   "gr": "eq=saturation=1.3:contrast=1.07:gamma=1.0,",
+   "kesit": [
+    [
+     4.4,
+     5.4
+    ]
+   ],
+   "d": 5.4,
+   "baslik": "📍 Nereden izlenir?",
+   "satir": [
+    "Yol kenarından *ücretsiz*",
+    "8,5 km boyunca şehri geçiyor",
+    "Ön sıra için sabah erken git"
+   ],
+   "konfeti": false
+  },
+  {
+   "f": "karnaval.mp4",
+   "dusuk": true,
+   "gr": "eq=saturation=1.3:contrast=1.07:gamma=1.0,",
+   "kesit": [
+    [
+     75.2,
+     1.0
+    ],
+    [
+     38.2,
+     2.2
+    ],
+    [
+     90.2,
+     2.2
+    ]
+   ],
+   "d": 5.4,
+   "baslik": "🍬 \"Kamelle!\" diye bağır",
+   "satir": [
+    "Arabalardan *300 ton* şeker atılıyor",
+    "Yanına bez çanta al"
+   ],
+   "konfeti": true
+  },
+  {
+   "f": "karnaval.mp4",
+   "dusuk": true,
+   "gr": "eq=saturation=1.3:contrast=1.07:gamma=1.0,",
+   "kesit": [
+    [
+     98.0,
+     2.1
+    ],
+    [
+     122.0,
+     1.7
+    ],
+    [
+     139.0,
+     1.6
+    ]
+   ],
+   "d": 5.4,
+   "baslik": "🚆 Havalimanından şehre",
+   "satir": [
+    "S19 treni: *14 dakika*, *4 €*",
+    "20 dakikada bir kalkıyor",
+    "📌 Kaydet, program açıklamada"
+   ],
+   "konfeti": false
+  }
+ ]
+}

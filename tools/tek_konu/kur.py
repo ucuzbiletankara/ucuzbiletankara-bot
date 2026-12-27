@@ -10,12 +10,22 @@ CIK0=118 if VIZ else 104; CIK1=CIK0+19; PR0=CIK0+9; PRN=84; S0=PR0+PRN-10   # PR
 CH='/usr/bin/google-chrome'; F=Path('/home/claude/car/font'); u=lambda n:(F/n).as_uri()
 sh=lambda *a,**k:subprocess.run([str(x) for x in a],check=True,**k)
 ENC=['-an','-r','30','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p']
-def vid(o,f,ss,d,x=None,gr=''):
+def vid(o,f,ss,d,x=None,gr='',dusuk=False):
     assert str(f).endswith('.mp4'),'fotoğraf yasak'
     w,h=map(int,subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',f'src/{f}']).decode().strip().strip(',').split(',')[:2])
-    assert h>=1920 and (w>=1080), f'{f} yeterince net değil: {w}x{h}'
+    assert dusuk or (h>=1920 and w>=1080), f'{f} yeterince net değil: {w}x{h}'   # dusuk: yalnızca kullanıcının kendi gönderdiği klip
+    if dusuk: gr='unsharp=5:5:0.75:3:3:0.3,'+gr
     c=f"crop=ih*9/16:ih:(iw-ih*9/16)*{x}:0," if x is not None else ''
-    sh('ffmpeg','-v','error','-y','-ss',ss,'-i',f'src/{f}','-t',d,'-vf',f"{c}scale=1080:1920:flags=lanczos,{gr}fps=30,setsar=1,format=yuv420p",*ENC,o,stderr=subprocess.DEVNULL)
+    sh('ffmpeg','-v','error','-y','-ss',ss,'-i',f'src/{f}','-t',d,'-vf',f"{c}{'hqdn3d=1.2:1.2:3:3,' if dusuk else ''}scale=1080:1920:flags=lanczos,{gr}fps=30,setsar=1,format=yuv420p",*ENC,o,stderr=subprocess.DEVNULL)
+def kes(o,x,on=0.):
+    """x['kesit']=[[ss,sn],...]: aynı ya da farklı ([ss,sn,'dosya.mp4']) klipten hızlı kesmeler; on: bilet/reklam altında akacak ek süre"""
+    K=[list(k) for k in (x['kesit'] if 'kesit' in x else [[x['ss'],x['d']]])]; assert abs(sum(k[1] for k in K)-x['d'])<.02,(x['baslik'],sum(k[1] for k in K))
+    if on: K=[[x.get('zemin_ss',max(K[0][0]-on,0)),on]]+K if 'kesit' in x else [[K[0][0],K[0][1]+on]]
+    P=[]
+    for i,k in enumerate(K):
+        p=o.replace('.mp4',f'_{i}.mp4'); vid(p,k[2] if len(k)>2 else x['f'],k[0],round(k[1]*FPS)/FPS,x.get('x'),x.get('gr',''),x.get('dusuk',False)); P.append(p)
+    if len(P)==1: os.replace(P[0],o); return
+    open(o+'.txt','w').write(''.join(f"file '{os.path.basename(p)}'\n" for p in P)); sh('ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',o+'.txt','-c','copy',o,stderr=subprocess.DEVNULL)
 def oku(o):
     p=subprocess.Popen(['ffmpeg','-v','error','-i',o,'-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
     while True:
@@ -47,6 +57,15 @@ class Kat:   # kırpılmış katman, ölçekle/kaydırarak bindirme
 POP=[.55,.8,.98,1.07,1.04,1.01]
 pop=lambda j:POP[j] if j<len(POP) else 1.
 ez=lambda v:1-(1-min(max(v,0),1))**3
+class Konfeti:
+    C=[(51,197,255),(60,60,235),(235,160,40),(90,200,80),(200,80,220),(255,255,255)]
+    def __init__(s,n=80,seed=3):
+        r=np.random.default_rng(seed); s.x=r.uniform(0,W,n); s.y=r.uniform(-1700,-40,n); s.v=r.uniform(620,1050,n); s.a=r.uniform(20,70,n); s.p=r.uniform(0,6.28,n); s.w=r.uniform(5,11,n); s.sz=r.uniform(13,24,n); s.c=r.integers(0,len(s.C),n)
+    def draw(s,im,t):
+        for i in range(len(s.x)):
+            y=s.y[i]+s.v[i]*t
+            if not -40<y<H+40: continue
+            x=s.x[i]+s.a[i]*np.sin(s.p[i]+2.2*t); k=abs(np.cos(s.p[i]+s.w[i]*t))*.85+.15; b=cv2.boxPoints(((x,y),(s.sz[i],s.sz[i]*1.7*k),np.degrees(s.p[i]+1.5*t))); cv2.fillPoly(im,[np.round(b*16).astype(np.int32)],s.C[s.c[i]],cv2.LINE_AA,4)
 # ---------- yazılar
 def yazilar():
     isler=[]; Y=[]; t=0
@@ -92,7 +111,7 @@ def reklam(K,fr,j):
 def main():
     json.dump({**A['bilet'],'vizesiz':VIZ},open('bilet.json','w'),ensure_ascii=False,indent=1); sh('cp',T/'bilet.py','.'); sh('python3','bilet.py',stderr=subprocess.DEVNULL)
     h=A['sahneler'][0]; TOP=S0/FPS
-    vid('seg/hero.mp4',h['f'],h['ss'],TOP+h['d'],h.get('x'),h.get('gr',''))
+    kes('seg/hero.mp4',h,TOP)
     s=open(T/'bilet_anim.py').read(); a,b=s.index('# --- arka plan'),s.index('# --- kağıt'); s=s[:a]+s[b:s.index("if __name__=='__main__':")]
     s=re.sub(r'^VUR=.*$',f'VUR={VUR}; VUR2={VUR2}',s,flags=re.M); s=re.sub(r'^CIK0,CIK1=.*$',f'CIK0,CIK1={CIK0},{CIK1}',s,flags=re.M)
     s=re.sub(r"^D1=.*$","D1=Damga('bilet/muhur.png',452,264,338,-13,(176,76,24)); D2=Damga('bilet/damga.png',440,735,1500,9,(43,33,198))",s,flags=re.M)
@@ -102,6 +121,7 @@ def main():
     L=cek(ri+yi+[logo]); K={k:(L[k] if k=='r_bg' else Kat(L[k])) for k,_ in ri}; K['uc']=L['r_uc'][490:590,490:590]; YK={n:Kat(L[n]) for n,_ in yi}; LG=Kat(L['logo'])
     def bul(f): k=cv2.resize(f,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA); return cv2.convertScaleAbs(cv2.resize(cv2.GaussianBlur(k,(0,0),5.5),(W,H),interpolation=cv2.INTER_CUBIC),alpha=.92)
     top=sum(x['d'] for x in A['sahneler']); N=S0+round(top*FPS)
+    KF={i:Konfeti(seed=3+i) for i,x in enumerate(A['sahneler']) if x.get('konfeti')}
     def kaynak():
         yield from oku('seg/hero.mp4')
         for i,x in enumerate(A['sahneler'][1:],1): yield from oku(f'seg/{i:02d}.mp4')
@@ -110,7 +130,11 @@ def main():
             ZEM['k']=bul(src); fr=g['kare'](i) if i<CIK1 else ZEM['k']
         else: fr=src.copy()
         if i>=S0:
-            LG.koy(fr); t=(i-S0)/FPS
+            t=(i-S0)/FPS; b=0
+            for si,x in enumerate(A['sahneler']):
+                if x.get('konfeti') and b<=t<b+x['d']: KF[si].draw(fr,t-b+.35)
+                b+=x['d']
+            LG.koy(fr)
             for n,a,z in Y:
                 if a<=t<z-1e-6: YK[n].koy(fr,pop(round((t-a)*FPS)))
         if PR0<=i<PR0+PRN: fr=reklam(K,fr,i-PR0)
@@ -120,7 +144,7 @@ def main():
         for i,src in enumerate(oku('seg/hero.mp4')):
             if i in bak: I.append(cv2.resize(kare(i,src),(360,640),interpolation=cv2.INTER_AREA))
         cv2.imwrite('on.jpg',np.vstack([np.hstack(I[:5]),np.hstack(I[5:10])]),[1,88]); return
-    for i,x in enumerate(A['sahneler'][1:],1): vid(f'seg/{i:02d}.mp4',x['f'],x['ss'],x['d'],x.get('x'),x.get('gr',''))
+    for i,x in enumerate(A['sahneler'][1:],1): kes(f'seg/{i:02d}.mp4',x)
     ad=A['ad']; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1','-an','-c:v','libx264','-crf','13','-preset','fast','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',f'{ad}_ham.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
     n=0
     for i,src in enumerate(kaynak()): p.stdin.write(cv2.cvtColor(kare(i,src),cv2.COLOR_BGR2RGB).tobytes()); n+=1

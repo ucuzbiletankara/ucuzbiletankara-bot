@@ -4,3 +4,4 @@ Akış: bilet (~3,8 sn) -> "Her gün Ankara'dan direkt uçuş fırsatı. Kaçır
 - Damga: yalnızca sol üstte AKTARMASIZ; vize gerekmiyorsa (`"vizesiz": true`) sağ altta VİZESİZ. Başka damga yok.
 - Her video tek içerik: süre, ulaşım ücreti, otopark ücreti/saati, giriş bileti. Satırlar sırayla gelir, `*yıldız*` arası sarı yazılır.
 - `python3 kur.py KLASOR on` önizleme (on.jpg), `hepsi` tam kurulum (Instagram 1080p + YouTube 4K + v.jpg).
+- Hareketli sahne: `"kesit": [[başlangıç, süre], ...]` ile bir sahnede 2-3 hızlı kesme; `"konfeti": true`; `"dusuk": true` yalnızca kullanıcının kendi gönderdiği düşük çözünürlüklü klip için. `zemin_ss`: biletin arkasında bulanık akan bölüm.
