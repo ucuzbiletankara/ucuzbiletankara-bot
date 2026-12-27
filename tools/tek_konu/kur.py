@@ -23,7 +23,7 @@ def kes(o,x,on=0.):
     if on: K=[[x.get('zemin_ss',max(K[0][0]-on,0)),on]]+K if 'kesit' in x else [[K[0][0],K[0][1]+on]]
     P=[]
     for i,k in enumerate(K):
-        p=o.replace('.mp4',f'_{i}.mp4'); vid(p,k[2] if len(k)>2 else x['f'],k[0],round(k[1]*FPS)/FPS,x.get('x'),x.get('gr',''),x.get('dusuk',False)); P.append(p)
+        p=o.replace('.mp4',f'_{i}.mp4'); y={**x,'f':k[2] if len(k)>2 else x['f'],**({'x':None,'gr':'','dusuk':False} if len(k)>3 else {}),**(k[3] if len(k)>3 else {})}; vid(p,y['f'],k[0],round(k[1]*FPS)/FPS,y.get('x'),y.get('gr',''),y.get('dusuk',False)); P.append(p)   # k[3]: kesite özel x/gr/dusuk
     if len(P)==1: os.replace(P[0],o); return
     open(o+'.txt','w').write(''.join(f"file '{os.path.basename(p)}'\n" for p in P)); sh('ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',o+'.txt','-c','copy',o,stderr=subprocess.DEVNULL)
 def oku(o):
