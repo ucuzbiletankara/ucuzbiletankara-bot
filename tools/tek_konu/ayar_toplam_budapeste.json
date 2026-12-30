@@ -3,13 +3,13 @@
  "sn": 6,
  "secim": 0,
  "bas_top": 232,
- "tablo_top": 512,
- "satir_h": 136,
+ "tablo_top": 505,
+ "satir_h": 128,
  "bas_sn": 0.7,
- "ara_sn": 0.75,
+ "ara_sn": 0.68,
  "baslik": [
   "1 hafta Budapeşte",
-  "<span class=\"s\">24.400 TL</span>",
+  "<span class=\"s\">26.000 TL</span>",
   "kişi başı yaklaşık toplam · 27 Şubat – 6 Mart"
  ],
  "satirlar": [
@@ -17,6 +17,11 @@
    "✈️ Uçak, gidiş dönüş",
    "Ankara'dan direkt",
    "3.183"
+  ],
+  [
+   "🛂 Yurt dışı çıkış harcı",
+   "2027 tutarı",
+   "1.590"
   ],
   [
    "🏨 Otel, 7 gece",
@@ -45,5 +50,21 @@
    "eq=gamma=1.04:saturation=1.25:contrast=1.06:brightness=-0.05",
    "setpts=2.4*PTS,"
   ]
- ]
+ ],
+ "liste_sn": 6.4,
+ "bilet_sn": 2.9,
+ "bilet": {
+  "kod1": "ESB",
+  "sehir1": "ANKARA",
+  "kod2": "BUD",
+  "sehir2": "BUDAPEŞTE",
+  "gidis": "27 ŞUB 11:00",
+  "donus": "6 MAR",
+  "hava": "WIZZ AIR W6 2488",
+  "fiyat": "3.183",
+  "damga": "VİZESİZ",
+  "barkod": "UCUZBILETANKARA",
+  "alt": "27 ŞUBAT – 6 MART 2027",
+  "muhur": "AKTARMASIZ"
+ }
 }
