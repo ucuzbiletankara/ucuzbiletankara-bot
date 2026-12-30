@@ -1,0 +1,49 @@
+{
+ "ad": "budapeste_toplam",
+ "sn": 6,
+ "secim": 0,
+ "bas_top": 232,
+ "tablo_top": 512,
+ "satir_h": 136,
+ "bas_sn": 0.7,
+ "ara_sn": 0.75,
+ "baslik": [
+  "1 hafta Budapeşte",
+  "<span class=\"s\">24.400 TL</span>",
+  "kişi başı yaklaşık toplam · 27 Şubat – 6 Mart"
+ ],
+ "satirlar": [
+  [
+   "✈️ Uçak, gidiş dönüş",
+   "Ankara'dan direkt",
+   "3.183"
+  ],
+  [
+   "🏨 Otel, 7 gece",
+   "ekonomik 3 yıldız, 2 kişilik odada",
+   "11.000"
+  ],
+  [
+   "🍽️ Yeme içme",
+   "günde ~1.200 TL",
+   "8.500"
+  ],
+  [
+   "🚇 Ulaşım",
+   "aylık kart + havalimanı otobüsü",
+   "1.700"
+  ]
+ ],
+ "alt": [
+  "📌 Kaydet &nbsp;·&nbsp; 💌 Arkadaşına gönder",
+  "Vize ve müze girişleri hariç. Takipte kal ✈️"
+ ],
+ "aday": [
+  [
+   "/mnt/user-data/uploads/6ffef379-14644966_1080_1920_60fps.mp4",
+   1,
+   "eq=gamma=1.18:saturation=1.22:contrast=1.05:brightness=-0.03",
+   ""
+  ]
+ ]
+}
