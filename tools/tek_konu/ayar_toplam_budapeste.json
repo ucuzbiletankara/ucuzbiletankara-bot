@@ -41,9 +41,9 @@
  "aday": [
   [
    "/mnt/user-data/uploads/6ffef379-14644966_1080_1920_60fps.mp4",
-   1,
-   "eq=gamma=1.18:saturation=1.22:contrast=1.05:brightness=-0.03",
-   ""
+   0.2,
+   "eq=gamma=1.04:saturation=1.25:contrast=1.06:brightness=-0.05",
+   "setpts=2.4*PTS,"
   ]
  ]
 }
