@@ -1,0 +1,22 @@
+name: İzlenme verisi (yalnızca okur, şifreli)
+on:
+  workflow_dispatch:
+    inputs:
+      adet: {description: "Son kaç gönderi", default: "30"}
+permissions:
+  contents: write
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests PyYAML cryptography
+      - env: {IG_ACCESS_TOKEN: "${{ secrets.IG_ACCESS_TOKEN }}"}
+        run: python tools/izlenme.py "${{ inputs.adet }}"
+      - env: {TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          cd /tmp/o && git init -q -b izlenme && git config user.name gha && git config user.email gha@users.noreply.github.com
+          git add -A && git commit -q -m izlenme && git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" izlenme
