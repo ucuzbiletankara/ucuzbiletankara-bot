@@ -31,7 +31,7 @@ HAVALİMANINDAN ŞEHRE
 1) Gitmeden BudapestGO uygulamasını indir. Aylık kartı (8.950 forint) uygulamadan pasaport numaranla al.
 2) Yine uygulamadan 100E ek biletini al: 1.000 forint (~150 TL). Yalnızca aylık kartı olana satılıyor. 24 ve 72 saatlik kartlar 100E'de geçmiyor.
 3) Varış katında 2A ile 2B arasındaki duraktan bin. Otobüsün dışındaki kodu uygulamayla okut.
-4) Uygulamayla uğraşmak istemezsen temassız kartını ön kapıdaki okuyucuya bir kez okut: tam bilet 2.500 forint (~380 TL). İkinci kez okutma, yeni bilet alır.
+4) Uygulamayla uğraşmak istemezsen temassız kartını ön kapıdaki okuyucuya bir kez okut: tam bilet 2.500 forint (~380 TL).
 5) Kontrolde aylık kartla birlikte pasaport soruluyor, yanında olsun.
 
 HANGİ HAT NEREYE GİDİYOR
@@ -40,7 +40,7 @@ HANGİ HAT NEREYE GİDİYOR
 🚋 2 numaralı tramvay: Tuna kıyısından Parlamento'ya
 🚋 4 ve 6 numaralı tramvay: Oktogon'dan geçiyor, gece de çalışıyor
 🚌 16 numaralı otobüs: Deák Ferenc tér'den Balıkçı Tabyası'na
-Aylık kart bunların hepsinde geçiyor. Kart almazsan tek biniş 500 forint (~75 TL).
+Aylık kart bunların hepsinde geçiyor.
 
 DÖNÜŞ
 100E, Deák Ferenc tér ve Kálvin tér'den kalkıyor. Gece 30–40 dakikada bir geçiyor, uçağın erkense saatine akşamdan bak.
@@ -81,13 +81,11 @@ Cumartesi: Dönüş
 🛂 VİZE
 • Bordo pasaporta Schengen vizesi gerekiyor
 • Başvuru AS Visa'dan, Ankara ofisi Cinnah Caddesi'nde
-• 90 € harç + 30 € hizmet bedeli
 • Karar süresi 15 takvim günü, randevu beklemesi buna dahil değil. 27 Şubat için ocak başında harekete geç
 
 💡 PARANI KORU
 • Para birimi forint. Kartla öderken "forint" seç, TL ya da euro seçme
 • 1.000 forint yaklaşık 150 TL
-• Turist vergisi oda fiyatının %4'ü, bazı oteller girişte ayrıca alıyor
 
 💬 Sıradaki hangi şehrin toplamını çıkaralım?
 
