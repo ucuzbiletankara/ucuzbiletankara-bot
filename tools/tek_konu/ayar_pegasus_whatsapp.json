@@ -1,0 +1,56 @@
+{
+ "ad": "pegasus_whatsapp",
+ "sn": 10.4,
+ "damga_sn": 1.1,
+ "gecis_sn": 3.7,
+ "ara_sn": 0.9,
+ "tablo_top": 480,
+ "satir_h": 186,
+ "secim": 0,
+ "kod": {
+  "ust": "Bu kod sadece 2 saat çalıştı ⏱️",
+  "buyuk": "%50 indirim",
+  "orta": "Pegasus yurt dışı uçuşları",
+  "kod": "PGSYURTDISI50",
+  "alt": [
+   "29 Aralık · 14.00–16.00",
+   "Ankara uçuşları da dahildi"
+  ]
+ },
+ "adimlar": {
+  "ust": "Sen de mi kaçırdın?",
+  "baslik": "Bir sonrakini yakala",
+  "satir": [
+   [
+    "WhatsApp'ta Pegasus kanalını takip et",
+    "Kod orada paylaşılıyor, bildirimi aç 🔔"
+   ],
+   [
+    "Pegasus uygulamasını indir",
+    "Kod sadece uygulamada geçiyor"
+   ],
+   [
+    "BolBol'a üye ol, ücretsiz",
+    "İndirim sadece üyelere"
+   ]
+  ]
+ },
+ "son": [
+  "Kaydet · Arkadaşına gönder",
+  "Detaylar açıklamada · Takipte kal"
+ ],
+ "aday": [
+  {
+   "klip": "klip/88270.mp4",
+   "ss": 0.5,
+   "x": 0.42,
+   "gr": "eq=gamma=0.72:saturation=0.9"
+  },
+  {
+   "klip": "klip/39159.mp4",
+   "ss": 0.1,
+   "x": 0.45,
+   "gr": "setpts=1.15*PTS,eq=gamma=0.6:saturation=1.35:contrast=1.05"
+  }
+ ]
+}
