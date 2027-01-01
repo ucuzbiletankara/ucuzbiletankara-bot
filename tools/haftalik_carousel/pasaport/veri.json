@@ -1,0 +1,215 @@
+{
+ "kapak": {
+  "ust": "Uçağa binmeden",
+  "sayi": "27.000",
+  "alt": "ödüyorsun",
+  "not": "2027 zamlarıyla ilk kez yurt dışına çıkmanın bedeli<br>10 yıllık pasaport + çıkış harcı + Schengen vizesi",
+  "kaydir": "Sayfaları çevir →"
+ },
+ "sayfalar": [
+  {
+   "baslik": "Pasaport",
+   "ek": "10 yıllık, defter bedeli dahil",
+   "sayi": "18.869",
+   "eski": "Geçen yıl <s>14.761 TL</s>",
+   "damga": {
+    "yazi": "+4.108 TL",
+    "ust": "ZAM GELDİ",
+    "alt": "1 OCAK 2027",
+    "x": 700,
+    "y": 540,
+    "boy": 320,
+    "renk": "#B3261E",
+    "aci": -12,
+    "punto": 76
+   },
+   "liste": [
+    [
+     "1 yıllık",
+     "",
+     "6.972 TL"
+    ],
+    [
+     "2 yıllık",
+     "",
+     "10.290 TL"
+    ],
+    [
+     "3 yıllık",
+     "",
+     "13.891 TL"
+    ]
+   ],
+   "ly": 868,
+   "satir_h": 88,
+   "ny": 1160,
+   "notlar": [
+    "25 yaşını doldurmamış öğrenciysen harç yok, yalnızca defter bedeli: 1.727 TL"
+   ]
+  },
+  {
+   "baslik": "Yurt dışı çıkış harcı",
+   "ek": "kişi başı, her çıkışta yeniden",
+   "sayi": "1.590",
+   "eski": "Geçen yıl <s>1.250 TL</s>",
+   "damga": {
+    "yazi": "+340 TL",
+    "ust": "ZAM GELDİ",
+    "alt": "1 OCAK 2027",
+    "x": 672,
+    "y": 520,
+    "boy": 350,
+    "renk": "#B3261E",
+    "aci": 10
+   },
+   "ny": 850,
+   "notlar": [
+    "2026'da ödediysen 10 Ocak'a kadar fark ödemeden çıkabilirsin",
+    "7 yaşını doldurmamış çocuklar ödemez",
+    "KKTC'ye kimlikle gidenler ödemez"
+   ]
+  },
+  {
+   "baslik": "Schengen vizesi",
+   "ek": "yetişkin başvuru ücreti",
+   "sayi": "90",
+   "birim": "€",
+   "eski": "Aracı kurum ücreti ayrı",
+   "damga": {
+    "yazi": "ZAM YOK",
+    "ust": "SCHENGEN",
+    "alt": "ŞİMDİLİK",
+    "x": 640,
+    "y": 330,
+    "boy": 360,
+    "aci": -10
+   },
+   "ny": 800,
+   "notlar": [
+    "Macaristan'a başvurursan 30 € de hizmet ücreti var, toplam yaklaşık 6.600 TL",
+    "AB ek ücret planlıyor, henüz başlamadı",
+    "Vize reddedilirse bu para geri verilmez"
+   ]
+  },
+  {
+   "baslik": "Daha uçağa binmedin",
+   "ek": "ilk kez çıkan bir kişi için",
+   "liste": [
+    [
+     "Pasaport",
+     "10 yıllık",
+     "18.869 TL"
+    ],
+    [
+     "Çıkış harcı",
+     "",
+     "1.590 TL"
+    ],
+    [
+     "Schengen vizesi",
+     "Macaristan örneği",
+     "~6.600 TL"
+    ]
+   ],
+   "ly": 340,
+   "satir_h": 128,
+   "html": "<div style=\"position:absolute;left:72px;right:72px;top:752px;display:flex;justify-content:space-between;align-items:flex-end;color:#7A1526\"><div style=\"font:700 70px/1 BC;padding-bottom:16px\">TOPLAM</div><div style=\"font:700 164px/1 BC;letter-spacing:-4px;white-space:nowrap\">~27.060<span style=\"font-size:84px\"> TL</span></div></div>",
+   "ny": 980,
+   "notlar": [
+    "Budapeşte'ye gidiş dönüş bilet ise 3.183 TL",
+    "Pasaportun ve vizen varsa her çıkışta yalnızca 1.590 TL harç ödersin"
+   ]
+  },
+  {
+   "baslik": "Otelde de bekliyor",
+   "ek": "şehir vergisi, oda fiyatına ek",
+   "liste": [
+    [
+     "Amsterdam",
+     "1 Ocak'ta başladı",
+     "<em>%12,5 →</em> %16"
+    ],
+    [
+     "Barselona",
+     "1 Nisan'da, belediye payı, kişi başı gecelik",
+     "<em>5 € →</em> 6 €"
+    ],
+    [
+     "Viyana",
+     "1 Temmuz'da",
+     "<em>%5 →</em> %8"
+    ]
+   ],
+   "ly": 350,
+   "satir_h": 166,
+   "damga": {
+    "yazi": "EK VERGİ",
+    "ust": "OTELDE",
+    "alt": "2027",
+    "x": 660,
+    "y": 870,
+    "boy": 330,
+    "renk": "#1D4FB4",
+    "aci": 12
+   },
+   "html": "<div style=\"position:absolute;left:72px;top:930px;width:560px;font:700 46px/1.36 SG;letter-spacing:-1px\">Rezervasyonda görünen fiyata dahil mi, ödemeden önce mutlaka bak.</div>"
+  },
+  {
+   "baslik": "Yurt dışından telefon",
+   "ek": "yanında getirdiğin telefonun kayıt harcı (IMEI)",
+   "sayi": "69.358",
+   "eski": "Geçen yıl <s>54.258 TL</s>",
+   "damga": {
+    "yazi": "+15.100",
+    "ust": "ZAM GELDİ",
+    "alt": "1 OCAK 2027",
+    "x": 680,
+    "y": 560,
+    "boy": 350,
+    "renk": "#B3261E",
+    "aci": -11,
+    "punto": 80
+   },
+   "ny": 920,
+   "notlar": [
+    "Telefonu ucuza bulduysan bu tutarı üstüne ekle, öyle karar ver",
+    "Kayıtsız telefon Türk hattıyla 120 gün çalışır, sonra kapanır"
+   ]
+  },
+  {
+   "baslik": "Kaydet, lazım olur",
+   "ek": "2027'de yurt dışına çıkmanın bedeli",
+   "liste": [
+    [
+     "Pasaport, 10 yıllık",
+     "",
+     "18.869 TL"
+    ],
+    [
+     "Pasaport, 1 yıllık",
+     "",
+     "6.972 TL"
+    ],
+    [
+     "Çıkış harcı",
+     "",
+     "1.590 TL"
+    ],
+    [
+     "Schengen vizesi",
+     "",
+     "90 € + hizmet"
+    ],
+    [
+     "Telefon kaydı",
+     "",
+     "69.358 TL"
+    ]
+   ],
+   "ly": 336,
+   "satir_h": 104,
+   "html": "<div style=\"position:absolute;left:72px;right:72px;top:930px;background:#7A1526;color:#FBF7EE;border-radius:22px;padding:34px 20px;text-align:center;font:700 48px/1.25 SG;letter-spacing:-1.4px\">Pasaportunu yenileyecek<br>arkadaşına gönder</div><div style=\"position:absolute;left:0;right:0;top:1136px;text-align:center;font:700 40px/1.4 SG;letter-spacing:-1px\">Ankara'dan ucuz biletler için takipte kal</div>",
+   "dip": "TL TUTARLARI: RESMÎ GAZETE, 31 ARALIK 2026"
+  }
+ ]
+}
