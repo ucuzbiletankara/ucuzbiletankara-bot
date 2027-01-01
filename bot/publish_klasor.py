@@ -4,10 +4,18 @@ Yalnızca kullanıcı "paylaş" dediğinde elle tetiklenir (publish_klasor.yml).
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 from . import config
 from .publish import IGError, Instagram, host_on_github, summary
+
+# Marka adı ya da satış ortaklığı linki geçen her gönderide #reklam zorunlu; yalnızca resmî tutar anlatan bilgi gönderisinde gerekmez.
+TANITIM = re.compile(r"link|ortaklık|aviasales|pegasus|ajet|wizz|thy|türk hava|sunexpress|lufthansa|ryanair|easyjet|booking|skyscanner", re.I)
+
+
+def reklam_eksik(caption: str) -> bool:
+    return bool(TANITIM.search(caption)) and "#reklam" not in caption.lower()
 
 
 def main() -> None:
@@ -20,8 +28,8 @@ def main() -> None:
     caption = (d / "caption.txt").read_text(encoding="utf-8").strip()
     if not 2 <= len(jpgs) <= 10:
         raise IGError(f"2-10 görsel gerekli, {len(jpgs)} bulundu")
-    if len(caption) > 2200 or "#reklam" not in caption.lower():
-        raise IGError("Açıklama 2.200 karakteri aşıyor ya da #reklam yok")
+    if len(caption) > 2200 or reklam_eksik(caption):
+        raise IGError("Açıklama 2.200 karakteri aşıyor ya da marka/link var ama #reklam yok")
     s = config.settings().get("publish") or {}
     ig = Instagram(config.secret("IG_ACCESS_TOKEN"), str(s["ig_user_id"]))
     print("hesap:", ig.detect_host().get("username"), "| görsel:", len(jpgs), "| karakter:", len(caption))
