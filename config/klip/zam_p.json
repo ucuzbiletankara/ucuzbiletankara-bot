@@ -1,0 +1,6 @@
+[{"key":"pas","qs":["passport travel","passport airport","passport hand","passport map"],"must":["passport"],"n":14},
+{"key":"hava","qs":["airport departure board","airport terminal people","airplane takeoff runway","suitcase airport","airport window airplane"],"must":["airport","takeoff","suitcase","runway","plane"],"n":24},
+{"key":"euro","qs":["euro banknotes","euro money","wallet euro cash"],"must":["euro"],"n":12},
+{"key":"ams","qs":["amsterdam canal","amsterdam night","amsterdam houses"],"must":["amsterdam"],"n":16},
+{"key":"tel","qs":["smartphone travel photo","smartphone taking photo city","phone hand city night"],"must":["phone","smartphone"],"n":16},
+{"key":"pasi","img":true,"qs":["turkish passport","passport","passport travel map","passport suitcase"],"must":["passport"],"n":30}]
