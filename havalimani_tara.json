@@ -1,0 +1,48 @@
+{
+ "ESB": {
+  "2027-03": {
+   "BUD": {
+    "price": 1503,
+    "cc": "HU",
+    "date": "2027-03-16",
+    "airline": "W6"
+   },
+   "ECN": {
+    "price": 1982,
+    "cc": "NY",
+    "date": "2027-03-04",
+    "airline": "TK"
+   },
+   "TBS": {
+    "price": 3006,
+    "cc": "GE",
+    "date": "2027-03-15",
+    "airline": "VF"
+   },
+   "BAK": {
+    "price": 3304,
+    "cc": "AZ",
+    "date": "2027-03-02",
+    "airline": "J2"
+   },
+   "MED": {
+    "price": 4563,
+    "cc": "SA",
+    "date": "2027-03-30",
+    "airline": "VF"
+   },
+   "MOW": {
+    "price": 5866,
+    "cc": "RU",
+    "date": "2027-03-24",
+    "airline": "VF"
+   },
+   "NQZ": {
+    "price": 6755,
+    "cc": "KZ",
+    "date": "2027-03-13",
+    "airline": "VF"
+   }
+  }
+ }
+}
