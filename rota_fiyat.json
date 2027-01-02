@@ -1,0 +1,91 @@
+{
+ "city": "BCN",
+ "month": "2027-02",
+ "day": "2027-02-27",
+ "ow": [
+  {
+   "price": 3778,
+   "out_date": "2027-02-13",
+   "ret_date": null,
+   "airline": "TK",
+   "airline_name": "Türk Hava Yolları",
+   "destination_airport": "BCN",
+   "transfers": 0,
+   "duration": 250,
+   "origin_airport": "ESB",
+   "flight_number": "TK 607",
+   "out_dep_time": "13:10",
+   "out_arr_time": "15:20",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  },
+  {
+   "price": 4914,
+   "out_date": "2027-02-06",
+   "ret_date": null,
+   "airline": "TK",
+   "airline_name": "Türk Hava Yolları",
+   "destination_airport": "BCN",
+   "transfers": 0,
+   "duration": 250,
+   "origin_airport": "ESB",
+   "flight_number": "TK 607",
+   "out_dep_time": "13:10",
+   "out_arr_time": "15:20",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  },
+  {
+   "price": 4959,
+   "out_date": "2027-02-28",
+   "ret_date": null,
+   "airline": "TK",
+   "airline_name": "Türk Hava Yolları",
+   "destination_airport": "BCN",
+   "transfers": 0,
+   "duration": 250,
+   "origin_airport": "ESB",
+   "flight_number": "TK 607",
+   "out_dep_time": "13:10",
+   "out_arr_time": "15:20",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  },
+  {
+   "price": 5647,
+   "out_date": "2027-02-04",
+   "ret_date": null,
+   "airline": "TK",
+   "airline_name": "Türk Hava Yolları",
+   "destination_airport": "BCN",
+   "transfers": 0,
+   "duration": 250,
+   "origin_airport": "ESB",
+   "flight_number": "TK 607",
+   "out_dep_time": "13:10",
+   "out_arr_time": "15:20",
+   "ret_dep_time": null,
+   "ret_arr_time": null
+  }
+ ],
+ "ow_same_day": null,
+ "rt": [
+  {
+   "price": 12414,
+   "out_date": "2027-02-06",
+   "ret_date": "2027-02-13",
+   "airline": "VF",
+   "airline_name": "AJet",
+   "destination_airport": "BCN",
+   "transfers": 0,
+   "duration": 250,
+   "origin_airport": "ESB",
+   "flight_number": "VF 607",
+   "out_dep_time": "13:10",
+   "out_arr_time": "15:20",
+   "ret_dep_time": "16:20",
+   "ret_arr_time": "22:20"
+  }
+ ],
+ "rt_same_day": null
+}
