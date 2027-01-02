@@ -8,7 +8,11 @@
   "ust": "Barselona'ya gidiş dönüş",
   "fiyat": "7.730",
   "tarih": "27 Şubat – 6 Mart · direkt uçuş",
-  "damga": "SAKIN ALMA"
+  "damga": "SAKIN ALMA",
+  "renk": "#fff",
+  "css": ".c{text-shadow:0 0 4px rgba(0,0,0,.85),0 3px 10px rgba(0,0,0,.85),0 0 34px rgba(0,0,0,.8),0 0 60px rgba(0,0,0,.55)}",
+  "dw": 770,
+  "dy": 688
  },
  "neden": {
   "baslik": "O hafta dev fuar var",
@@ -35,22 +39,20 @@
  },
  "klip": [
   {
-   "f": "klip/381258.mp4",
-   "ss": 0.2,
-   "x": 0.5,
-   "gr": "eq=gamma=0.92:saturation=1.1"
+   "f": "src/kertenkele.mp4",
+   "ss": 0,
+   "gr": "eq=gamma=0.72:saturation=1.0"
   },
   {
-   "f": "klip/33264.mp4",
+   "f": "src/33264.mp4",
    "ss": 5,
    "x": 0.02,
    "gr": "eq=gamma=0.75:saturation=1.3:contrast=1.08"
   },
   {
-   "f": "klip/58398.mp4",
-   "ss": 6,
-   "x": 0.2,
-   "gr": "hue=s=0.45,colorbalance=rs=-0.12:gs=-0.04:bs=0.26:rm=-0.10:gm=-0.02:bm=0.16,eq=gamma=0.78:contrast=1.02"
+   "f": "/mnt/user-data/uploads/1130.mp4",
+   "ss": 16.9,
+   "gr": "setpts=1.36*PTS,eq=gamma=0.85:saturation=1.1"
   }
  ],
  "bilet": {
