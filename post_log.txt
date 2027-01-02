@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/ucuzbiletankara-bot/ucuzbiletankara-bot/bot/post.py", line 133, in <module>
+    main()
+  File "/home/runner/work/ucuzbiletankara-bot/ucuzbiletankara-bot/bot/post.py", line 60, in main
+    content, usage = generate(pick, api_key, today, model=model,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ucuzbiletankara-bot/ucuzbiletankara-bot/bot/content.py", line 289, in generate
+    resp = _call(api_key, model, prompt, use_search, max_searches)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ucuzbiletankara-bot/ucuzbiletankara-bot/bot/content.py", line 179, in _call
+    resp = _post(api_key, body)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ucuzbiletankara-bot/ucuzbiletankara-bot/bot/content.py", line 143, in _post
+    raise RuntimeError(f"Claude API {r.status_code}: {r.text[:500]}")
+RuntimeError: Claude API 401: {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011CidAtEj8nA4vXRoajtzDg"}
