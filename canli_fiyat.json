@@ -1,0 +1,14 @@
+{
+ "checked_at": "2027-01-02T05:46:03Z",
+ "results": [
+  {
+   "error": "Your account has run out of searches.",
+   "query": "ESB-BCN:2027-02-27:2027-03-06",
+   "origin": "ESB",
+   "dest": "BCN",
+   "out": "2027-02-27",
+   "ret": "2027-03-06",
+   "nonstop_only": true
+  }
+ ]
+}
